@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Real run: the extended export formats (API 0.21) through the wizard against the Go backend. The files are
+// Real run: the extended export formats (API 0.21) through the wizard against the Go backend (SQLite, PostgreSQL,
+// MySQL 8.4 and MariaDB 12.3). The files are
 // saved for independent checks by scripts/test-real-export-formats.py (ElementTree, PyYAML, php, entities).
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -24,11 +25,14 @@ const FORMATS: [string, string][] = [
   ['codegen', 'CodeGen-Text (JSON-Zeilen)'],
 ];
 
-for (const driver of ['sqlite', 'postgresql']) {
+const mysqlFamily = (driver: string) => driver === 'mysql' || driver === 'mariadb';
+
+for (const driver of ['sqlite', 'postgresql', 'mysql', 'mariadb']) {
   test(`${driver}: real extended formats download only after the verified closing structure`, async ({
     page,
   }) => {
-    const database = driver === 'sqlite' ? 'w4_exp' : 'w4_probe';
+    const database =
+      driver === 'sqlite' ? 'w4_exp' : driver === 'postgresql' ? 'w4_probe' : 'probe';
     const dir = config.dumpDir;
     mkdirSync(dir, { recursive: true });
     const urls: string[] = [];
@@ -42,12 +46,20 @@ for (const driver of ['sqlite', 'postgresql']) {
     await page.getByRole('button', { name: 'Übernehmen' }).click();
     await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
     if (driver === 'postgresql') await page.getByRole('button', { name: 'PostgreSQL' }).click();
+    if (mysqlFamily(driver)) await page.getByRole('button', { name: 'MySQL / MariaDB' }).click();
     await page.getByLabel('Datenbank', { exact: true }).fill(database);
     if (driver === 'postgresql') {
       await page.getByLabel('Host', { exact: true }).fill('localhost');
       await page.getByLabel('Port', { exact: true }).fill(String(config.postgresPort));
       await page.getByLabel('Benutzername').fill('postgres');
       await page.getByLabel('Passwort', { exact: true }).fill(config.password);
+    }
+    if (mysqlFamily(driver)) {
+      await page.getByLabel('Host', { exact: true }).fill('localhost');
+      const port = driver === 'mysql' ? config.mysqlPort : config.mariaPort;
+      await page.getByLabel('Port', { exact: true }).fill(String(port));
+      await page.getByLabel('Benutzername').fill('root');
+      await page.getByLabel('Passwort', { exact: true }).fill(config.mysqlPassword);
     }
     await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
     await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
@@ -61,7 +73,7 @@ for (const driver of ['sqlite', 'postgresql']) {
     for (const [key, label] of FORMATS) {
       await select(page, [/odd"name$/]);
       await page.getByLabel(label, { exact: true }).check();
-      const download = page.waitForEvent('download', { timeout: 15000 });
+      const download = page.waitForEvent('download', { timeout: 60000 });
       await page.getByTestId('start').click();
       const file = await download;
       await file.saveAs(join(dir, `${driver}-${key}-${file.suggestedFilename()}`));
@@ -71,7 +83,7 @@ for (const driver of ['sqlite', 'postgresql']) {
     // Excel-CSV: semicolon profile with the apostrophe formula guard, verified by the control record.
     await select(page, [/odd"name$/]);
     await page.getByLabel('Excel-CSV', { exact: true }).check();
-    const csv = page.waitForEvent('download', { timeout: 15000 });
+    const csv = page.waitForEvent('download', { timeout: 60000 });
     await page.getByTestId('start').click();
     await (await csv).saveAs(join(dir, `${driver}-excelcsv-export.csv`));
     await expect(page.getByTestId('export-done')).toBeVisible();
@@ -92,6 +104,7 @@ for (const driver of ['sqlite', 'postgresql']) {
     expect(urls.some((url) => url.endsWith('/api/v21/export'))).toBe(true);
     expect(urls.join('\n')).not.toContain(config.token);
     expect(urls.join('\n')).not.toContain(config.password);
+    expect(urls.join('\n')).not.toContain(config.mysqlPassword);
     expect(page.url()).not.toMatch(/password|token|SELECT/i);
   });
 }

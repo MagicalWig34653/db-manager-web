@@ -1,28 +1,50 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Requires an isolated backend + web preview and DBM_REAL_CONFIG, as in the existing real suite.
+// Run through scripts/test-real-maintenance.py (SQLite, PostgreSQL, MySQL 8.4, MariaDB 12.3; DBM_REAL_CONFIG).
 // No mocks: plans and results come from the Go maintenance API; SQL independently checks data.
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const config = JSON.parse(readFileSync(process.env.DBM_REAL_CONFIG!, 'utf8'));
-type Driver = 'sqlite' | 'postgresql';
+type Driver = 'sqlite' | 'postgresql' | 'mysql' | 'mariadb';
+const mysqlFamily = (driver: Driver) => driver === 'mysql' || driver === 'mariadb';
+/** Networked fixtures; MySQL and MariaDB use the database `probe`. */
+function server(driver: Driver) {
+  if (driver === 'postgresql')
+    return {
+      database: config.postgresDatabase ?? 'f3_probe',
+      port: config.postgresPort,
+      username: 'postgres',
+      password: config.password,
+    };
+  return {
+    database: 'probe',
+    port: driver === 'mysql' ? config.mysqlPort : config.mariaPort,
+    username: 'root',
+    password: config.mysqlPassword,
+  };
+}
 const connectionFor = (driver: Driver) =>
   driver === 'sqlite'
     ? { driver: 'sqlite', database: 'maintenance_fixture' }
     : {
-        driver: 'postgres',
+        driver: driver === 'postgresql' ? 'postgres' : 'mysql',
         host: 'localhost',
-        port: config.postgresPort,
-        username: 'postgres',
-        password: config.password,
-        database: 'f3_probe',
         tls_mode: 'verify-full',
+        ...server(driver),
       };
 const target = 'maintenance " quote;--';
-const quote = (value: string) => `"${value.replaceAll('"', '""')}"`;
+const quoteFor = (driver: Driver) => (value: string) =>
+  mysqlFamily(driver) ? `\`${value.replaceAll('`', '``')}\`` : `"${value.replaceAll('"', '""')}"`;
+const ACTIONS: Record<Driver, string[]> = {
+  sqlite: ['check', 'analyze'],
+  postgresql: ['analyze', 'vacuum', 'reindex'],
+  mysql: ['check', 'analyze', 'optimize', 'checksum'],
+  mariadb: ['check', 'analyze', 'optimize', 'checksum'],
+};
 async function query(request: APIRequestContext, driver: Driver, sql: string) {
   const response = await request.post(`${config.backendURL}/api/v1/query`, {
     headers: { Authorization: `Bearer ${config.token}` },
-    data: { connection: connectionFor(driver), sql },
+    // Generous server-side limit: the fixtures share a loaded host; 408 here is a timeout, not a result.
+    data: { connection: connectionFor(driver), sql, timeout_ms: 60000 },
   });
   expect(response.status()).toBe(200);
   return response.json();
@@ -34,14 +56,16 @@ async function connect(page: Page, driver: Driver) {
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   if (driver === 'postgresql') await page.getByRole('button', { name: 'PostgreSQL' }).click();
-  await page
-    .getByLabel('Datenbank', { exact: true })
-    .fill(driver === 'sqlite' ? 'maintenance_fixture' : 'f3_probe');
-  if (driver === 'postgresql') {
+  if (mysqlFamily(driver)) await page.getByRole('button', { name: 'MySQL / MariaDB' }).click();
+  if (driver === 'sqlite') {
+    await page.getByLabel('Datenbank', { exact: true }).fill('maintenance_fixture');
+  } else {
+    const s = server(driver);
+    await page.getByLabel('Datenbank', { exact: true }).fill(s.database);
     await page.getByLabel('Host', { exact: true }).fill('localhost');
-    await page.getByLabel('Port', { exact: true }).fill(String(config.postgresPort));
-    await page.getByLabel('Benutzername').fill('postgres');
-    await page.getByLabel('Passwort', { exact: true }).fill(config.password);
+    await page.getByLabel('Port', { exact: true }).fill(String(s.port));
+    await page.getByLabel('Benutzername').fill(s.username);
+    await page.getByLabel('Passwort', { exact: true }).fill(s.password);
   }
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
@@ -51,7 +75,7 @@ async function connect(page: Page, driver: Driver) {
     .getByRole('button', { name: 'Tabellenwartung' })
     .click();
 }
-for (const driver of ['sqlite', 'postgresql'] as const) {
+for (const driver of ['sqlite', 'postgresql', 'mysql', 'mariadb'] as const) {
   test(`${driver}: real maintenance preserves target and neighboring data`, async ({
     page,
     request,
@@ -61,6 +85,7 @@ for (const driver of ['sqlite', 'postgresql'] as const) {
       if (request.url().endsWith('/api/v10/tables/maintenance'))
         writes.push(request.postDataJSON());
     });
+    const quote = quoteFor(driver);
     const table = quote(target);
     const neighbor = quote('maintenance_neighbor');
     try {
@@ -71,9 +96,7 @@ for (const driver of ['sqlite', 'postgresql'] as const) {
       const before = await query(request, driver, `SELECT * FROM ${table}`);
       const neighborBefore = await query(request, driver, `SELECT * FROM ${neighbor}`);
       await connect(page, driver);
-      for (const action of driver === 'sqlite'
-        ? ['check', 'analyze']
-        : ['analyze', 'vacuum', 'reindex']) {
+      for (const action of ACTIONS[driver]) {
         await page.getByLabel('Wartungsaktion').selectOption(action);
         await page.getByRole('button', { name: 'Plan anzeigen' }).click();
         await expect(page.getByTestId('maintenance-plan')).toContainText(target);

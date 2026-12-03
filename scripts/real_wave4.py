@@ -4,7 +4,10 @@
 Builds the Go backend from a local checkout (DBM_BACKEND_REPO, revision DBM_BACKEND_REV, default HEAD; exported
 with git archive so uncommitted changes are never built), starts a throwaway PostgreSQL 18.6 container (TLS
 verify-full) and the backend on random loopback ports, serves the production web build with a same-origin API
-proxy and runs one Playwright spec against it. Never uses a fixed port. Everything task-owned is removed."""
+proxy and runs one Playwright spec against it. Never uses a fixed port. Everything task-owned is removed.
+With mysql=True it also starts throwaway MySQL 8.4 and MariaDB 12.3 servers from the backend's scripts/dbfix.py (own
+CA, database `probe`, TLS verify-full); the backend trusts both CAs through one bundle and ctx carries mysqlPort,
+mariaPort and mysqlPassword for the spec. DBM_REAL_GREP restricts the Playwright tests (title filter)."""
 import hashlib, json, os, secrets, signal, subprocess, sys, tarfile, tempfile, time, urllib.request
 from pathlib import Path
 import importlib.util
@@ -38,9 +41,16 @@ def verify_contracts(source: Path, majors):
         assert backend == (folder / f'api-v0.{major}.0.json').read_bytes(), f'v{major}: vendored copy differs'
 
 
-def harness(label, spec, majors, sha_hook, after=None):
+def mysql_connection(ctx, system):
+    """Connection object for the dbfix server `mysql` or `maria` (database `probe`)."""
+    return {'driver': 'mysql', 'host': 'localhost', 'port': ctx['mysqlPort' if system == 'mysql' else 'mariaPort'], 'username': 'root',
+            'password': ctx['mysqlPassword'], 'database': 'probe', 'tls_mode': 'verify-full'}
+
+
+def harness(label, spec, majors, sha_hook, after=None, mysql=False):
     """label: short tag; spec: playwright spec path; sha_hook(api_base, token, pg, ctx): prepares fixtures;
-    after(ctx): independent checks once Playwright passed. ctx is a dict shared with the spec config file."""
+    after(ctx): independent checks once Playwright passed. ctx is a dict shared with the spec config file.
+    mysql: also start the MySQL/MariaDB pair (see module docstring)."""
     prefix = f'dbmanager-{label}-web-' + secrets.token_hex(6)
     token = secrets.token_urlsafe(48)
     password = secrets.token_urlsafe(32)
@@ -49,6 +59,7 @@ def harness(label, spec, majors, sha_hook, after=None):
     parent.mkdir(parents=True, exist_ok=True)
     created = False
     processes, logs = [], []
+    mysql_fixtures = None
     if os.environ.get('DBM_EMBEDDED') != '1': run(['npm', 'run', 'build'], cwd=ROOT)
     with tempfile.TemporaryDirectory(prefix=prefix + '-', dir=parent) as temp:
         directory = Path(temp)
@@ -58,6 +69,15 @@ def harness(label, spec, majors, sha_hook, after=None):
             sha = fetch_backend(source)
             verify_contracts(source, majors)
             print(f'{label} real: backend {sha}; vendored contracts {majors} are byte-identical; building Go CLI.', flush=True)
+            ca_files = []
+            if mysql:
+                dbfix_spec = importlib.util.spec_from_file_location('dbfix', source / 'scripts/dbfix.py')
+                dbfix = importlib.util.module_from_spec(dbfix_spec)
+                dbfix_spec.loader.exec_module(dbfix)
+                HIDDEN.append(dbfix.PASSWORD)
+                mysql_fixtures = dbfix.Fixtures(f'{label}-mysql', systems=('mysql', 'maria'))
+                mysql_fixtures.__enter__()
+                ca_files.append(mysql_fixtures.fixture_dir / 'ca.pem')
             binary = directory / 'db-manager'
             run(['go', 'build', '-trimpath', '-o', str(binary), './cmd/db-manager'], cwd=source)
             tls = directory / 'tls'
@@ -82,12 +102,14 @@ def harness(label, spec, majors, sha_hook, after=None):
             wait(lambda: 'accepting connections' in run(['docker', 'exec', prefix, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'w4_probe']), 'final PostgreSQL TCP readiness')
             time.sleep(2)
             pgport = int(json.loads(run(['docker', 'inspect', '--format', '{{json .NetworkSettings.Ports}}', prefix]))['5432/tcp'][0]['HostPort'])
+            bundle = tls / 'ca-bundle.pem'
+            bundle.write_text(''.join(path.read_text() for path in [tls / 'ca.pem', *ca_files]))
             tokenfile = directory / 'token'
             tokenfile.write_text(token + '\n')
             tokenfile.chmod(0o600)
             backendport = port()
             backend = f'http://127.0.0.1:{backendport}'
-            environment = dict(os.environ, DBM_TOKEN_FILE=str(tokenfile), DBM_DATA_DIR=str(directory / 'data'), DBM_ADDRESS=f'127.0.0.1:{backendport}', DBM_ALLOWED_HOSTS='localhost,127.0.0.1', DBM_DB_CA_FILE=str(tls / 'ca.pem'))
+            environment = dict(os.environ, DBM_TOKEN_FILE=str(tokenfile), DBM_DATA_DIR=str(directory / 'data'), DBM_ADDRESS=f'127.0.0.1:{backendport}', DBM_ALLOWED_HOSTS='localhost,127.0.0.1', DBM_DB_CA_FILE=str(bundle))
             log = (directory / 'go.log').open('w')
             logs.append(log)
             processes.append(subprocess.Popen([str(binary)], env=environment, stdout=log, stderr=log))
@@ -105,6 +127,10 @@ def harness(label, spec, majors, sha_hook, after=None):
                 return stable['count'] >= 4
             wait(ready, 'stable PostgreSQL verify-full connection')
             ctx = {'token': token, 'password': password, 'postgresPort': pgport, 'backendURL': backend, 'outputDir': str(directory / 'results'), 'dumpDir': str(directory / 'dumps'), 'sha': sha, 'container': prefix}
+            if mysql:
+                ctx.update(mysqlPort=int(mysql_fixtures.ports['mysql']), mariaPort=int(mysql_fixtures.ports['maria']), mysqlPassword=dbfix.PASSWORD)
+                for system in ('mysql', 'maria'):
+                    api(backend, '/api/v1/connections/test', token, {'connection': mysql_connection(ctx, system)})
             sha_hook(backend, token, pg, ctx)
             webport = port()
             webbase = f'http://127.0.0.1:{webport}'
@@ -118,7 +144,7 @@ def harness(label, spec, majors, sha_hook, after=None):
             config.chmod(0o600)
             environment = dict(os.environ, DBM_REAL_CONFIG=str(config), CI='1')
             run(['npx', 'playwright', 'install', 'chromium'], cwd=ROOT, env=environment)
-            print(redact(run(['npx', 'playwright', 'test', '--config', 'playwright.real.config.ts', '--reporter=line', spec], cwd=ROOT, env=environment)), flush=True)
+            print(redact(run(['npx', 'playwright', 'test', '--config', 'playwright.real.config.ts', '--reporter=line', spec, *(['-g', os.environ['DBM_REAL_GREP']] if os.environ.get('DBM_REAL_GREP') else [])], cwd=ROOT, env=environment)), flush=True)
             if after:
                 after(ctx, pg)
             print(f'{label} real: passed against backend {sha}.', flush=True)
@@ -134,6 +160,9 @@ def harness(label, spec, majors, sha_hook, after=None):
                 log.close()
             if created:
                 run(['docker', 'rm', '-fv', prefix])
+            if mysql_fixtures is not None:
+                mysql_fixtures.__exit__(None, None, None)
+                assert not mysql_fixtures.leftovers(), 'MySQL/MariaDB fixture containers left behind'
     print(f'{label} task-owned processes, container/volume and temporary files removed.', flush=True)
 
 
