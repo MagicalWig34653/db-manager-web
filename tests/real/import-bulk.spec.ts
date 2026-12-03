@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// W-P12 import and W-P13 multi row actions against a real Go backend (SQLite and PostgreSQL, TLS verify-full).
+// W-P12 import and W-P13 multi row actions against a real Go backend (SQLite, PostgreSQL, MySQL and MariaDB,
+// TLS verify-full).
 // Run through scripts/test-real-import.py, which builds the fixtures. Every assertion on data is an independent
 // read-back through /api/v1/query, never through the UI under test.
 import { test, expect, type Page } from '@playwright/test';
@@ -9,18 +10,40 @@ import { readFileSync } from 'node:fs';
 const config = process.env.DBM_REAL_CONFIG
   ? JSON.parse(readFileSync(process.env.DBM_REAL_CONFIG, 'utf8'))
   : null;
+const mysqlFamily = (driver: string) => driver === 'mysql' || driver === 'mariadb';
+/** Server settings of the networked fixtures; MySQL and MariaDB use the database `probe`. */
+function server(driver: string) {
+  if (driver === 'postgresql')
+    return {
+      database: 'w12_probe',
+      port: config.postgresPort,
+      username: 'postgres',
+      password: config.password,
+    };
+  return {
+    database: 'probe',
+    port: driver === 'mysql' ? config.mysqlPort : config.mariaPort,
+    username: 'root',
+    password: config.mysqlPassword,
+  };
+}
 function connection(driver: string) {
-  return driver === 'sqlite'
-    ? { driver, database: 'w12_fixture' }
-    : {
-        driver: 'postgres',
-        database: 'w12_probe',
-        host: 'localhost',
-        port: config.postgresPort,
-        username: 'postgres',
-        password: config.password,
-        tls_mode: 'verify-full',
-      };
+  if (driver === 'sqlite') return { driver, database: 'w12_fixture' };
+  const s = server(driver);
+  return {
+    driver: driver === 'postgresql' ? 'postgres' : 'mysql',
+    database: s.database,
+    host: 'localhost',
+    port: s.port,
+    username: s.username,
+    password: s.password,
+    tls_mode: 'verify-full',
+  };
+}
+/** Qualified table name the typed confirmation asks for. */
+function qualified(driver: string, table: string) {
+  if (driver === 'sqlite') return 'main.' + table;
+  return (driver === 'postgresql' ? 'public.' : 'probe.') + table;
 }
 async function sql(page: Page, driver: string, statement: string) {
   const response = await page.request.post(config.backendURL + '/api/v1/query', {
@@ -41,14 +64,16 @@ async function connect(page: Page, driver: string) {
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   if (driver === 'postgresql') await page.getByRole('button', { name: 'PostgreSQL' }).click();
-  await page
-    .getByLabel('Datenbank', { exact: true })
-    .fill(driver === 'sqlite' ? 'w12_fixture' : 'w12_probe');
-  if (driver === 'postgresql') {
+  if (mysqlFamily(driver)) await page.getByRole('button', { name: 'MySQL / MariaDB' }).click();
+  if (driver === 'sqlite') {
+    await page.getByLabel('Datenbank', { exact: true }).fill('w12_fixture');
+  } else {
+    const s = server(driver);
+    await page.getByLabel('Datenbank', { exact: true }).fill(s.database);
     await page.getByLabel('Host', { exact: true }).fill('localhost');
-    await page.getByLabel('Port', { exact: true }).fill(String(config.postgresPort));
-    await page.getByLabel('Benutzername').fill('postgres');
-    await page.getByLabel('Passwort', { exact: true }).fill(config.password);
+    await page.getByLabel('Port', { exact: true }).fill(String(s.port));
+    await page.getByLabel('Benutzername').fill(s.username);
+    await page.getByLabel('Passwort', { exact: true }).fill(s.password);
   }
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
@@ -69,7 +94,7 @@ const file = (name: string, content: string | Buffer) => ({
   buffer: Buffer.isBuffer(content) ? content : Buffer.from(content),
 });
 
-for (const driver of ['sqlite', 'postgresql']) {
+for (const driver of ['sqlite', 'postgresql', 'mysql', 'mariadb']) {
   const apiDriver = driver;
   test.describe(driver, () => {
     test.skip(!config, 'DBM_REAL_CONFIG is required (scripts/test-real-import.py).');
@@ -100,10 +125,7 @@ for (const driver of ['sqlite', 'postgresql']) {
       // The preview wrote nothing.
       expect(cell(await sql(page, apiDriver, 'SELECT count(*) FROM w12_rows'))).toBe('0');
       await page.getByTestId('import-csv-start').click();
-      await page
-        .getByRole('dialog')
-        .getByRole('textbox')
-        .fill(driver === 'sqlite' ? 'main.w12_rows' : 'public.w12_rows');
+      await page.getByRole('dialog').getByRole('textbox').fill(qualified(driver, 'w12_rows'));
       await page
         .getByRole('button', { name: 'Jetzt einfügen' })
         .evaluate((b: HTMLButtonElement) => {
@@ -122,10 +144,7 @@ for (const driver of ['sqlite', 'postgresql']) {
       await page.getByTestId('import-plan').click();
       await expect(page.getByTestId('import-csv-start')).toBeEnabled();
       await page.getByTestId('import-csv-start').click();
-      await page
-        .getByRole('dialog')
-        .getByRole('textbox')
-        .fill(driver === 'sqlite' ? 'main.w12_rows' : 'public.w12_rows');
+      await page.getByRole('dialog').getByRole('textbox').fill(qualified(driver, 'w12_rows'));
       await page.getByRole('button', { name: 'Jetzt einfügen' }).click();
       await expect(page.getByTestId('import-outcome')).toContainText('Abgewiesen', {
         timeout: 30000,
@@ -173,19 +192,24 @@ for (const driver of ['sqlite', 'postgresql']) {
       const identity =
         driver === 'sqlite'
           ? 'id INTEGER PRIMARY KEY'
-          : 'id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY';
-      const blob = driver === 'sqlite' ? 'BLOB' : 'BYTEA';
+          : mysqlFamily(driver)
+            ? 'id INTEGER AUTO_INCREMENT PRIMARY KEY'
+            : 'id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY';
+      const blob = driver === 'sqlite' ? 'BLOB' : mysqlFamily(driver) ? 'LONGBLOB' : 'BYTEA';
+      // MySQL ignores a column-level REFERENCES clause; the table-level form works everywhere.
+      const owner = 'owner_id INTEGER';
+      const reference = ', FOREIGN KEY (owner_id) REFERENCES w13_owners(id)';
       for (const statement of [
         'DROP TABLE IF EXISTS w13_items',
         'DROP TABLE IF EXISTS w13_owners',
         'CREATE TABLE w13_owners (id INTEGER PRIMARY KEY, label TEXT NOT NULL)',
-        `CREATE TABLE w13_items (${identity}, name TEXT, owner_id INTEGER REFERENCES w13_owners(id), raw ${blob})`,
+        `CREATE TABLE w13_items (${identity}, name TEXT, ${owner}, raw ${blob}${reference})`,
         "INSERT INTO w13_owners VALUES (1, 'Erste'), (2, 'Zweite')",
         "INSERT INTO w13_items (id, name, owner_id) VALUES (1, 'a', 1), (2, 'b', 1), (3, 'c', 2), (4, 'd', NULL)",
         // Explicit ids leave a PostgreSQL identity sequence behind; a copy with an automatic key needs it ahead.
-        ...(driver === 'sqlite'
-          ? []
-          : ["SELECT setval(pg_get_serial_sequence('w13_items', 'id'), 4)"]),
+        ...(driver === 'postgresql'
+          ? ["SELECT setval(pg_get_serial_sequence('w13_items', 'id'), 4)"]
+          : []),
       ])
         await sql(page, apiDriver, statement);
       await connect(page, driver);
@@ -221,7 +245,7 @@ for (const driver of ['sqlite', 'postgresql']) {
       await outcome(page, 'rejected');
       expect(cell(await sql(page, apiDriver, 'SELECT count(*) FROM w13_items'))).toBe('4');
       await page.getByTestId('bulk-close').click();
-      // Copy with an automatic key (SQLite rowid alias / PostgreSQL identity).
+      // Copy with an automatic key (SQLite rowid alias / PostgreSQL identity / MySQL AUTO_INCREMENT).
       await page.getByRole('checkbox', { name: 'Zeile 1 auswählen' }).check();
       await expect(
         page.getByTestId('bulk-bar'),
@@ -253,7 +277,7 @@ for (const driver of ['sqlite', 'postgresql']) {
       await page.getByTestId('file-value-panel').getByRole('checkbox').check();
       await page.getByTestId('file-upload').click();
       await expect(page.getByTestId('file-message')).toContainText('bestätigt');
-      const hex = driver === 'sqlite' ? 'hex(raw)' : "encode(raw, 'hex')";
+      const hex = driver === 'postgresql' ? "encode(raw, 'hex')" : 'hex(raw)';
       expect(
         String(
           cell(await sql(page, apiDriver, `SELECT ${hex} FROM w13_items WHERE id = 1`)),
