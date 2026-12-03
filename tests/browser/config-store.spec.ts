@@ -194,13 +194,16 @@ test('delete everything: preview, typed confirmation and export download', async
   await panel.getByRole('button', { name: 'Alle Serverdaten exportieren (JSON)' }).click();
   const file = await download;
   expect(file.suggestedFilename()).toBe('db-manager-konfiguration.json');
+  // On first start the app stores its appearance (theme, language) after a short
+  // pause; wait for it instead of racing it, so the preview counts are fixed.
+  await expect.poll(() => fake.count('settings')).toBe(1);
   await panel.getByRole('button', { name: 'Alle gespeicherten Daten löschen' }).click();
-  await expect(panel).toContainText('Insgesamt 2 Einträge');
+  await expect(panel).toContainText('Insgesamt 3 Einträge');
   const execute = panel.getByRole('button', { name: 'Endgültig löschen' });
   await expect(execute).toBeDisabled();
-  await panel.getByLabel(/Tippe zur Bestätigung/).fill('LÖSCHEN 2');
+  await panel.getByLabel(/Tippe zur Bestätigung/).fill('LÖSCHEN 3');
   await execute.click();
-  await expect(panel).toContainText('2 Einträge gelöscht');
+  await expect(panel).toContainText('3 Einträge gelöscht');
   expect(fake.items.size).toBe(0);
   await panel
     .getByLabel('Datenschutz', { exact: false })
