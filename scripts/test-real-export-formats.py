@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 """W-P28: run the production web UI export wizard with the extended formats (API 0.21) against a real Go backend
-with throwaway SQLite and PostgreSQL 18.6 (TLS verify-full). The downloaded files are read back with independent
+with throwaway SQLite, PostgreSQL 18.6, MySQL 8.4 and MariaDB 12.3 (TLS verify-full). The downloaded files are read back with independent
 parsers (ElementTree, PyYAML, php, json, HTML-entity and LaTeX unescaping) and compared with the source rows.
 Backend: DBM_BACKEND_REPO / DBM_BACKEND_REV (e.g. d9463ba)."""
 import importlib.util, json, subprocess
@@ -22,20 +22,24 @@ CELLS = [  # id, text, number, blob (hex)
 def prepare(backend, token, pg, ctx):
     def query(connection, sql):
         return h.api(backend, '/api/v1/query', token, {'connection': connection, 'sql': sql})
-    for driver, connection in (('sqlite', {'driver': 'sqlite', 'database': 'w4_exp'}), ('postgres', pg)):
+    systems = [('sqlite', {'driver': 'sqlite', 'database': 'w4_exp'}), ('postgres', pg)]
+    systems += [(system, h.mysql_connection(ctx, system)) for system in ('mysql', 'maria')]
+    for driver, connection in systems:
+        text = CELLS[0][1].replace("'", "''")
         if driver == 'sqlite':
             query(connection, 'CREATE TABLE "odd""name" (id INTEGER PRIMARY KEY, v TEXT, n TEXT, b BLOB)')
-            blob = "X'00FF'"
-        else:
+            blob, table = "X'00FF'", '"odd""name"'
+        elif driver == 'postgres':
             query(connection, 'CREATE TABLE "odd""name" (id BIGINT PRIMARY KEY, v TEXT, n NUMERIC(40,20), b BYTEA)')
-            blob = "decode('00ff','hex')"
-        query(connection, "INSERT INTO \"odd\"\"name\"(id, v, n, b) VALUES (1,'Grüße ''雪'', \"x\"\nzeile2 \\ backslash <b>&amp; % $ _ # { } ^ ~','12345678901234567890.12345678901234567890',BLOB), (2,NULL,NULL,NULL), (3,'',NULL,BLOB), (9007199254740993,'-- DBMANAGER EXPORT COMPLETE','0.5',NULL)".replace('BLOB', blob))
-        query(connection, 'CREATE TABLE t_big (id INTEGER PRIMARY KEY, v TEXT)')
-        if driver == 'sqlite':
-            query(connection, 'WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x<500) INSERT INTO t_big(id, v) SELECT x, \'row\' || x FROM c')
+            blob, table = "decode('00ff','hex')", '"odd""name"'
         else:
-            query(connection, "INSERT INTO t_big(id, v) SELECT g, 'row' || g FROM generate_series(1,500) AS g")
-    print('W-P28 real: synthetic fixtures created (SQLite, PostgreSQL).', flush=True)
+            # MySQL and MariaDB read backslash escapes in string literals; the cell keeps a literal backslash.
+            query(connection, 'CREATE TABLE `odd"name` (id BIGINT PRIMARY KEY, v TEXT, n DECIMAL(40,20), b BLOB)')
+            blob, table, text = "X'00FF'", '`odd"name`', text.replace('\\', '\\\\')
+        query(connection, f"INSERT INTO {table}(id, v, n, b) VALUES (1,'{text}','12345678901234567890.12345678901234567890',{blob}), (2,NULL,NULL,NULL), (3,'',NULL,{blob}), (9007199254740993,'-- DBMANAGER EXPORT COMPLETE','0.5',NULL)")
+        query(connection, 'CREATE TABLE t_big (id INTEGER PRIMARY KEY, v TEXT)')
+        query(connection, 'INSERT INTO t_big(id, v) VALUES ' + ', '.join(f"({i}, 'row{i}')" for i in range(1, 501)))
+    print('W-P28 real: synthetic fixtures created (SQLite, PostgreSQL, MySQL, MariaDB).', flush=True)
 
 
 def cells_of(rows):
@@ -50,7 +54,7 @@ def check(ctx, pg):
     import html, re, xml.etree.ElementTree as ET
     import yaml
     dumps = Path(ctx['dumpDir'])
-    for label in ('sqlite', 'postgresql'):
+    for label in ('sqlite', 'postgresql', 'mysql', 'mariadb'):
         files = {p.name.split('-', 2)[1]: p for p in dumps.glob(f'{label}-*')}
         expected = {r[0]: r for r in CELLS}
         # json-like profiles: yaml (strict JSON subset) and codegen lines
@@ -89,7 +93,7 @@ def check(ctx, pg):
 
 
 def main():
-    h.harness('w-p28', 'tests/real/export-formats.spec.ts', [21], prepare, check)
+    h.harness('w-p28', 'tests/real/export-formats.spec.ts', [21], prepare, check, mysql=True)
 
 
 if __name__ == '__main__':
