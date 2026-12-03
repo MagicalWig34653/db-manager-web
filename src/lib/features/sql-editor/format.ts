@@ -125,6 +125,7 @@ export function formatSql(sql: string, driver: Driver): string | null {
   let clause = '';
   let breakAfterSelect = false;
   const stack: Frame[] = [];
+  const betweenAnd = betweenAnds(tokens);
   const dropWhitespace = () => {
     while (parts.length > 0 && WHITESPACE_ONLY.test(parts[parts.length - 1])) parts.pop();
   };
@@ -192,7 +193,7 @@ export function formatSql(sql: string, driver: Driver): string | null {
       } else if (
         (word === 'and' || word === 'or') &&
         (clause === 'where' || clause === 'on' || clause === 'having') &&
-        !isBetweenAnd(tokens, i)
+        !betweenAnd[i]
       ) {
         newline(base + 1);
       }
@@ -335,20 +336,28 @@ function hasTopLevelComma(tokens: Token[], from: number): boolean {
 }
 
 // "x BETWEEN a AND b": that AND belongs to BETWEEN and must not start a new line.
-function isBetweenAnd(tokens: Token[], index: number): boolean {
-  if (lower(tokens[index]) !== 'and') return false;
-  let depth = 0;
-  for (let j = index - 1; j >= 0; j--) {
+// One forward pass over all tokens: per parenthesis level, the last word among
+// BETWEEN, AND, OR, ON and the clause keywords decides. A matched ")" returns to
+// the enclosing level, an unmatched one starts a fresh level. Linear, so long runs
+// of unbalanced ")" cannot make formatting quadratic (formerly a backward scan per AND).
+function betweenAnds(tokens: Token[]): boolean[] {
+  const result = new Array<boolean>(tokens.length).fill(false);
+  const levels = [false];
+  for (let j = 0; j < tokens.length; j++) {
     const text = tokens[j].text;
-    if (text === ')') depth++;
-    else if (text === '(') {
-      if (depth === 0) return false;
-      depth--;
-    } else if (depth === 0 && tokens[j].kind === 'word') {
+    const top = levels.length - 1;
+    if (text === '(') levels.push(false);
+    else if (text === ')') {
+      if (top > 0) levels.pop();
+      else levels[0] = false;
+    } else if (tokens[j].kind === 'word') {
       const word = lower(tokens[j]);
-      if (word === 'between') return true;
-      if (word === 'and' || word === 'or' || word === 'on' || CLAUSES.has(word)) return false;
+      if (word === 'and') {
+        result[j] = levels[top];
+        levels[top] = false;
+      } else if (word === 'between') levels[top] = true;
+      else if (word === 'or' || word === 'on' || CLAUSES.has(word)) levels[top] = false;
     }
   }
-  return false;
+  return result;
 }
