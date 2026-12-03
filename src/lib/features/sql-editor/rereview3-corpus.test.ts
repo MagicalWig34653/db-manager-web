@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+// @vitest-environment node -- pure logic; node:sqlite is only resolvable outside the jsdom client bundle (Node 22)
 // Third review: NEW corpus (comment/line-ending mutations of statements from other sources) for the real-server differential.
 // Dump with DBM_CORPUS_OUT; static whitespace-only proof runs always.
 import { describe, expect, it } from 'vitest';

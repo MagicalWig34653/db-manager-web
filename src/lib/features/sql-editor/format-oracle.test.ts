@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+// @vitest-environment node -- pure logic; node:sqlite is only resolvable outside the jsdom client bundle (Node 22)
 // Independent proof that the formatter changes whitespace only. None of these checks uses the formatter's lexer:
 // (a) whitespace-free text of input and output is identical, (b) every literal/comment piece of a known pool occurs
 // byte-exact the same number of times, (c) idempotence, (d) results of really executing the unformatted and the

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+// @vitest-environment node -- pure logic; node:sqlite is only resolvable outside the jsdom client bundle (Node 22)
 // Re-review differential test (independent of lexer.ts): static whitespace-only proof with a separate scanner,
 // real SQLite execution of formatted vs unformatted statements, and a JSON dump consumed by
 // tests/differential/run-differential.py (PostgreSQL, MySQL, MariaDB). Set DBM_CORPUS_OUT to a directory to dump.
