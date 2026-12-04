@@ -91,7 +91,7 @@ describe('formatter limits hold', () => {
       );
       expect(ratio, sql.slice(0, 30)).toBeLessThan(5);
     }
-  });
+  }, 60_000); // 6 cases x 12 runs of ~100 kB took 7 s on a CI runner; the ratio is the check, not this limit
   it('refuses DELIMITER, routine bodies and open literals', () => {
     for (const sql of [
       'DELIMITER //\nCREATE PROCEDURE p() BEGIN SELECT 1; END//',

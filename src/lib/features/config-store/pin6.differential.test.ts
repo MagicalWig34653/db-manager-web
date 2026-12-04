@@ -29,7 +29,8 @@ describe.skipIf(!corpus)('client secret rules cover the backend rules', () => {
   });
 });
 
-describe('ReDoS on 1 MiB inputs', () => {
+// 1 MiB inputs timed several times each; the ratios are the check, the timeout only guards slow runners.
+describe('ReDoS on 1 MiB inputs', { timeout: 30_000 }, () => {
   const MiB = 1024 * 1024;
   const cases: [string, string][] = [
     ['a run', 'a'.repeat(MiB)],
