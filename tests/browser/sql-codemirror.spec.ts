@@ -49,6 +49,9 @@ async function setup(page: Page, options: { slow?: boolean } = {}): Promise<Seen
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByRole('checkbox', { name: 'Verlauf speichern' })).toBeVisible();
+  // The SQL view shows before the catalog has loaded; until then the app ignores Ctrl+Enter
+  // (connection busy). Clicks wait for the enabled run button, key presses do not, so wait here.
+  await expect(page.getByRole('button', { name: 'main.items', exact: true })).toBeVisible();
   return seen;
 }
 const box = (page: Page) => page.getByRole('textbox', { name: 'SQL-Abfrage', exact: true });
