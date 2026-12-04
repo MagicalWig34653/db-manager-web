@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { looksSecret } from './secrets';
+import { bestMs, growthRatio } from '$lib/testing/timing';
 
 // The corpus is NOT committed (it contains example tokens that secret scanning rightly flags). Generate it in the
 // backend repo: DBM_DIFF_OUT=<file> go test ./internal/configstore -run TestPin6DifferentialCorpus, then run this test
@@ -67,17 +68,38 @@ describe('ReDoS on 1 MiB inputs', () => {
   ];
   // DEFECT (Low): the DSN rule is quadratic ('a'*30 + ':' repeated, then '@'): 0.47 s at 100 000 chars (MAX_SQL), 1.4 s at 256 KiB,
   // 19 s at 1 MiB. Callers cap SQL at 100 000 characters first, so this is a freeze of at most about half a second, not a hang.
+  // Timings are compared on the same machine instead of fixed limits (flaky under CI load).
   it('the DSN rule scales linearly (256 KiB of a:b:c: pairs followed by @)', () => {
-    const text = ('a'.repeat(30) + ':').repeat(Math.floor((256 * 1024) / 31)) + '@';
-    const started = performance.now();
-    looksSecret(text);
-    expect(performance.now() - started).toBeLessThan(300);
+    const pairs = (bytes: number) => {
+      const text = ('a'.repeat(30) + ':').repeat(Math.floor(bytes / 31)) + '@';
+      return () => looksSecret(text);
+    };
+    expect(growthRatio(pairs, 64 * 1024)).toBeLessThan(8);
   });
-  it.each(cases)('%s stays fast', (_name, text) => {
+  // Harmless SQL of a given length; one timing per length is enough for all cases.
+  const plainCost = new Map<number, number>();
+  const plainMs = (length: number) => {
+    if (!plainCost.has(length)) {
+      const text = 'select a from t where b = 1 and '
+        .repeat(Math.ceil(length / 32))
+        .slice(0, length);
+      plainCost.set(
+        length,
+        bestMs(() => looksSecret(text)),
+      );
+    }
+    return plainCost.get(length)!;
+  };
+  it('plain SQL scales linearly (64 KiB against 256 KiB)', () => {
+    const plain = (bytes: number) => {
+      const text = 'select a from t where b = 1 and '.repeat(bytes / 32);
+      return () => looksSecret(text);
+    };
+    expect(growthRatio(plain, 64 * 1024)).toBeLessThan(8);
+  });
+  it.each(cases)('%s costs no more than plain SQL of the same length', (_name, text) => {
     expect(text.length).toBeLessThanOrEqual(MiB + 64);
-    const started = performance.now();
-    looksSecret(text);
-    const ms = performance.now() - started;
-    expect(ms).toBeLessThan(1500);
+    const ratio = bestMs(() => looksSecret(text)) / Math.max(plainMs(text.length), 1);
+    expect(ratio).toBeLessThan(5);
   });
 });

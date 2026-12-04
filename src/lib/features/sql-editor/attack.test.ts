@@ -4,6 +4,7 @@
 // When a defect is fixed the it case turns red; change it to a plain "it" then.
 import { describe, expect, it } from 'vitest';
 import { formatSql } from './format';
+import { growthRatio } from '$lib/testing/timing';
 import { placeholderNames, substitute, type VariableInput } from './variables';
 import { significantTexts, tokenize } from './lexer';
 import type { Driver } from '$lib/workbench';
@@ -113,12 +114,15 @@ describe('formatter: CONFIRMED semantic changes (whitespace inserted/removed ins
     const out = fmt('SELECT a b FROM t', 'postgresql');
     expect(out === null || out.includes('a b')).toBe(true);
   });
-  // F-9: cost grows quadratically with size (85 kB of statements: ~1.4 s, nested parentheses far worse).
-  it('formats 84 kB within 400 ms', () => {
-    const big = 'SELECT a, b FROM t WHERE x = 1 AND y = 2;\n'.repeat(2000);
-    const start = performance.now();
-    fmt(big, 'sqlite');
-    expect(performance.now() - start).toBeLessThan(400);
+  // F-9: cost grew quadratically with size (85 kB of statements: ~1.4 s, nested parentheses far worse).
+  // Compare 84 kB against 21 kB on the same machine instead of a fixed limit (flaky under CI load):
+  // about 2-3x now, 16x with the formatter of 72b4da0.
+  it('formats 84 kB of statements in linear time', () => {
+    const statements = (n: number) => {
+      const sql = 'SELECT a, b FROM t WHERE x = 1 AND y = 2;\n'.repeat(n);
+      return () => fmt(sql, 'sqlite');
+    };
+    expect(growthRatio(statements, 500)).toBeLessThan(8);
   });
 });
 

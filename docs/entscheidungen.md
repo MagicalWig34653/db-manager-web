@@ -4,9 +4,14 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 
 ## 2026-12-04: Laufzeittests messen relativ, nicht gegen eine feste Wanduhr
 
-- **Entscheidung:** Tests, die Laufzeitgrenzen absichern (z. B. pathologische Eingaben im
-  SQL-Formatierer), vergleichen gegen eine harmlose Eingabe gleicher Länge auf derselben
-  Maschine (bestes von 3, Faktor höchstens 5) statt gegen eine feste Grenze in Millisekunden.
+- **Entscheidung:** Unit-Tests, die Laufzeit absichern, vergleichen Messungen auf derselben
+  Maschine statt gegen feste Millisekunden (Helfer `src/lib/testing/timing.ts`: aufgewärmt, abwechselnd gemessen, bestes von 5):
+  - Ausreißer bei bestimmten Eingaben: gegen eine harmlose Eingabe gleicher Länge (`costRatio`, höchstens 5-fach).
+  - Allgemein überlineares Verhalten: 4-fache gegen einfache Eingabegröße (`growthRatio`, höchstens 8-fach;
+    linear etwa 4, quadratisch etwa 16).
+  - Browsertests (Playwright) sind nicht gemeint: Deren Zeitgrenzen sind Wartezeiten, keine Laufzeitmessung.
 - **Grund:** Die feste 1-s-Grenze schlug am 3.12. auf einem ausgelasteten CI-Runner fehl
-  (1685 ms). Der Vergleich hebt die Last auf und erkennt quadratisches Verhalten trotzdem
-  (alter Formatierer 11,4-fach, neuer etwa 1-fach). Commit e647638.
+  (1685 ms). Der Vergleich hebt die Last auf. Gegen die alten, quadratischen Stände sind die Tests
+  rot: Formatierer vor b864929 11- bis 17-fach, Formatierer 72b4da0 16-fach, DSN-Regel vor
+  807d890 14- bis 15-fach. Ein Vergleich gleicher Länge allein reicht nicht: Ist der Code für jede Eingabe
+  quadratisch, wird auch die harmlose Eingabe langsam. Commits e647638 und der Folge-Commit zur Abnahme.

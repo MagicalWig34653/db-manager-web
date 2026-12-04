@@ -10,6 +10,7 @@ import { Migration } from './migration.svelte';
 import { chunkBySize, MAX_BATCH_BYTES } from './model';
 import { recordServerHistory } from './record';
 import { anySecret, looksSecret } from './secrets';
+import { costRatio } from '$lib/testing/timing';
 import { ConfigStore, resetConfigStore } from './store.svelte';
 import { FakeConfigServer } from './testing';
 
@@ -43,10 +44,15 @@ describe('W-05 client secret rules at server level', () => {
     expect(anySecret({ a: ['x', { b: 'AKIAABCDEFGHIJKLMNOP' }] })).toBe(true);
   });
   it('scans a very long run without catastrophic backtracking', () => {
-    const started = Date.now();
-    looksSecret('a'.repeat(100000));
-    looksSecret('x:'.repeat(50000));
-    expect(Date.now() - started).toBeLessThan(2000);
+    // Against plain SQL of the same length instead of a fixed limit (flaky under CI load).
+    const plain = 'select a from t where b = 1 and '.repeat(3125); // 100 000 characters
+    for (const text of ['a'.repeat(100000), 'x:'.repeat(50000)])
+      expect(
+        costRatio(
+          () => looksSecret(text),
+          () => looksSecret(plain),
+        ),
+      ).toBeLessThan(5);
   });
   it('the outage buffer never stores such entries and drops them when loading', async () => {
     const buffer = new WriteBuffer(() => localStorage);
