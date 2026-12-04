@@ -5,7 +5,8 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 ## 2026-12-04: Laufzeittests messen relativ, nicht gegen eine feste Wanduhr
 
 - **Entscheidung:** Unit-Tests, die Laufzeit absichern, vergleichen Messungen auf derselben
-  Maschine statt gegen feste Millisekunden (Helfer `src/lib/testing/timing.ts`: aufgewärmt, abwechselnd gemessen, bestes von 5):
+  Maschine statt gegen feste Millisekunden (Helfer `src/lib/testing/timing.ts`: aufgewärmt, abwechselnd
+  gemessen, bestes von 5; die 35 Fälle à 1 MiB in `pin6.differential.test.ts` bestes von 2, damit die Suite schnell bleibt):
   - Ausreißer bei bestimmten Eingaben: gegen eine harmlose Eingabe gleicher Länge (`costRatio`, höchstens 5-fach).
   - Allgemein überlineares Verhalten: 4-fache gegen einfache Eingabegröße (`growthRatio`, höchstens 8-fach;
     linear etwa 4, quadratisch etwa 16).
@@ -14,4 +15,4 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
   (1685 ms). Der Vergleich hebt die Last auf. Gegen die alten, quadratischen Stände sind die Tests
   rot: Formatierer vor b864929 11- bis 17-fach, Formatierer 72b4da0 16-fach, DSN-Regel vor
   807d890 14- bis 15-fach. Ein Vergleich gleicher Länge allein reicht nicht: Ist der Code für jede Eingabe
-  quadratisch, wird auch die harmlose Eingabe langsam. Commits e647638 und der Folge-Commit zur Abnahme.
+  quadratisch, wird auch die harmlose Eingabe langsam. Commits e647638, 3835204, b18384e und 343f963.
