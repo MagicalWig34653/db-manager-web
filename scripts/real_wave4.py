@@ -7,7 +7,7 @@ verify-full) and the backend on random loopback ports, serves the production web
 proxy and runs one Playwright spec against it. Never uses a fixed port. Everything task-owned is removed.
 With mysql=True it also starts throwaway MySQL 8.4 and MariaDB 12.3 servers from the backend's scripts/dbfix.py (own
 CA, database `probe`, TLS verify-full); the backend trusts both CAs through one bundle and ctx carries mysqlPort,
-mariaPort and mysqlPassword for the spec. DBM_REAL_GREP restricts the Playwright tests (title filter)."""
+mariaPort, mysqlPassword and mysqlContainers (container names for independent client checks) for the spec. DBM_REAL_GREP restricts the Playwright tests (title filter)."""
 import hashlib, json, os, secrets, signal, subprocess, sys, tarfile, tempfile, time, urllib.request
 from pathlib import Path
 import importlib.util
@@ -128,7 +128,8 @@ def harness(label, spec, majors, sha_hook, after=None, mysql=False):
             wait(ready, 'stable PostgreSQL verify-full connection')
             ctx = {'token': token, 'password': password, 'postgresPort': pgport, 'backendURL': backend, 'outputDir': str(directory / 'results'), 'dumpDir': str(directory / 'dumps'), 'sha': sha, 'container': prefix}
             if mysql:
-                ctx.update(mysqlPort=int(mysql_fixtures.ports['mysql']), mariaPort=int(mysql_fixtures.ports['maria']), mysqlPassword=dbfix.PASSWORD)
+                ctx.update(mysqlPort=int(mysql_fixtures.ports['mysql']), mariaPort=int(mysql_fixtures.ports['maria']), mysqlPassword=dbfix.PASSWORD,
+                           mysqlContainers={name: mysql_fixtures.prefix + '-' + name for name in ('mysql', 'maria')})
                 for system in ('mysql', 'maria'):
                     api(backend, '/api/v1/connections/test', token, {'connection': mysql_connection(ctx, system)})
             sha_hook(backend, token, pg, ctx)
