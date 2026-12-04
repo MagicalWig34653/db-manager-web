@@ -2,7 +2,7 @@
 // Re-review (W-P16) confirmed formatter defects. it.fails = confirmed defect (assertion states correct behavior);
 // it turns red as soon as the defect is fixed, then switch to it().
 import { describe, expect, it } from 'vitest';
-import { formatSql } from './format';
+import { formatSql, MAX_FORMAT_LENGTH } from './format';
 
 describe('formatter changes more than whitespace (confirmed on real servers)', () => {
   // Real PostgreSQL 18.6: SELECT 'x'<newline>'y' -> 'xy', but SELECT 'x' 'y' is a syntax error (42601).
@@ -60,7 +60,11 @@ describe('formatter limits hold', () => {
     expect(formatSql('select [open', 'sqlite')).toBeNull());
   it('PG open dollar quote is refused', () =>
     expect(formatSql('select $a$ open', 'postgresql')).toBeNull());
-  it('pathological inputs finish within a second', () => {
+  // A fixed wall-clock limit flaked on loaded CI runners (1685 ms on 3.12.). Measure each
+  // pathological input against a plain select list of the same length on the same machine,
+  // so runner load cancels out: linear stays near 1x, the quadratic defect fixed in
+  // b864929 was ~16x. Best of 3 absorbs JIT warm-up and GC pauses.
+  it('pathological inputs cost no more than a plain query of the same length', () => {
     const cases: [string, string][] = [
       ['SELECT 1 WHERE ' + ') AND '.repeat(15000), 'sqlite'],
       ['select 1 where x ' + 'or ) '.repeat(15000), 'sqlite'],
@@ -69,10 +73,19 @@ describe('formatter limits hold', () => {
       ['/*'.repeat(30000) + '*/'.repeat(30000) + 'select 1', 'postgresql'],
       ['select (1) '.repeat(9000), 'mysql'],
     ];
+    const best = (sql: string, d: string) => {
+      let min = Infinity;
+      for (let i = 0; i < 3; i++) {
+        const t = performance.now();
+        formatSql(sql, d as 'sqlite');
+        min = Math.min(min, performance.now() - t);
+      }
+      return min;
+    };
     for (const [sql, d] of cases) {
-      const t = performance.now();
-      formatSql(sql, d as 'sqlite');
-      expect(performance.now() - t, sql.slice(0, 30)).toBeLessThan(1000);
+      const len = Math.min(sql.length, MAX_FORMAT_LENGTH);
+      const plain = best('select ' + 'a,'.repeat((len - 8) >> 1) + 'b', d);
+      expect(best(sql, d) / Math.max(plain, 1), sql.slice(0, 30)).toBeLessThan(5);
     }
   });
   it('refuses DELIMITER, routine bodies and open literals', () => {
