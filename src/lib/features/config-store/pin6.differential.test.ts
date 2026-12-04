@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { looksSecret } from './secrets';
-import { bestMs, growthRatio } from '$lib/testing/timing';
+import { costRatio, growthRatio } from '$lib/testing/timing';
 
 // The corpus is NOT committed (it contains example tokens that secret scanning rightly flags). Generate it in the
 // backend repo: DBM_DIFF_OUT=<file> go test ./internal/configstore -run TestPin6DifferentialCorpus, then run this test
@@ -67,8 +67,8 @@ describe('ReDoS on 1 MiB inputs', { timeout: 30_000 }, () => {
     ['@ and colons', 'a:b@'.repeat(MiB / 4)],
     ['nonlinear candidate: x://', 'x://' + 'a:'.repeat(MiB / 2) + '/'],
   ];
-  // DEFECT (Low): the DSN rule is quadratic ('a'*30 + ':' repeated, then '@'): 0.47 s at 100 000 chars (MAX_SQL), 1.4 s at 256 KiB,
-  // 19 s at 1 MiB. Callers cap SQL at 100 000 characters first, so this is a freeze of at most about half a second, not a hang.
+  // Fixed in 807d890: the DSN rule was quadratic ('a'*30 + ':' repeated, then '@'): 0.47 s at 100 000 chars (MAX_SQL),
+  // 1.4 s at 256 KiB, 19 s at 1 MiB. With that version this test reports about 15x.
   // Timings are compared on the same machine instead of fixed limits (flaky under CI load).
   it('the DSN rule scales linearly (256 KiB of a:b:c: pairs followed by @)', () => {
     const pairs = (bytes: number) => {
@@ -77,20 +77,9 @@ describe('ReDoS on 1 MiB inputs', { timeout: 30_000 }, () => {
     };
     expect(growthRatio(pairs, 64 * 1024)).toBeLessThan(8);
   });
-  // Harmless SQL of a given length; one timing per length is enough for all cases.
-  const plainCost = new Map<number, number>();
-  const plainMs = (length: number) => {
-    if (!plainCost.has(length)) {
-      const text = 'select a from t where b = 1 and '
-        .repeat(Math.ceil(length / 32))
-        .slice(0, length);
-      plainCost.set(
-        length,
-        bestMs(() => looksSecret(text)),
-      );
-    }
-    return plainCost.get(length)!;
-  };
+  // Harmless SQL of the given length, the baseline for the cases below.
+  const plainSql = (length: number) =>
+    'select a from t where b = 1 and '.repeat(Math.ceil(length / 32)).slice(0, length);
   it('plain SQL scales linearly (64 KiB against 256 KiB)', () => {
     const plain = (bytes: number) => {
       const text = 'select a from t where b = 1 and '.repeat(bytes / 32);
@@ -100,7 +89,13 @@ describe('ReDoS on 1 MiB inputs', { timeout: 30_000 }, () => {
   });
   it.each(cases)('%s costs no more than plain SQL of the same length', (_name, text) => {
     expect(text.length).toBeLessThanOrEqual(MiB + 64);
-    const ratio = bestMs(() => looksSecret(text)) / Math.max(plainMs(text.length), 1);
+    const plain = plainSql(text.length);
+    // Best of 2 instead of 5: 35 inputs of 1 MiB each, the ratio is about 1 against a limit of 5.
+    const ratio = costRatio(
+      () => looksSecret(text),
+      () => looksSecret(plain),
+      2,
+    );
     expect(ratio).toBeLessThan(5);
   });
 });

@@ -8,18 +8,11 @@ const timed = (fn: () => unknown) => {
   return performance.now() - started;
 };
 
-/** Fastest of `runs` timings of `fn` in milliseconds; absorbs JIT warm-up and GC pauses. */
-export function bestMs(fn: () => unknown, runs = 3): number {
-  let min = Infinity;
-  for (let i = 0; i < runs; i++) min = Math.min(min, timed(fn));
-  return min;
-}
-
 /**
- * Fastest `fn` divided by fastest `baseline`. Both are warmed up and then timed alternately, so
- * JIT tier-up and load spikes hit both sides alike. The baseline is floored at 1 ms (timer noise).
+ * Fastest `fn` divided by fastest `baseline`. Both are warmed up once and then timed alternately,
+ * so JIT tier-up and load spikes hit both sides alike. The baseline is floored at 1 ms (timer noise).
  */
-function ratio(fn: () => unknown, baseline: () => unknown, runs = 5): number {
+function ratio(fn: () => unknown, baseline: () => unknown, runs: number): number {
   fn();
   baseline();
   let best = Infinity;
@@ -34,13 +27,16 @@ function ratio(fn: () => unknown, baseline: () => unknown, runs = 5): number {
 /**
  * How many times slower `fn` is than `baseline` (typically a harmless input of the same length).
  * Catches inputs that hit a slow path; cannot see code that is slow for every input.
+ * Lower `runs` for large inputs to keep the suite fast.
  */
-export const costRatio = (fn: () => unknown, baseline: () => unknown) => ratio(fn, baseline);
+export function costRatio(fn: () => unknown, baseline: () => unknown, runs = 5): number {
+  return ratio(fn, baseline, runs);
+}
 
 /**
  * Time for 4n divided by time for n. Linear code gives about 4, quadratic about 16; assert < 8.
  * Catches code that is super-linear for every input. Choose n so that the n run takes a few ms.
  */
-export function growthRatio(run: (n: number) => () => unknown, n: number): number {
-  return ratio(run(4 * n), run(n));
+export function growthRatio(run: (n: number) => () => unknown, n: number, runs = 5): number {
+  return ratio(run(4 * n), run(n), runs);
 }
