@@ -36,7 +36,20 @@ export function costRatio(fn: () => unknown, baseline: () => unknown, runs = 5):
 /**
  * Time for 4n divided by time for n. Linear code gives about 4, quadratic about 16; assert < 8.
  * Catches code that is super-linear for every input. Choose n so that the n run takes a few ms.
+ * A load spike can hit all runs of the large input (8.1 on a busy CI runner, 2-3 normally), so a ratio of
+ * `limit` or more is measured again, up to `attempts` times, and the lowest ratio counts. Quadratic code
+ * stays at about 16 in every attempt.
  */
-export function growthRatio(run: (n: number) => () => unknown, n: number, runs = 5): number {
-  return ratio(run(4 * n), run(n), runs);
+export function growthRatio(
+  run: (n: number) => () => unknown,
+  n: number,
+  runs = 5,
+  limit = 8,
+  attempts = 3,
+): number {
+  let lowest = Infinity;
+  for (let attempt = 0; attempt < attempts && lowest >= limit; attempt++) {
+    lowest = Math.min(lowest, ratio(run(4 * n), run(n), runs));
+  }
+  return lowest;
 }

@@ -2,6 +2,13 @@
 
 Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 
+## 2026-12-13: Wachstumsvergleich misst bei Ausreißern neu
+
+- **Entscheidung:** `growthRatio` (`src/lib/testing/timing.ts`) misst ein Verhältnis ab 8 bis zu dreimal und nimmt das kleinste.
+- **Grund:** Auf dem Web-`main` schlug `attack.test.ts` („84 kB in linearer Zeit“) auf einem ausgelasteten CI-Runner mit 8,11 gegen die
+  Grenze 8 fehl (Commits `340b599`, `c4c8247`; normal 2 bis 3). Eine Lastspitze traf alle Läufe der großen Eingabe. Quadratischer
+  Code bleibt in jedem Versuch bei etwa 16 und fällt weiter durch (Test `timing.test.ts`, vorher rot: 9 statt unter 8).
+
 ## 2026-12-13: PostgreSQL-Rollen im Browser-Echtlauf (Konten, API 0.15)
 
 - **Entscheidung:** `tests/real/accounts.spec.ts` deckt neben MySQL und MariaDB auch PostgreSQL-Rollen ab (anlegen, `CREATE` auf der
