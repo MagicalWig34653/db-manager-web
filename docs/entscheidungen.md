@@ -7,6 +7,9 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 - **Entscheidung:** `scripts/test-real-indexes.py` nutzt `real_wave4.py` (SQLite, PostgreSQL, MySQL 8.4, MariaDB 12.3,
   TLS verify-full) statt eines eigenen SQLite-Aufbaus; `tests/real/indexes.spec.ts` läuft je System. Verglichen werden
   nur die Zeilen der Antwort, nicht die ganze Antwort (`duration_ms` unterscheidet sich zwischen zwei gleichen Abfragen).
+- **Ergänzung (13.12.):** Ebenso `test-real-search.py` (Suche und Ersetzen) und `test-real-programs.py` (Views anlegen, ersetzen,
+  löschen); beide gegen Backend `5a85370` auf allen vier Systemen im ersten Lauf 4/4 grün, kein Produktfehler. Die
+  Schaltflächen der Seitenleiste werden über `^(\S+\.)?<Name>$` gefunden, weil die Beschriftung je System mit oder ohne Schema erscheint.
 - **Grund:** Keine zweite Lösung neben dem Harness der Wellen-4-Läufe. Erster Lauf am 13.12. (Backend `5a85370`): SQLite grün,
   die anderen drei nur im Antwortvergleich rot; mit Zeilenvergleich 4/4 grün, kein Produktfehler.
 
