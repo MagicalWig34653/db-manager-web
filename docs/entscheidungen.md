@@ -2,6 +2,15 @@
 
 Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 
+## 2026-12-13: PostgreSQL-Rollen im Browser-Echtlauf (Konten, API 0.15)
+
+- **Entscheidung:** `tests/real/accounts.spec.ts` deckt neben MySQL und MariaDB auch PostgreSQL-Rollen ab (anlegen, `CREATE` auf der
+  Datenbank vergeben, Passwort ändern, Löschen mit bestehender Berechtigung wird abgewiesen, Entziehen, Löschen); Wirkung über
+  `pg_roles`, `has_database_privilege` und echte Anmeldungen zurückgelesen.
+- **Grund:** Der Lauf am 13.12. (Backend `5a85370`, 3/3 grün) belegt: `DROP ROLE` mit bestehender Berechtigung zeigt in der
+  Oberfläche „Abgewiesen. Abhängigkeiten verhindern die Änderung.“ und ändert nichts; kein Produktfehler. Das Löschen im Test
+  zuerst ohne Entziehen zu erwarten war ein Testfehler (erster roter Lauf).
+
 ## 2026-12-13: Echtlauf Indizes läuft auf dem gemeinsamen Harness gegen alle vier Systeme
 
 - **Entscheidung:** `scripts/test-real-indexes.py` nutzt `real_wave4.py` (SQLite, PostgreSQL, MySQL 8.4, MariaDB 12.3,

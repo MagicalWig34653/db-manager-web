@@ -1,21 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Real run: user accounts (API 0.15) through the UI against the Go backend with throwaway MySQL 8.4 and MariaDB 12.3
-// (TLS verify-full). Run through scripts/test-real-accounts.py. Every effect is checked independently: the account
+// Real run: user accounts (API 0.15) through the UI against the Go backend with throwaway MySQL 8.4, MariaDB 12.3 and
+// PostgreSQL 18.6 roles (TLS verify-full). Run through scripts/test-real-accounts.py. Every effect is checked independently: the account
 // and its grants through /api/v1/query as root, the password through a real login with /api/v1/connections/test.
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 const config = JSON.parse(readFileSync(process.env.DBM_REAL_CONFIG!, 'utf8'));
 
-type Driver = 'mysql' | 'mariadb';
-const portOf = (driver: Driver) => (driver === 'mysql' ? config.mysqlPort : config.mariaPort);
-const connectionFor = (driver: Driver, username = 'root', password = config.mysqlPassword) => ({
-  driver: 'mysql',
+type Driver = 'mysql' | 'mariadb' | 'postgresql';
+const portOf = (driver: Driver) =>
+  driver === 'postgresql'
+    ? config.postgresPort
+    : driver === 'mysql'
+      ? config.mysqlPort
+      : config.mariaPort;
+/** Administrator of the fixture: root for MySQL and MariaDB (database `probe`), postgres for PostgreSQL (`w4_probe`). */
+const adminOf = (driver: Driver) =>
+  driver === 'postgresql'
+    ? { username: 'postgres', password: config.password, database: 'w4_probe' }
+    : { username: 'root', password: config.mysqlPassword, database: 'probe' };
+const connectionFor = (driver: Driver, username?: string, password?: string) => ({
+  driver: driver === 'postgresql' ? 'postgres' : 'mysql',
   host: 'localhost',
   port: portOf(driver),
-  username,
-  password,
-  database: 'probe',
+  ...adminOf(driver),
+  ...(username === undefined ? {} : { username, password }),
   tls_mode: 'verify-full',
 });
 async function query(request: APIRequestContext, driver: Driver, sql: string) {
@@ -42,12 +51,15 @@ async function connect(page: Page, driver: Driver) {
   await page.getByLabel('Zugriffstoken').fill(config.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
-  await page.getByRole('button', { name: 'MySQL / MariaDB' }).click();
-  await page.getByLabel('Datenbank', { exact: true }).fill('probe');
+  await page
+    .getByRole('button', { name: driver === 'postgresql' ? 'PostgreSQL' : 'MySQL / MariaDB' })
+    .click();
+  const admin = adminOf(driver);
+  await page.getByLabel('Datenbank', { exact: true }).fill(admin.database);
   await page.getByLabel('Host', { exact: true }).fill('localhost');
   await page.getByLabel('Port', { exact: true }).fill(String(portOf(driver)));
-  await page.getByLabel('Benutzername').fill('root');
-  await page.getByLabel('Passwort', { exact: true }).fill(config.mysqlPassword);
+  await page.getByLabel('Benutzername').fill(admin.username);
+  await page.getByLabel('Passwort', { exact: true }).fill(admin.password);
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
   await page.evaluate(() => {
@@ -58,7 +70,7 @@ async function connect(page: Page, driver: Driver) {
 const form = (page: Page) => page.getByRole('group', { name: 'Änderung vorbereiten' });
 
 /** Confirms the shown plan (typed identity and secret only where the plan asks) and executes it once. */
-async function confirmAndExecute(page: Page, secret?: string) {
+async function confirmAndExecute(page: Page, secret?: string, outcome: 'done' | 'failed' = 'done') {
   const confirmation = page.getByRole('group', { name: 'Plan bestätigen' });
   await confirmation.getByLabel('Ich habe den Plan und die Warnungen geprüft.').check();
   const typed = confirmation.getByLabel('Getippte Kontokennung');
@@ -82,6 +94,11 @@ async function confirmAndExecute(page: Page, secret?: string) {
   const execute = confirmation.getByRole('button', { name: 'Bestätigt ausführen' });
   await expect(execute, await confirmation.innerText()).toBeEnabled();
   await execute.click();
+  if (outcome === 'failed') {
+    // The backend refuses (dependencies) and the UI says so; nothing was changed.
+    await expect(page.getByText(/^Abgewiesen\./)).toBeVisible();
+    return;
+  }
   await expect(page.getByRole('status').filter({ hasText: 'Abgeschlossen.' })).toBeVisible();
   await page.getByRole('button', { name: 'Neuen Plan vorbereiten' }).click();
 }
@@ -176,3 +193,118 @@ for (const driver of ['mysql', 'mariadb'] as const) {
     }
   });
 }
+
+test('postgresql: real role is created, granted, given a new password and dropped through the UI', async ({
+  page,
+  request,
+}) => {
+  const driver = 'postgresql';
+  const user = 'dbm_probe_' + randomBytes(3).toString('hex');
+  const first = 'Pw1-' + randomBytes(12).toString('hex');
+  const second = 'Pw2-' + randomBytes(12).toString('hex');
+  const executes: string[] = [];
+  page.on('request', (item) => {
+    if (
+      item.method() === 'POST' &&
+      /\/api\/v15\/accounts\/(create|grant|revoke|password|drop)$/.test(item.url())
+    )
+      executes.push(item.url());
+  });
+  const roles = async () =>
+    (await query(request, driver, `SELECT rolname FROM pg_roles WHERE rolname='${user}'`)).map(
+      (row) => row[0],
+    );
+  try {
+    await connect(page, driver);
+
+    // Create a role with a password.
+    await form(page).getByLabel('Aktion', { exact: true }).selectOption('create');
+    await form(page).getByLabel('Neuer Name').fill(user);
+    await form(page).getByRole('button', { name: 'Plan anzeigen' }).click();
+    await expect(page.getByRole('region', { name: 'Geplante SQL-Anweisungen' })).toContainText(
+      'CREATE ROLE',
+    );
+    await expect(page.getByRole('region', { name: 'Geplante SQL-Anweisungen' })).not.toContainText(
+      first,
+    );
+    await confirmAndExecute(page, first);
+    expect(await roles()).toEqual([user]);
+
+    // Grant CREATE on the database (not given to PUBLIC by default): the catalog shows it afterwards.
+    await page.getByRole('button', { name: 'Liste neu laden' }).click();
+    await page.getByTestId('account-list').getByRole('button', { name: user, exact: true }).click();
+    await form(page).getByLabel('Aktion', { exact: true }).selectOption('grant');
+    await form(page).getByLabel('Geltungsbereich').selectOption('database');
+    await form(page).getByLabel('Recht', { exact: true }).selectOption('CREATE');
+    await form(page).getByLabel('Datenbank', { exact: true }).fill('w4_probe');
+    await form(page).getByRole('button', { name: 'Plan anzeigen' }).click();
+    await expect(page.getByRole('region', { name: 'Geplante SQL-Anweisungen' })).toContainText(
+      'GRANT CREATE',
+    );
+    await confirmAndExecute(page);
+    expect(
+      await query(
+        request,
+        driver,
+        `SELECT has_database_privilege('${user}', 'w4_probe', 'CREATE')::text`,
+      ),
+    ).toEqual([['true']]);
+    expect(await login(request, driver, user, first)).toBe(200);
+
+    // Set a new password: the old one stops working, the new one logs in.
+    await page.getByTestId('account-list').getByRole('button', { name: user, exact: true }).click();
+    await form(page).getByLabel('Aktion', { exact: true }).selectOption('password');
+    await form(page).getByRole('button', { name: 'Plan anzeigen' }).click();
+    await expect(page.getByRole('region', { name: 'Geplante SQL-Anweisungen' })).not.toContainText(
+      second,
+    );
+    await confirmAndExecute(page, second);
+    expect(await login(request, driver, user, second)).toBe(200);
+    expect(await login(request, driver, user, first)).not.toBe(200);
+
+    // PostgreSQL refuses to drop a role that still holds a privilege: the drop fails visibly and the role stays.
+    const drop = async (outcome: 'done' | 'failed') => {
+      await page.getByRole('button', { name: 'Liste neu laden' }).click();
+      await page
+        .getByTestId('account-list')
+        .getByRole('button', { name: user, exact: true })
+        .click();
+      await form(page).getByLabel('Aktion', { exact: true }).selectOption('drop');
+      await form(page).getByRole('button', { name: 'Plan anzeigen' }).click();
+      await expect(page.getByRole('region', { name: 'Geplante SQL-Anweisungen' })).toContainText(
+        'DROP ROLE',
+      );
+      return confirmAndExecute(page, undefined, outcome);
+    };
+    await drop('failed');
+    expect(await roles()).toEqual([user]);
+
+    // Revoke the privilege through the UI, then the drop (destructive: the exact role name must be typed) succeeds.
+    await connect(page, driver);
+    await page.getByTestId('account-list').getByRole('button', { name: user, exact: true }).click();
+    await form(page).getByLabel('Aktion', { exact: true }).selectOption('revoke');
+    await form(page).getByLabel('Geltungsbereich').selectOption('database');
+    await form(page).getByLabel('Recht', { exact: true }).selectOption('CREATE');
+    await form(page).getByLabel('Datenbank', { exact: true }).fill('w4_probe');
+    await form(page).getByRole('button', { name: 'Plan anzeigen' }).click();
+    await expect(page.getByRole('region', { name: 'Geplante SQL-Anweisungen' })).toContainText(
+      'REVOKE CREATE',
+    );
+    await confirmAndExecute(page);
+    expect(
+      await query(
+        request,
+        driver,
+        `SELECT has_database_privilege('${user}', 'w4_probe', 'CREATE')::text`,
+      ),
+    ).toEqual([['false']]);
+    await drop('done');
+    expect(await roles()).toEqual([]);
+    expect(await login(request, driver, user, second)).not.toBe(200);
+    // create, grant, password, failed drop, revoke, drop
+    expect(executes).toHaveLength(6);
+  } finally {
+    await query(request, driver, `REVOKE ALL ON DATABASE w4_probe FROM ${user}`).catch(() => []);
+    await query(request, driver, `DROP ROLE IF EXISTS ${user}`).catch(() => []);
+  }
+});
