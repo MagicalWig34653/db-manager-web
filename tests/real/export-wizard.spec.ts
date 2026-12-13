@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Real run: the export wizard against the Go backend. Files are saved for independent checks by
-// scripts/test-real-export.py (restore into a fresh database, JSON/CSV readers, row comparison).
+// Real run: the export wizard against the Go backend (SQLite, PostgreSQL, MySQL 8.4 and MariaDB 12.3). Files are saved
+// for independent checks by scripts/test-real-export.py (restore into a fresh database, JSON/CSV readers, row comparison).
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,7 +26,11 @@ async function exportFile(page: Page, run: Run, dir: string): Promise<string | n
   await page.getByLabel(run.format, { exact: true }).check();
   await page.getByLabel('Mit GZip komprimieren (.gz)').setChecked(!!run.gzip);
   await page.getByTestId('max-rows').fill(run.maxRows ?? '');
-  const download = page.waitForEvent('download', { timeout: 15000 }).catch(() => null);
+  // 60 s like the extended formats: under machine load a MySQL download took longer than 15 s (ECHTLAUF-WELLE4-MYSQL).
+  // The cut stream must never download, so waiting 15 s for it is enough.
+  const download = page
+    .waitForEvent('download', { timeout: run.maxRows ? 15000 : 60000 })
+    .catch(() => null);
   await page.getByTestId('start').click();
   const file = await download;
   if (!file) return null;
@@ -35,11 +39,14 @@ async function exportFile(page: Page, run: Run, dir: string): Promise<string | n
   return path;
 }
 
-for (const driver of ['sqlite', 'postgresql']) {
+const mysqlFamily = (driver: string) => driver === 'mysql' || driver === 'mariadb';
+
+for (const driver of ['sqlite', 'postgresql', 'mysql', 'mariadb']) {
   test(`${driver}: real export wizard downloads verified dumps and rejects a cut stream`, async ({
     page,
   }) => {
-    const database = driver === 'sqlite' ? 'p11_src' : 'p11_probe';
+    const database =
+      driver === 'sqlite' ? 'p11_src' : driver === 'postgresql' ? 'w4_probe' : 'probe';
     const dir = config.dumpDir;
     mkdirSync(dir, { recursive: true });
     const urls: string[] = [];
@@ -54,12 +61,20 @@ for (const driver of ['sqlite', 'postgresql']) {
     await page.getByRole('button', { name: 'Übernehmen' }).click();
     await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
     if (driver === 'postgresql') await page.getByRole('button', { name: 'PostgreSQL' }).click();
+    if (mysqlFamily(driver)) await page.getByRole('button', { name: 'MySQL / MariaDB' }).click();
     await page.getByLabel('Datenbank', { exact: true }).fill(database);
     if (driver === 'postgresql') {
       await page.getByLabel('Host', { exact: true }).fill('localhost');
       await page.getByLabel('Port', { exact: true }).fill(String(config.postgresPort));
       await page.getByLabel('Benutzername').fill('postgres');
       await page.getByLabel('Passwort', { exact: true }).fill(config.password);
+    }
+    if (mysqlFamily(driver)) {
+      await page.getByLabel('Host', { exact: true }).fill('localhost');
+      const port = driver === 'mysql' ? config.mysqlPort : config.mariaPort;
+      await page.getByLabel('Port', { exact: true }).fill(String(port));
+      await page.getByLabel('Benutzername').fill('root');
+      await page.getByLabel('Passwort', { exact: true }).fill(config.mysqlPassword);
     }
     await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
     await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
@@ -110,6 +125,7 @@ for (const driver of ['sqlite', 'postgresql']) {
 
     expect(urls.join('\n')).not.toContain(config.token);
     expect(urls.join('\n')).not.toContain(config.password);
+    expect(urls.join('\n')).not.toContain(config.mysqlPassword);
     expect(page.url()).not.toMatch(/password|token|SELECT/i);
   });
 }
