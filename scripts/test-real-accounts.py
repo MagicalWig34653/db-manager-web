@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 """W-P15: run the production web UI user accounts (create, grant, password, drop) against a real Go backend with
-throwaway MySQL 8.4 and MariaDB 12.3 (TLS verify-full, root of the dbfix fixture). Effects are read back as root and
-through real logins. Backend: DBM_BACKEND_REPO / DBM_BACKEND_REV. PostgreSQL roles are covered by the backend suite."""
+throwaway MySQL 8.4 and MariaDB 12.3 (TLS verify-full, root of the dbfix fixture) and PostgreSQL 18.6 roles (superuser
+postgres). Effects are read back as the administrator and through real logins. Backend: DBM_BACKEND_REPO / DBM_BACKEND_REV."""
 import importlib.util
 from pathlib import Path
 
