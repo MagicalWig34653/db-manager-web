@@ -16,8 +16,8 @@ TEXT = 'Grüße \'雪\', "x"\nzeile2 \\ backslash'
 CANON = {
     'sqlite': 'SELECT quote(id), quote(v), quote(n), quote(b) FROM "odd""name" ORDER BY id',
     'postgres': "SELECT id::text, replace(quote_nullable(v), chr(10), '~LF~'), quote_nullable(n::text), coalesce(encode(b,'hex'),'NULL') FROM \"odd\"\"name\" ORDER BY id",
-    # QUOTE() escapes newline and backslash itself, so the batch client output needs no further unescaping (--raw).
-    'mysql': "SELECT CAST(id AS CHAR), QUOTE(v), QUOTE(n), COALESCE(HEX(b),'NULL') FROM `odd\"name` ORDER BY id",
+    # QUOTE() escapes backslash and quote but not the line feed, which would split the row in the batch client output (--raw).
+    'mysql': "SELECT CAST(id AS CHAR), REPLACE(QUOTE(v), CHAR(10), '~LF~'), QUOTE(n), COALESCE(HEX(b),'NULL') FROM `odd\"name` ORDER BY id",
 }
 # dump file label -> (source connection key, canonical query, fixture container key)
 SYSTEMS = {'sqlite': ('sqlite', 'sqlite', None), 'postgresql': ('postgres', 'postgres', None),

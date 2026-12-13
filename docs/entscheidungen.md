@@ -2,6 +2,16 @@
 
 Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 
+## 2026-12-13: Echtlauf-Vergleich maskiert Zeilenumbrüche je System selbst
+
+- **Entscheidung:** `scripts/test-real-export.py` vergleicht die zurückgespielten Zeilen über eine
+  Abfrage je System; Zeilenumbrüche werden in der Abfrage durch `~LF~` ersetzt (PostgreSQL und MySQL/MariaDB
+  gleich). Quelle und Rückspiel laufen durch dieselbe Abfrage.
+- **Grund:** MySQL-`QUOTE()` maskiert Backslash und Anführungszeichen, aber nicht den Zeilenumbruch. Der Batch-Client
+  (`--raw`) gab ihn roh aus, das Skript zerlegte die Zeile, und der Vergleich schlug fehl, obwohl Dump und Daten
+  gleich waren (Echtlauf Exportwizard MySQL/MariaDB am 13.12., Backend `5a85370`: Playwright 4/4 grün, nur dieser
+  Vergleich rot; mit Fix alle vier Systeme grün).
+
 ## 2026-12-04: Laufzeittests messen relativ, nicht gegen eine feste Wanduhr
 
 - **Entscheidung:** Unit-Tests, die Laufzeit absichern, vergleichen Messungen auf derselben
