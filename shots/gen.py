@@ -85,7 +85,7 @@ test('s10', async ({ page }) => {
   await page.goto('/#/db/synthetic/export');
   await expect(page.getByTestId('export-panel')).toBeVisible();
   await all(page, 's7-export', '[data-testid="problems"]');
-  await all(page, 's10-export', 'input[type="number"]');
+  await all(page, 's10-export', '[data-testid="timeout"]');
 });
 """)
 write('sql-batch', """
