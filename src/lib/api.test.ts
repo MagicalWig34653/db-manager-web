@@ -196,7 +196,18 @@ describe('database errors name the step that failed (HIG S8)', () => {
   const connection = toConnection(draft);
 
   it('points to the login data when connecting fails', async () => {
-    await expect(failing().test(connection, 't')).rejects.toThrow(/Benutzername und Passwort/);
+    const network = toConnection({
+      ...draft,
+      driver: 'postgresql',
+      host: 'db.invalid',
+      port: 5432,
+      username: 'u',
+      password: 'p',
+    });
+    await expect(failing().test(network, 't')).rejects.toThrow(/Benutzername und Passwort/);
+  });
+  it('does not ask for a password when a SQLite file cannot be opened', async () => {
+    await expect(failing().test(connection, 't')).rejects.toThrow(/Datenbankdatei/);
   });
   it('points to the statement when a query fails', async () => {
     await expect(

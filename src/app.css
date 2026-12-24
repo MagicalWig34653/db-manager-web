@@ -1763,6 +1763,12 @@ kbd {
 }
 
 /* Loading placeholder in the shape of the content (HIG S6). */
+.table-feedback {
+  flex-wrap: wrap;
+}
+.table-feedback .skeleton {
+  flex: 1 1 100%;
+}
 .skeleton::after {
   content: '';
   display: block;
