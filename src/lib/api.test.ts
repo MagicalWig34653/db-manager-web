@@ -179,3 +179,26 @@ describe('API transport', () => {
     ).rejects.toThrow('Spalten');
   });
 });
+
+describe('database errors name the step that failed (HIG S8)', () => {
+  const failing = () =>
+    new ApiClient(
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: { code: 'database_error', message: 'x' } }), {
+            status: 422,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+      ) as unknown as typeof fetch,
+    );
+  const connection = { driver: 'sqlite' as const, database: 'a.db' };
+
+  it('points to the login data when connecting fails', async () => {
+    await expect(failing().test(connection, 't')).rejects.toThrow(/Benutzername und Passwort/);
+  });
+  it('points to the statement when a query fails', async () => {
+    await expect(
+      failing().query({ connection, sql: 'selec 1' } as never, 't', new AbortController().signal),
+    ).rejects.toThrow(/SQL/);
+  });
+});

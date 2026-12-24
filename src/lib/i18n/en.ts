@@ -2092,6 +2092,10 @@ export const en = {
       'The query was canceled or reached its time limit. Changes that were already executed may remain.',
     database_error:
       'The database operation failed. Check the connection, SQL and database privileges.',
+    connect_failed:
+      'Signing in to the database failed. Check user name and password, then host, port and database name.',
+    query_failed:
+      'The database rejected the statement. Check the spelling of your SQL and whether your user may run it.',
     row_conflict:
       'The row was changed or removed in the meantime. Reload the data; this change is not sent again automatically.',
     insert_conflict:

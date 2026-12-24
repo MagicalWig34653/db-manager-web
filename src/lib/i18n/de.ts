@@ -2136,6 +2136,10 @@ export const de = {
       'Die Abfrage wurde abgebrochen oder ihr Zeitlimit wurde erreicht. Bereits ausgeführte Änderungen können bestehen bleiben.',
     database_error:
       'Die Datenbankoperation ist fehlgeschlagen. Prüfe Verbindung, SQL und Datenbankrechte.',
+    connect_failed:
+      'Die Anmeldung an der Datenbank ist fehlgeschlagen. Prüfe Benutzername und Passwort, dann Host, Port und Datenbankname.',
+    query_failed:
+      'Die Datenbank hat die Anweisung abgelehnt. Prüfe die Schreibweise deines SQL und ob dein Benutzer die Rechte dafür hat.',
     row_conflict:
       'Die Zeile wurde zwischenzeitlich geändert oder entfernt. Lade die Daten neu; diese Änderung wird nicht automatisch erneut gesendet.',
     insert_conflict:
