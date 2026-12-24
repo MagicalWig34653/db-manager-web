@@ -2092,6 +2092,8 @@ export const en = {
       'The query was canceled or reached its time limit. Changes that were already executed may remain.',
     database_error:
       'The database operation failed. Check the connection, SQL and database privileges.',
+    open_failed:
+      'The database file cannot be opened. Check the file name and the access rights on the server.',
     connect_failed:
       'Signing in to the database failed. Check user name and password, then host, port and database name.',
     query_failed:
