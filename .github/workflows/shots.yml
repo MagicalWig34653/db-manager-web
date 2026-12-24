@@ -1,0 +1,32 @@
+name: Screenshots
+on:
+  push:
+    branches: [brain/hig-shots]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Before and after
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/before" origin/main
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/before/node_modules"
+          python3 shots/gen.py "$PWD" "$PWD/shots/b3.html"
+          python3 shots/gen.py "$RUNNER_TEMP/before"
+          mkdir -p out/after out/before
+          SHOTS="$PWD/out/after" PORT=4611 npx playwright test -c playwright.shots.config.ts || true
+          (cd "$RUNNER_TEMP/before" && SHOTS="$GITHUB_WORKSPACE/out/before" PORT=4612 npx playwright test -c playwright.shots.config.ts) || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: out
