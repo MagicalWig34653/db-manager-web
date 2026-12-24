@@ -91,7 +91,7 @@ describe('API transport', () => {
           ),
         ),
     );
-    await expect(client.test(toConnection(draft), '')).rejects.toThrow('Prüfe Verbindung');
+    await expect(client.test(toConnection(draft), '')).rejects.toThrow('Anmeldung an der Datenbank');
     await expect(client.test(toConnection(draft), '')).rejects.not.toThrow(
       'synthetic-private-value',
     );
@@ -191,14 +191,14 @@ describe('database errors name the step that failed (HIG S8)', () => {
           }),
       ) as unknown as typeof fetch,
     );
-  const connection = { driver: 'sqlite' as const, database: 'a.db' };
+  const connection = toConnection(draft);
 
   it('points to the login data when connecting fails', async () => {
     await expect(failing().test(connection, 't')).rejects.toThrow(/Benutzername und Passwort/);
   });
   it('points to the statement when a query fails', async () => {
     await expect(
-      failing().query({ connection, sql: 'selec 1' } as never, 't', new AbortController().signal),
+      failing().query({ connection, sql: 'selec 1', max_rows: 10, timeout_ms: 1000 } as never, 't', new AbortController().signal),
     ).rejects.toThrow(/SQL/);
   });
 });
