@@ -2,6 +2,15 @@
 
 Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 
+## 2026-12-24: HIG-Behebung (Karte 402986A6, Prüfung A5D40FF1)
+
+- **Entscheidung:** In der Oberfläche heißt es „Server“ statt „Backend“, „Serverzugang“ statt „Backend-Zugang“ und „Zugangsschlüssel“
+  statt „Zugriffstoken“. Anonyme MariaDB/MySQL-Konten (leerer Name) werden gezählt und ausgeblendet, statt die Kontenliste zu verwerfen.
+  Die Reiterleisten (B3) bleiben unverändert, bis Lino den Bildvorschlag angenommen hat.
+- **Grund:** Befund S4 (Entwicklersprache) und B2; der API-Vertrag verlangt Kontonamen mit mindestens einem Zeichen, ein solches
+  Konto ließe sich nicht bearbeiten. Der Server meldet falsches Passwort, SQL-Fehler und Rechtefehler mit demselben Code
+  `database_error`; die Oberfläche unterscheidet daher nur nach Schritt (Anmelden oder Anweisung), nicht nach Ursache.
+
 ## 2026-12-13: Wachstumsvergleich misst bei Ausreißern neu
 
 - **Entscheidung:** `growthRatio` (`src/lib/testing/timing.ts`) misst ein Verhältnis ab 8 bis zu dreimal und nimmt das kleinste.
