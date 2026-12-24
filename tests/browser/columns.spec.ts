@@ -66,6 +66,13 @@ async function open(page: Page) {
     .getByRole('button', { name: 'Spalten' })
     .click();
   await expect(page.getByTestId('column-list')).toBeVisible();
+  // HIG S11: type names stay on one line; the table scrolls instead.
+  expect(
+    await page
+      .getByTestId('column-list')
+      .locator('th, code')
+      .evaluateAll((nodes) => nodes.every((node) => node.getBoundingClientRect().height < 40)),
+  ).toBe(true);
 }
 const noOverflow = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(

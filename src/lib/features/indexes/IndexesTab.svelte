@@ -527,6 +527,15 @@
     text-align: left;
     vertical-align: top;
   }
+  /* Narrow screens scroll the tables instead of breaking words (HIG S11). */
+  table {
+    min-width: 36rem;
+    overflow-wrap: normal;
+  }
+  th,
+  code {
+    white-space: nowrap;
+  }
   caption {
     text-align: left;
     font-weight: 600;

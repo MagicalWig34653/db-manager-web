@@ -644,8 +644,13 @@
     text-align: left;
     vertical-align: top;
   }
+  /* Narrow screens scroll the table instead of breaking words (HIG S11). */
+  th,
   code {
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+  }
+  td.name {
+    min-width: 8rem;
   }
   .row-actions {
     display: flex;
