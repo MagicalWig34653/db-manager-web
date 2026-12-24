@@ -139,7 +139,7 @@ test('unavailable backend drivers never report a successful connection', async (
   await page.goto('/');
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await expect(
-    page.getByText('Dieses Backend bietet derzeit keine Datenbanktreiber an.'),
+    page.getByText('Dieser Server bietet derzeit keine Datenbanktreiber an.'),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Verbinden', exact: true })).toBeDisabled();
 });
