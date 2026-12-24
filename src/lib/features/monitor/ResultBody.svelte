@@ -195,7 +195,7 @@
   .hints small {
     display: block;
     color: var(--muted-foreground);
-    font-size: 10px;
+    font-size: 11px;
   }
   .table-scroll:focus-visible {
     outline: 2px solid var(--ring);

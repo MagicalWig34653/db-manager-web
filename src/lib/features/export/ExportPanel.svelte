@@ -587,7 +587,7 @@
     border: 1px solid #d9e2ee;
     border-radius: 6px;
     padding: 6px 8px;
-    background: white;
+    background: var(--surface);
     max-width: 100%;
     box-sizing: border-box;
     font: inherit;

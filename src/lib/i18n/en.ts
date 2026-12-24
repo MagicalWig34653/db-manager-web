@@ -178,7 +178,7 @@ export const en = {
     loading: 'Loading objects …',
     sessionOnly: 'Only in this session',
     noStoredCredentials: 'No stored credentials',
-    emptyHint: 'Your tables and views<br />appear after connecting.',
+    emptyHint: 'Your tables and views appear after connecting.',
     view: 'View',
   },
   shared: {
@@ -251,7 +251,7 @@ export const en = {
     toRun: 'to run',
     noRounding: 'Values are displayed without numeric rounding',
     ready: 'Ready for your first query',
-    emptyText: 'Run a query to see data, columns and<br class="desktop-break" /> feedback here.',
+    emptyText: 'Run a query to see data, columns and feedback here.',
     placeholder:
       '-- Write your SQL query here.\n-- Execution starts only with “Run” or ⌘ / Ctrl + Enter.',
     resultTab: 'Result {n}',

@@ -338,7 +338,7 @@
     overflow-wrap: anywhere;
   }
   .warning {
-    color: #9b341d;
+    color: var(--destructive);
   }
   article {
     border-top: 1px solid #d9e2ee;

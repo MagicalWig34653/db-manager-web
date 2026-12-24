@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Static guards for HIG findings S1, S2, S5 and S10 (card A5D40FF1).
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const files = readdirSync('src', { recursive: true, encoding: 'utf8' })
+  .filter((file) => /\.(svelte|css)$/.test(file))
+  .map((file) => `src/${file}`);
+const offending = (pattern: RegExp) =>
+  files.flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(pattern)].map((match) => `${file}: ${match[0]}`),
+  );
+
+describe('HIG guards', () => {
+  it('has no markup in translated strings', () => {
+    for (const file of ['src/lib/i18n/de.ts', 'src/lib/i18n/en.ts'])
+      expect(readFileSync(file, 'utf8')).not.toContain('<br');
+  });
+  it('uses no font size below 11px', () => {
+    expect(offending(/font-size:\s*([1-9]|10)px/g)).toEqual([]);
+  });
+  it('does not hard-code light backgrounds or dark red text', () => {
+    expect(offending(/(background:\s*white\b|#9b341d)/g)).toEqual([]);
+  });
+});

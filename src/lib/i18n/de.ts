@@ -183,7 +183,7 @@ export const de = {
     loading: 'Objekte werden geladen …',
     sessionOnly: 'Nur in dieser Sitzung',
     noStoredCredentials: 'Keine gespeicherten Zugangsdaten',
-    emptyHint: 'Deine Tabellen und Views<br />erscheinen nach dem Verbinden.',
+    emptyHint: 'Deine Tabellen und Views erscheinen nach dem Verbinden.',
     view: 'View',
   },
   shared: {
@@ -257,7 +257,7 @@ export const de = {
     noRounding: 'Werte werden ohne numerische Rundung angezeigt',
     ready: 'Bereit für deine erste Abfrage',
     emptyText:
-      'Führe eine Abfrage aus, um Daten, Spalten und<br class="desktop-break" /> Rückmeldungen hier zu sehen.',
+      'Führe eine Abfrage aus, um Daten, Spalten und Rückmeldungen hier zu sehen.',
     placeholder:
       '-- Schreibe hier deine SQL-Abfrage.\n-- Ausgeführt wird erst mit „Ausführen“ oder ⌘ / Strg + Enter.',
     resultTab: 'Ergebnis {n}',

@@ -95,7 +95,7 @@ aside {
 .brand small {
   display: block;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 3px;
 }
 .sidebar-content {
@@ -108,7 +108,7 @@ aside {
   align-items: center;
   justify-content: space-between;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 1.3px;
 }
@@ -157,7 +157,7 @@ aside {
 .connection-card small {
   display: block;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 4px;
 }
 .connection-glyph {
@@ -203,7 +203,7 @@ aside {
 .sidebar-footer small {
   display: block;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 3px;
 }
 .main-shell {
@@ -260,7 +260,7 @@ main {
 }
 .eyebrow {
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 1.4px;
   margin: 0 0 11px;
@@ -285,7 +285,7 @@ h1 {
   padding: 7px 10px;
   border: 1px solid var(--border);
   border-radius: 7px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-foreground);
   background: var(--surface);
   white-space: nowrap;
@@ -331,13 +331,13 @@ h1 {
 }
 .onboarding p {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
   margin: 5px 0 0;
 }
 .onboarding button {
   background: var(--surface);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-foreground);
 }
 .editor-panel,
@@ -372,7 +372,7 @@ h1 {
 }
 .query-tab [data-slot='badge'] {
   font-family: ui-monospace, monospace;
-  font-size: 8px;
+  font-size: 11px;
   border-radius: 4px;
   padding: 0 4px;
   height: 15px;
@@ -381,7 +381,7 @@ h1 {
 }
 .editor-hint {
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -392,7 +392,7 @@ kbd {
   border-radius: 4px;
   background: var(--surface);
   padding: 2px 5px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted-foreground);
   font-family: inherit;
   white-space: nowrap;
@@ -523,7 +523,7 @@ kbd {
   box-shadow: 0 2px 3px var(--border);
 }
 .run-button kbd {
-  font-size: 9px;
+  font-size: 11px;
   padding: 1px 5px;
   background: var(--surface);
   color: var(--muted-foreground);
@@ -533,7 +533,7 @@ kbd {
 }
 .execution-options {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   gap: 7px;
 }
 .execution-options select {
@@ -542,7 +542,7 @@ kbd {
   border-radius: 5px;
   background: var(--surface);
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
 }
 .toolbar-divider {
   width: 1px;
@@ -554,7 +554,7 @@ kbd {
   margin-top: 23px;
 }
 .result-title [data-slot='badge'] {
-  font-size: 9px;
+  font-size: 11px;
   height: 18px;
   color: var(--muted-foreground);
   border-radius: 5px;
@@ -564,7 +564,7 @@ kbd {
   align-items: center;
   gap: 5px;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
 }
 .results-empty {
   min-height: 235px;
@@ -594,7 +594,7 @@ kbd {
 }
 .results-empty p {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
   margin: 0;
 }
@@ -603,7 +603,7 @@ kbd {
   align-items: center;
   gap: 5px;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 17px;
 }
 .empty-shortcut > span:last-child {
@@ -616,7 +616,7 @@ kbd {
   justify-content: space-between;
   gap: 15px;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   background: var(--surface);
 }
 .results-footer > span:first-child {
@@ -638,7 +638,7 @@ kbd {
   gap: 12px;
   padding: 17px 2px 0;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
 }
 .workspace-footer > span,
 .workspace-footer button {
@@ -651,7 +651,7 @@ kbd {
   background: none;
   color: inherit;
   padding: 0;
-  font-size: 9px;
+  font-size: 11px;
 }
 .search-field {
   display: flex;
@@ -715,7 +715,7 @@ kbd {
   white-space: nowrap;
 }
 .object-button small {
-  font-size: 8px;
+  font-size: 11px;
 }
 .catalog-message {
   margin: 14px 10px;
@@ -783,7 +783,7 @@ kbd {
 }
 .result-table th small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 400;
   color: var(--muted-foreground);
   margin-top: 4px;
@@ -806,7 +806,7 @@ kbd {
   padding-inline-end: 13px;
   color: var(--muted-foreground);
   border-inline-end: 1px solid var(--border);
-  font-size: 9px;
+  font-size: 11px;
 }
 .result-table .numeric {
   text-align: end;
@@ -828,12 +828,12 @@ kbd {
 }
 .cell-value.null-cell {
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   font-style: italic;
 }
 .cell-value.binary-cell {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
 }
 .full-cell {
   font-family: ui-monospace, monospace;
@@ -885,7 +885,7 @@ kbd {
   background: transparent;
   padding: 11px;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
 }
 .result-tabs button[aria-selected='true'] {
   border-color: var(--border);
@@ -896,7 +896,7 @@ kbd {
   background: var(--muted);
   border-radius: 4px;
   padding: 1px 4px;
-  font-size: 8px;
+  font-size: 11px;
 }
 .dialog-mark {
   width: 42px;
@@ -935,7 +935,7 @@ kbd {
 }
 .driver-options span {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted-foreground);
   margin-top: 5px;
 }
@@ -972,14 +972,14 @@ kbd {
   color: var(--muted-foreground);
   margin-inline-start: 5px;
   font-weight: 400;
-  font-size: 9px;
+  font-size: 11px;
 }
 .privacy-note {
   display: flex;
   gap: 7px;
   align-items: flex-start;
   margin: 18px 0;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
   color: var(--muted-foreground);
 }
@@ -1125,19 +1125,19 @@ kbd {
     padding: 0 14px;
   }
   .topbar > button {
-    font-size: 10px;
+    font-size: 11px;
   }
   .breadcrumbs strong {
-    font-size: 10px;
+    font-size: 11px;
   }
   h1 {
     font-size: 24px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
   .connection-status {
-    font-size: 9px;
+    font-size: 11px;
     padding: 6px;
   }
   .onboarding {
@@ -1164,7 +1164,7 @@ kbd {
     padding-inline-start: 12px;
   }
   .results-footer {
-    font-size: 8px;
+    font-size: 11px;
   }
   .driver-options {
     gap: 6px;
@@ -1173,7 +1173,7 @@ kbd {
     padding: 10px 6px;
   }
   .driver-options strong {
-    font-size: 10px;
+    font-size: 11px;
   }
   .form-grid {
     grid-template-columns: 1fr;
@@ -1449,7 +1449,7 @@ kbd {
 }
 .row-field small {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
 }
 .row-field > p {
   grid-column: span 3;

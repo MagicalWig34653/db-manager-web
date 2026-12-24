@@ -335,7 +335,7 @@
     border-radius: 6px;
     padding: 6px 8px;
     font-size: 12px;
-    background: white;
+    background: var(--surface);
   }
   .sort-button {
     border: 0;
