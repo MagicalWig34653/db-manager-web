@@ -26,6 +26,7 @@ jobs:
           mkdir -p out/after out/before
           SHOTS="$PWD/out/after" PORT=4611 npx playwright test -c playwright.shots.config.ts || true
           (cd "$RUNNER_TEMP/before" && SHOTS="$GITHUB_WORKSPACE/out/before" PORT=4612 npx playwright test -c playwright.shots.config.ts) || true
+      - run: node shots/compose.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: shots
