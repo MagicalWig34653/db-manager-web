@@ -1691,3 +1691,69 @@ kbd {
   padding-inline-start: 18px;
   overflow-wrap: anywhere;
 }
+
+/* Search and replace: form controls must be recognisable (HIG B1). */
+.search-panel :is(input:not([type='checkbox']), select),
+.replace-panel :is(input:not([type='checkbox']), select) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  padding: 0.4rem 0.6rem;
+  min-height: 32px;
+}
+.search-panel button,
+.replace-panel button {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  padding: 0.35rem 0.8rem;
+  min-height: 32px;
+}
+.search-panel button[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.search-panel button:disabled,
+.replace-panel button:disabled {
+  opacity: 0.5;
+}
+
+/* Pointer targets: 28px with a mouse, 44px with a finger (HIG S3). */
+.result-table .row-select input {
+  width: 20px;
+  height: 20px;
+}
+.cell-value {
+  min-width: 28px;
+  min-height: 28px;
+}
+.search-field input,
+.source-trigger,
+.overview-panel td a {
+  min-height: 28px;
+}
+.source-trigger,
+.overview-panel td a {
+  display: inline-flex;
+  align-items: center;
+}
+@media (pointer: coarse) {
+  .result-table .row-select input {
+    width: 28px;
+    height: 28px;
+  }
+  .cell-value {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .search-field input,
+  .source-trigger,
+  .overview-panel td a,
+  .search-panel :is(input:not([type='checkbox']), select, button),
+  .replace-panel :is(input:not([type='checkbox']), select, button) {
+    min-height: 44px;
+  }
+}

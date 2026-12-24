@@ -129,6 +129,25 @@ test('search: select table and column, escaped literal highlighting, no horizont
     .getByRole('region', { name: 'Suche' })
     .getByRole('button', { name: 'main.orders' })
     .click();
+  // HIG B1: fields and table toggles must look like controls, the chosen table must stand out.
+  const style = (name: string, role: 'button' | 'textbox') =>
+    page
+      .getByRole('region', { name: 'Suche' })
+      .getByRole(role, { name, exact: true })
+      .evaluate((node) => {
+        const css = getComputedStyle(node);
+        return {
+          border: css.borderTopWidth,
+          background: css.backgroundColor,
+          height: node.getBoundingClientRect().height,
+        };
+      });
+  const field = await style('Suchtext', 'textbox');
+  expect(field.border).toBe('1px');
+  expect(field.height).toBeGreaterThanOrEqual(28);
+  const chosen = await style('main.orders', 'button');
+  expect(chosen.border).toBe('1px');
+  expect(chosen.background).not.toBe(field.background);
   await page.getByRole('checkbox', { name: 'note', exact: true }).check();
   await page.getByRole('textbox', { name: 'Suchtext' }).fill('fox');
   expect(mock.searches).toHaveLength(0);

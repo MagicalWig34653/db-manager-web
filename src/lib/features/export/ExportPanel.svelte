@@ -38,6 +38,8 @@
   let progress = $state(0);
   let failure = $state<ExportError | null>(null);
   let outcome = $state<ExportOutcome | null>(null);
+  // Missing input is only an error once the form was used.
+  let touched = $state(false);
   let controller: AbortController | null = null;
   let generation = 0;
   let lastPaint = 0;
@@ -198,7 +200,12 @@
   const scopes: Scope[] = ['tables', 'database', 'query', 'server'];
 </script>
 
-<section class="export-panel" aria-label={t('exportDump.title')} data-testid="export-panel">
+<section
+  class="export-panel"
+  aria-label={t('exportDump.title')}
+  data-testid="export-panel"
+  onchange={() => (touched = true)}
+>
   <div class="panel-heading">
     <div class="query-tab"><Download size={17} /><strong>{t('exportDump.title')}</strong></div>
   </div>
@@ -476,7 +483,7 @@
           {t('exportDump.memoryHint')}
         </p>{/if}
       {#if built.problems.length}
-        <ul class="problems" role="alert" data-testid="problems">
+        <ul class:problems={touched} role={touched ? 'alert' : 'status'} data-testid="problems">
           {#each built.problems as problem, i (i)}<li>{problem}</li>{/each}
         </ul>
       {/if}

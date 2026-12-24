@@ -202,4 +202,15 @@ describe('create table panel', () => {
     await screen.findByTestId('create-result');
     expect(phases).toEqual(['sending', 'settled']);
   });
+
+  it('shows no error colour before the form was used (HIG S7)', async () => {
+    render(CreateTablePanel, props());
+    const box = await screen.findByTestId('create-issues');
+    expect(box.className).not.toContain('error-feedback');
+    expect(document.querySelector('small.issue')).toBeNull();
+    await fireEvent.input(screen.getByLabelText('Tabellenname'), { target: { value: 'x' } });
+    await fireEvent.input(screen.getByLabelText('Tabellenname'), { target: { value: '' } });
+    expect(screen.getByTestId('create-issues').className).toContain('error-feedback');
+    expect(document.querySelector('small.issue')).not.toBeNull();
+  });
 });

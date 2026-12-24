@@ -37,6 +37,8 @@
   let unknown = $state(false);
   let caps = $state<'loading' | 'ready' | 'unsupported' | 'failed'>('loading');
   let capsMessage = $state('');
+  // Missing input is only an error once the form was used.
+  let touched = $state(false);
   // Bumped whenever token or connection change; answers of an older generation are discarded.
   let generation = 0;
 
@@ -196,7 +198,16 @@
   } as const;
 </script>
 
-<section class="create-panel" aria-label={t('table-create.heading')} data-testid="create-table">
+<section
+  class="create-panel"
+  aria-label={t('table-create.heading')}
+  data-testid="create-table"
+  oninput={() => (touched = true)}
+  onchange={() => (touched = true)}
+  onclick={(event) => {
+    if ((event.target as HTMLElement).closest('button')) touched = true;
+  }}
+>
   <h2>{t('table-create.heading')}</h2>
   {#if !connection}
     <p class="catalog-message">{t('table-create.noConnection')}</p>
@@ -321,7 +332,7 @@
                 ? t('table-create.schemaHintPostgres')
                 : t('table-create.schemaHintMysql')}</small
             >
-            {#each issues.filter((i) => i.scope === 'table' && i.field === 'schema') as issue (issue.message)}
+            {#each touched ? issues.filter((i) => i.scope === 'table' && i.field === 'schema') : [] as issue (issue.message)}
               <small class="issue">{issue.message}</small>
             {/each}
           </div>
@@ -330,7 +341,7 @@
           <label for="{uid}-name">{t('table-create.tableName')}</label>
           <Input id="{uid}-name" bind:value={draft.name} autocomplete="off" spellcheck="false" />
           <small>{t('table-create.tableNameHint')}</small>
-          {#each issues.filter((i) => i.scope === 'table' && i.field === 'name') as issue (issue.message)}
+          {#each touched ? issues.filter((i) => i.scope === 'table' && i.field === 'name') : [] as issue (issue.message)}
             <small class="issue">{issue.message}</small>
           {/each}
         </div>
@@ -460,7 +471,7 @@
                 disabled={draft.columns.length <= 1}
                 onclick={() => removeColumn(column)}><Trash2 size={15} /></Button
               >
-              {#each [...issuesFor(column, 'name'), ...issuesFor(column, 'length'), ...issuesFor(column, 'precision'), ...issuesFor(column, 'default')] as issue (issue.message)}
+              {#each touched ? [...issuesFor(column, 'name'), ...issuesFor(column, 'length'), ...issuesFor(column, 'precision'), ...issuesFor(column, 'default')] : [] as issue (issue.message)}
                 <small class="issue wide">{issue.message}</small>
               {/each}
             </li>
@@ -508,7 +519,12 @@
         {/if}
 
         {#if issues.length > 0}
-          <div class="feedback error-feedback" role="status" data-testid="create-issues">
+          <div
+            class="feedback"
+            class:error-feedback={touched}
+            role="status"
+            data-testid="create-issues"
+          >
             <TriangleAlert size={20} />
             <div>
               <strong>{t('table-create.issuesHeading')}</strong>

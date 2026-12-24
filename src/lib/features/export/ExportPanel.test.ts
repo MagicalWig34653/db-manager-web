@@ -158,6 +158,15 @@ describe('ExportPanel', () => {
     expect(screen.getByTestId('memory-hint')).toBeVisible();
   });
 
+  it('shows missing input neutrally until the form was used (HIG S7)', async () => {
+    stubFetch(() => stream(''));
+    render(ExportPanel, props);
+    const problems = await screen.findByTestId('problems');
+    expect(problems).toHaveAttribute('role', 'status');
+    await fireEvent.change(screen.getByTestId('timeout'), { target: { value: '30' } });
+    expect(screen.getByTestId('problems')).toHaveAttribute('role', 'alert');
+  });
+
   it('offers the download only after a complete stream', async () => {
     const calls = stubFetch(() => stream('CREATE TABLE t(a);\n-- DBMANAGER EXPORT COMPLETE\n'));
     await ready();
