@@ -1540,6 +1540,8 @@ export const en = {
   },
   accounts: {
     title: 'Users and privileges',
+    anonymous:
+      'Accounts without a name (anonymous accounts) are not listed: {count}. They cannot be edited here.',
     boundary: 'Database accounts. Authentication, SSL and resource limits are display-only.',
     sqlite: 'SQLite does not support database users or account privileges.',
     capabilities: 'Capabilities and limits',

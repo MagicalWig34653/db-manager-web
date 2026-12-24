@@ -1578,6 +1578,8 @@ export const de = {
   },
   accounts: {
     title: 'Benutzer und Rechte',
+    anonymous:
+      'Konten ohne Namen (anonyme Konten) werden nicht angezeigt: {count}. Sie lassen sich hier nicht bearbeiten.',
     boundary: 'Datenbankkonten. Authentifizierung, SSL und Ressourcenlimits werden nur angezeigt.',
     sqlite: 'SQLite unterstützt keine Datenbankbenutzer oder Kontorechte.',
     capabilities: 'Fähigkeiten und Grenzen',

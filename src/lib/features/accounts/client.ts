@@ -56,8 +56,25 @@ export class AccountsClient {
       throw cause;
     }
   }
-  list(body: Schemas['AccountListRequest'], token: string, signal?: AbortSignal) {
-    return this.read('/api/v15/accounts/list', 'AccountsResult', token, body, signal);
+  // MariaDB/MySQL report anonymous accounts with an empty name. The contract cannot address
+  // them, so they are counted and left out instead of rejecting the whole list.
+  async list(
+    body: Schemas['AccountListRequest'],
+    token: string,
+    signal?: AbortSignal,
+  ): Promise<Schemas['AccountsResult'] & { anonymous: number }> {
+    const payload = (await this.api.requestRaw('/api/v15/accounts/list', token, body, signal)) as {
+      accounts?: unknown;
+    } | null;
+    let anonymous = 0;
+    let named: unknown = payload;
+    if (Array.isArray(payload?.accounts)) {
+      const accounts = payload.accounts.filter((item) => item?.account?.name !== '');
+      anonymous = payload.accounts.length - accounts.length;
+      named = { ...payload, accounts };
+    }
+    if (!validators.AccountsResult(named)) throw new ApiError('invalid_response', '');
+    return { ...(named as Schemas['AccountsResult']), anonymous };
   }
   inspect(body: Schemas['AccountInspectRequest'], token: string, signal?: AbortSignal) {
     return this.read('/api/v15/accounts/inspect', 'AccountDetails', token, body, signal);

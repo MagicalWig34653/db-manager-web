@@ -56,6 +56,24 @@ describe('AccountsClient', () => {
     ).rejects.toMatchObject({ code: 'invalid_request' });
     expect(fetcher).not.toHaveBeenCalled();
   });
+  it('keeps the account list when the server reports anonymous accounts', async () => {
+    const item = (name: string) => ({
+      account: { name, host: 'localhost' },
+      current: false,
+      login: true,
+      locked: false,
+      auth_plugin: null,
+      ssl_type: null,
+      limits: {},
+      attributes: [],
+    });
+    const { client } = scripted(() =>
+      json({ accounts: [item(''), item('root')], truncated: false }),
+    );
+    const result = await client.list({ connection }, 'token');
+    expect(result.accounts.map((entry) => entry.account.name)).toEqual(['root']);
+    expect(result.anonymous).toBe(1);
+  });
   it('validates action, confirmation and response', async () => {
     const { client } = scripted(() => json(plan('drop')));
     await expect(
