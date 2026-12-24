@@ -16,12 +16,12 @@ async function shot(page: Page, name: string, width: number, scheme: 'light' | '
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/${name}__${width}__${scheme}.png`, fullPage: full });
 }
-async function all(page: Page, name: string, locator?: string) {
+async function all(page: Page, name: string, locator?: string, full = false) {
   for (const width of [1280, 390])
     for (const scheme of ['light', 'dark'] as const) {
       await page.setViewportSize({ width, height: width < 500 ? 844 : 800 });
       if (locator) await page.locator(locator).first().scrollIntoViewIfNeeded();
-      await shot(page, name, width, scheme);
+      await shot(page, name, width, scheme, full);
     }
 }
 """
@@ -91,7 +91,7 @@ test('s10', async ({ page }) => {
 write('sql-batch', """
 test('s5', async ({ page }) => {
   await open(page);
-  await all(page, 's5-stapel');
+  await all(page, 's5-stapel', undefined, true);
 });
 """)
 write('table-create', """
@@ -137,7 +137,7 @@ for (const [name, hang] of [['s6-laden', true], ['s9-fehler', false]] as const)
     });
     await page.getByRole('button', { name: /orders/ }).first().click();
     await page.waitForTimeout(1500);
-    await all(page, name);
+    await all(page, name, '.table-feedback');
   });
 """)
 (repo / 'playwright.shots.config.ts').write_text("""import { defineConfig } from '@playwright/test';
