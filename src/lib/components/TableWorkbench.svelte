@@ -94,6 +94,7 @@
   async function initialize() {
     const current = ++version;
     busy = true;
+    error = '';
     try {
       await tables.capabilities(token, controller.signal);
       const metadata = await tables.describe(
@@ -477,6 +478,13 @@
   {#if error}<div class="table-feedback table-error" role="alert">
       {error}{#if unsupported}<Button variant="outline" onclick={onsql}
           >{t('tableView.toSql')}</Button
+        >{:else}<Button
+          variant="outline"
+          disabled={busy || writing}
+          onclick={() => {
+            if (description) void loadPage(0);
+            else void initialize();
+          }}>{t('shared.retry')}</Button
         >{/if}
     </div>{/if}
   {#if cancelled}<div class="table-feedback" role="status">
