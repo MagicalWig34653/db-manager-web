@@ -131,8 +131,8 @@ test('a batch answer that arrives after the session was replaced is never shown 
     await page.getByRole('button', { name: 'Bestätigt ausführen' }).click();
     await expect.poll(() => calls.length).toBe(1);
     // The user replaces the backend token while the write request hangs: the whole session is separated.
-    await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-    await page.getByLabel('Zugriffstoken').fill('another-synthetic-token');
+    await page.getByRole('button', { name: 'Serverzugang' }).click();
+    await page.getByLabel('Zugangsschlüssel').fill('another-synthetic-token');
     await page.getByRole('button', { name: 'Übernehmen' }).click();
     await expect(page.getByText('Nicht verbunden', { exact: true })).toBeVisible();
     release();

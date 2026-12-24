@@ -156,8 +156,8 @@ describe('ActionCard (destructive flow)', () => {
     });
   });
   it('explains unsupported actions with the backend reason instead of a form', () => {
-    card({ capability: { support: 'unsupported', reason: 'Grund vom Backend.' } });
-    expect(screen.getByText('Grund vom Backend.')).toBeInTheDocument();
+    card({ capability: { support: 'unsupported', reason: 'Grund vom Server.' } });
+    expect(screen.getByText('Grund vom Server.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Plan anzeigen' })).toBeNull();
   });
   it('shows the limitation of limited actions next to the form', async () => {

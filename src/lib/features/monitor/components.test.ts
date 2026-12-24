@@ -292,7 +292,7 @@ describe('MonitorTab', () => {
 
   it('reports a backend without the monitor API', async () => {
     vi.spyOn(monitorClient, 'capabilities').mockRejectedValue(
-      new ApiError('not_found', 'Das Backend bietet den Monitor (API 0.20) nicht an.'),
+      new ApiError('not_found', 'Der Server bietet den Monitor (API 0.20) nicht an.'),
     );
     mount();
     expect(await screen.findByRole('alert')).toHaveTextContent('nicht an');
@@ -303,7 +303,7 @@ describe('MonitorTab', () => {
     const run = vi.spyOn(monitorClient, 'run');
     mount();
     expect(
-      await screen.findByText('Das Backend meldet den Monitor als nicht verfügbar.'),
+      await screen.findByText('Der Server meldet den Monitor als nicht verfügbar.'),
     ).toBeInTheDocument();
     expect(run).not.toHaveBeenCalled();
   });

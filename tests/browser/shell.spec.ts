@@ -100,7 +100,7 @@ test('a table whose name cannot be routed stays open instead of jumping away', a
 test('shortcuts are blocked while a modal dialog is open', async ({ page }) => {
   await mockBackend(page);
   await page.goto('/#/server/uebersicht');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Control+k');
   await expect(page).toHaveURL(/#\/server\/uebersicht$/);

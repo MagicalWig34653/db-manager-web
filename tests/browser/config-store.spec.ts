@@ -42,8 +42,8 @@ async function setup(page: Page, fake: FakeConfigServer) {
     return route.fulfill({ status: 404 });
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill(fake.token);
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill(fake.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   return () => queries;
 }
@@ -120,8 +120,8 @@ test('server mode: opt-in synchronized with the server, history written only aft
   await expect(page.getByText('Lesezeichen gespeichert.')).toBeVisible();
   expect(fake.count('bookmarks')).toBe(1);
   await page.reload();
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill(fake.token);
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill(fake.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await connect(page);
   await expect(page.locator('.sql-library pre', { hasText: 'SELECT 404' })).toBeVisible();

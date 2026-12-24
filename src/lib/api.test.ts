@@ -106,7 +106,7 @@ describe('API transport', () => {
           json({ error: { code: 'unauthorized', message: 'Anmeldung erforderlich.' } }, 401),
         ),
     );
-    await expect(client.capabilities('bad-token')).rejects.toThrow('Backend-Zugang');
+    await expect(client.capabilities('bad-token')).rejects.toThrow('Serverzugang');
   });
   it('rejects malformed successful replies and network failures honestly', async () => {
     const bad = new ApiClient(vi.fn<typeof fetch>().mockResolvedValue(json({ tables: null })));
