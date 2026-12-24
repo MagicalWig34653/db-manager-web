@@ -91,9 +91,7 @@ describe('API transport', () => {
           ),
         ),
     );
-    await expect(client.test(toConnection(draft), '')).rejects.toThrow(
-      'Anmeldung an der Datenbank',
-    );
+    await expect(client.test(toConnection(draft), '')).rejects.toThrow('Datenbankdatei');
     await expect(client.test(toConnection(draft), '')).rejects.not.toThrow(
       'synthetic-private-value',
     );
