@@ -248,7 +248,7 @@
   {#if !connection || !object}
     <p class="note">{t('columns.noTable')}</p>
   {:else if capsState === 'loading'}
-    <p class="note" role="status">{t('columns.capsLoading')}</p>
+    <p class="skeleton note" role="status">{t('columns.capsLoading')}</p>
   {:else if capsState === 'unsupported'}
     <CapabilityNotice title={t('columns.unsupportedTitle')} reason={capsMessage} />
   {:else if capsState === 'failed'}
@@ -276,7 +276,7 @@
       {/each}
     </ul>
     {#if describeState === 'loading'}
-      <p class="note" role="status">{t('columns.loading')}</p>
+      <p class="skeleton note" role="status">{t('columns.loading')}</p>
     {:else if describeState === 'failed'}
       <div class="feedback error-feedback" role="alert">
         <p>{describeMessage}</p>

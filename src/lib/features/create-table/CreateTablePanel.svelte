@@ -204,15 +204,12 @@
   data-testid="create-table"
   oninput={() => (touched = true)}
   onchange={() => (touched = true)}
-  onclick={(event) => {
-    if ((event.target as HTMLElement).closest('button')) touched = true;
-  }}
 >
   <h2>{t('table-create.heading')}</h2>
   {#if !connection}
     <p class="catalog-message">{t('table-create.noConnection')}</p>
   {:else if caps === 'loading'}
-    <p class="catalog-message" role="status">{t('table-create.capsLoading')}</p>
+    <p class="skeleton catalog-message" role="status">{t('table-create.capsLoading')}</p>
   {:else if caps === 'unsupported'}
     <CapabilityNotice title={t('table-create.capsUnsupportedTitle')} reason={capsMessage} />
   {:else if caps === 'failed'}

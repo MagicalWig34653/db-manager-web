@@ -179,7 +179,7 @@
 
 <section class="indexes-panel" aria-label={t('indexes.tab')}>
   <h2>{t('indexes.tab')}</h2>
-  {#if loading}<p role="status">{t('indexes.loading')}</p>{/if}
+  {#if loading}<p class="skeleton" role="status">{t('indexes.loading')}</p>{/if}
   {#if error}<p role="alert">{error}</p>
     <Button disabled={writeBusy || operation.phase === 'executing'} onclick={() => void reload()}
       >{t('indexes.reload')}</Button

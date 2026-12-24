@@ -185,7 +185,7 @@
       />
     {/if}
     {#if objects.busy || capabilities.busy}
-      <p class="catalog-message" role="status">{t('overview.loading')}</p>
+      <p class="skeleton catalog-message" role="status">{t('overview.loading')}</p>
     {/if}
     {#if objects.error}
       <ErrorPanel

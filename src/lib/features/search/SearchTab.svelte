@@ -192,7 +192,7 @@
 
 <section class="search-panel" aria-label={t('search.tab')}>
   <h2>{t('search.tab')}</h2>
-  {#if setup.busy}<p role="status">{t('search.loading')}</p>{/if}
+  {#if setup.busy}<p class="skeleton" role="status">{t('search.loading')}</p>{/if}
   {#if setup.error}<p role="alert">{setup.error}</p>{/if}
   {#if setup.data && !available}<p>{t('search.unsupported')}</p>{/if}
   {#if support?.reason}<p>{support.reason}</p>{/if}
@@ -260,7 +260,7 @@
       >
       <button onclick={search} disabled={!valid || catalogBusy}>{t('search.run')}</button>
     </fieldset>
-    {#if catalogBusy}<p role="status">{t('search.loading')}</p>{/if}
+    {#if catalogBusy}<p class="skeleton" role="status">{t('search.loading')}</p>{/if}
     {#if catalogError}<p role="alert">{catalogError}</p>{/if}
     {#if results.busy}<button onclick={() => results.abort()}>{t('search.abort')}</button>{/if}
     {#if results.error}<p role="alert">{results.error}</p>{/if}

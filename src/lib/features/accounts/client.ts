@@ -62,7 +62,7 @@ export class AccountsClient {
     body: Schemas['AccountListRequest'],
     token: string,
     signal?: AbortSignal,
-  ): Promise<Schemas['AccountsResult'] & { anonymous: number }> {
+  ): Promise<Schemas['AccountsResult'] & { anonymous?: number }> {
     const payload = (await this.api.requestRaw('/api/v15/accounts/list', token, body, signal)) as {
       accounts?: unknown;
     } | null;

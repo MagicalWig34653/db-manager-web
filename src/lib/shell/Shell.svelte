@@ -345,7 +345,7 @@
           {#if session.catalogError}<p class="catalog-message error-text" role="alert">
               {session.catalogError}
             </p>
-          {:else if session.catalogBusy}<p class="catalog-message">{t('nav.loading')}</p>
+          {:else if session.catalogBusy}<p class="skeleton catalog-message">{t('nav.loading')}</p>
           {:else if session.filteredObjects.length === 0}<p class="catalog-message">
               {session.objectSearch ? t('nav.noMatches') : t('nav.noObjects')}
             </p>
@@ -510,7 +510,9 @@
           {#if registryReady}<CapabilityNotice
               title={t('shell.invalidLinkTitle')}
               reason={t('shell.unknownTab')}
-            />{:else}<p class="catalog-message" role="status">{t('shared.loading')}</p>{/if}
+            />{:else}<p class="skeleton catalog-message" role="status">
+              {t('shared.loading')}
+            </p>{/if}
         {:else if !entry.available}
           <CapabilityNotice />
         {:else}
@@ -531,7 +533,9 @@
           {#if registryReady}<CapabilityNotice
               title={t('shell.invalidLinkTitle')}
               reason={t('shell.unknownTab')}
-            />{:else}<p class="catalog-message" role="status">{t('shared.loading')}</p>{/if}
+            />{:else}<p class="skeleton catalog-message" role="status">
+              {t('shared.loading')}
+            </p>{/if}
         {:else if !session.connection || !databaseMatches}
           <CapabilityNotice
             title={t('shell.invalidLinkTitle')}
@@ -568,7 +572,9 @@
           {#if registryReady}<CapabilityNotice
               title={t('shell.invalidLinkTitle')}
               reason={t('shell.unknownTab')}
-            />{:else}<p class="catalog-message" role="status">{t('shared.loading')}</p>{/if}
+            />{:else}<p class="skeleton catalog-message" role="status">
+              {t('shared.loading')}
+            </p>{/if}
         {:else if !!session.connection && !databaseMatches}
           <CapabilityNotice
             title={t('shell.invalidLinkTitle')}

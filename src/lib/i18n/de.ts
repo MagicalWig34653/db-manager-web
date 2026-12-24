@@ -256,8 +256,7 @@ export const de = {
     toRun: 'zum Ausführen',
     noRounding: 'Werte werden ohne numerische Rundung angezeigt',
     ready: 'Bereit für deine erste Abfrage',
-    emptyText:
-      'Führe eine Abfrage aus, um Daten, Spalten und Rückmeldungen hier zu sehen.',
+    emptyText: 'Führe eine Abfrage aus, um Daten, Spalten und Rückmeldungen hier zu sehen.',
     placeholder:
       '-- Schreibe hier deine SQL-Abfrage.\n-- Ausgeführt wird erst mit „Ausführen“ oder ⌘ / Strg + Enter.',
     resultTab: 'Ergebnis {n}',

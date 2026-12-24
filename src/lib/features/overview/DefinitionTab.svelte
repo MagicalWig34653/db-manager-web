@@ -92,7 +92,9 @@
         reason={cap.reason ?? t('shared.unsupportedReason')}
       />
     {/if}
-    {#if definition.busy}<p class="catalog-message" role="status">{t('overview.loading')}</p>{/if}
+    {#if definition.busy}<p class="skeleton catalog-message" role="status">
+        {t('overview.loading')}
+      </p>{/if}
     {#if definition.error}
       <ErrorPanel
         title={t('overview.definitionFailedTitle')}

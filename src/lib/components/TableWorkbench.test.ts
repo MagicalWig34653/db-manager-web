@@ -22,3 +22,15 @@ it('offers to try again when the table cannot be loaded', async () => {
   await fireEvent.click(await screen.findByRole('button', { name: 'Erneut versuchen' }));
   await waitFor(() => expect(capabilities).toHaveBeenCalledTimes(2));
 });
+
+it('shows a placeholder in the shape of the content while loading (HIG S6)', async () => {
+  vi.spyOn(tables, 'capabilities').mockReturnValue(new Promise(() => {}));
+  render(TableWorkbench, {
+    connection: { driver: 'sqlite', database: 'x.db' } as never,
+    token: 't',
+    object: { name: 'orders', type: 'table' } as never,
+    onsql: () => {},
+    onwritephase: () => {},
+  });
+  expect(document.querySelector('[role="status"] .skeleton')).not.toBeNull();
+});

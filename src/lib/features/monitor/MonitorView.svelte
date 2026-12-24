@@ -184,7 +184,7 @@
     </div>
 
     {#if result.busy && !result.data}
-      <p class="catalog-message" role="status">{t('monitor.loading')}</p>
+      <p class="skeleton catalog-message" role="status">{t('monitor.loading')}</p>
     {/if}
     {#if result.error}
       <ErrorPanel

@@ -470,7 +470,7 @@
     {/if}
   {/if}
   {#if busy}<div class="table-feedback" role="status">
-      <p>{t('tableView.loading')}</p>
+      <p class="skeleton">{t('tableView.loading')}</p>
       <Button variant="outline" onclick={() => controller.abort()}
         ><Square size={14} />{t('tableView.abortLoad')}</Button
       >
