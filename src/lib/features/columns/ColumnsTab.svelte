@@ -655,6 +655,7 @@
   .row-actions {
     display: flex;
     flex-wrap: wrap;
+    min-width: 14rem;
     gap: 0.25rem;
   }
   .badge {

@@ -289,7 +289,7 @@ export const de = {
       'Spalten lassen sich nur an regulären Tabellen ändern, nicht an Sichten, virtuellen oder fremden Tabellen.',
     listCaption: 'Spalten der Tabelle',
     listHint:
-      'Kommentar und Kollation bestehender Spalten zeigt den Server nicht an. Beim Ändern einer Definition werden deine Eingaben dafür verwendet.',
+      'Kommentar und Kollation bestehender Spalten zeigt der Server nicht an. Beim Ändern einer Definition werden deine Eingaben dafür verwendet.',
     colPosition: 'Pos.',
     colName: 'Name',
     colType: 'Typ',
@@ -332,7 +332,7 @@ export const de = {
     replaceNote:
       'Die Definition ersetzt Typ, NULL-Erlaubnis und Standardwert vollständig. Datenverlust ist möglich.',
     replaceNoteMysql:
-      'Die Definition ersetzt die Spalte vollständig, auch Kommentar und Kollation (hier eingeben, bisherige Werte sind nicht sichtbar). AUTO_INCREMENT und andere Sonderattribute werden nicht übernommen; solche Spalten lehnt den Server ab. Datenverlust ist möglich.',
+      'Die Definition ersetzt die Spalte vollständig, auch Kommentar und Kollation (hier eingeben, bisherige Werte sind nicht sichtbar). AUTO_INCREMENT und andere Sonderattribute werden nicht übernommen; solche Spalten lehnt der Server ab. Datenverlust ist möglich.',
     fieldName: 'Name',
     fieldNewName: 'Neuer Name',
     fieldType: 'Typ',
@@ -1926,7 +1926,7 @@ export const de = {
     self: 'eigene Verbindung',
     masked: 'maskiert',
     maskedNote:
-      'Maskierte Werte überträgt den Server aus Sicherheitsgründen nie; Namen mit Passwort-, Schlüssel-, Pfad- oder TLS-Bezug und alle unbekannten Variablen bleiben verborgen.',
+      'Maskierte Werte überträgt der Server aus Sicherheitsgründen nie; Namen mit Passwort-, Schlüssel-, Pfad- oder TLS-Bezug und alle unbekannten Variablen bleiben verborgen.',
     unknown: 'unbekannt',
     rangeNone: 'Keine Einträge auf dieser Seite.',
     moreAvailable: 'Weitere Einträge vorhanden.',

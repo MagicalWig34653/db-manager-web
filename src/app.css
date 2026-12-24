@@ -1693,6 +1693,10 @@ kbd {
 }
 
 /* Search and replace: form controls must be recognisable (HIG B1). */
+.search-panel fieldset,
+.replace-panel fieldset {
+  align-items: flex-start;
+}
 .search-panel :is(input:not([type='checkbox']), select),
 .replace-panel :is(input:not([type='checkbox']), select) {
   border: 1px solid var(--border);
