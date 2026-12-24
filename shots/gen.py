@@ -30,6 +30,8 @@ async function all(page: Page, name: string, locator?: string) {
 def prefix(spec):
     text = subprocess.run(['git', '-C', str(repo), 'show', f'origin/main:tests/browser/{spec}.spec.ts'],
                           capture_output=True, text=True, check=True).stdout
+    text = text.replace("name: 'Backend-Zugang'", 'name: /Backend-Zugang|Serverzugang/')
+    text = text.replace("getByLabel('Zugriffstoken')", 'getByLabel(/Zugriffstoken|Zugangsschlüssel/)')
     return text[: re.search(r'^test\(', text, re.M).start()] + SHOT
 
 
@@ -78,6 +80,7 @@ test('s11', async ({{ page }}) => {{
 write('export', """
 test('s10', async ({ page }) => {
   await mockBackend(page, () => 'complete', []);
+  await page.goto('/');
   await connect(page);
   await page.goto('/#/db/synthetic/export');
   await expect(page.getByTestId('export-panel')).toBeVisible();
