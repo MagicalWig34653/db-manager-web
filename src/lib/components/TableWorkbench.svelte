@@ -49,6 +49,8 @@
   let busy = $state(false);
   let writing = $state(false);
   let error = $state('');
+  // Only a failed load can be retried; input errors must be corrected instead.
+  let loadFailed = $state(false);
   let cancelled = $state(false);
   let unsupported = $state(false);
   let tab = $state<'data' | 'structure'>('data');
@@ -111,6 +113,7 @@
         if (controller.signal.aborted) cancelled = true;
         else {
           unsupported = cause instanceof ApiError && cause.code === 'unsupported_feature';
+          loadFailed = true;
           error = cause instanceof Error ? cause.message : t('tableView.openFailed');
         }
       }
@@ -150,6 +153,7 @@
         if (request.signal.aborted) cancelled = true;
         else {
           unsupported = cause instanceof ApiError && cause.code === 'unsupported_feature';
+          loadFailed = true;
           error = cause instanceof Error ? cause.message : t('tableView.rowsFailed');
         }
       }
@@ -192,6 +196,7 @@
       appliedQuery = nextQuery;
       void loadPage(0);
     } catch (cause) {
+      loadFailed = false;
       error = cause instanceof Error ? cause.message : t('tableView.checkFilters');
     }
   }
@@ -478,7 +483,7 @@
   {#if error}<div class="table-feedback table-error" role="alert">
       {error}{#if unsupported}<Button variant="outline" onclick={onsql}
           >{t('tableView.toSql')}</Button
-        >{:else}<Button
+        >{:else if loadFailed}<Button
           variant="outline"
           disabled={busy || writing}
           onclick={() => {
