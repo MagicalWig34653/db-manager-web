@@ -2090,6 +2090,11 @@ export const en = {
       'The access token is missing or invalid. Open "Backend access" and check your token.',
     invalid_request: 'The request is invalid. Check the database name, connection details and SQL.',
     invalid_connection: 'The connection details are invalid. Check host, port and database name.',
+    cause_login: 'Signing in to the database failed. Check the user name and password.',
+    cause_permission:
+      'Your database account is not allowed to do this. Ask for the required rights or sign in with another account.',
+    cause_syntax: 'The database does not understand this statement. Check it for typos.',
+    cause_unknown_name: 'There is no database, table or column with this name. Check the spelling.',
     query_canceled:
       'The query was canceled or reached its time limit. Changes that were already executed may remain.',
     database_error:

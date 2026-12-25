@@ -402,6 +402,9 @@
       >
     </header>
     <main id="main-content" tabindex="-1">
+      {#if session.tokenRejected}<div class="global-write-notice" role="alert">
+          {session.tokenRejected}
+        </div>{/if}
       {#if session.writeNotice}<div class="global-write-notice" role="alert">
           <TriangleAlert size={20} /><span>{t('shell.writeUnknown')}</span><Button
             variant="outline"

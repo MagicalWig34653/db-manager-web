@@ -106,6 +106,27 @@ describe('API transport', () => {
     );
     await expect(client.capabilities('bad-token')).rejects.toThrow('Serverzugang');
   });
+  it.each([
+    ['login', 'Benutzername und Passwort'],
+    ['permission', 'keine Berechtigung'],
+    ['syntax', 'Schreibfehler'],
+    ['unknown_name', 'gibt es nicht'],
+  ])('names the cause of a failed statement: %s', async (cause, text) => {
+    const reply = json({ error: { code: 'database_error', message: 'x' } }, 422);
+    reply.headers.set('X-Error-Cause', cause);
+    const client = new ApiClient(vi.fn<typeof fetch>().mockResolvedValue(reply));
+    await expect(
+      client.request('/api/v1/query', 'Status', 'token', { sql: 'SELECT 1' }),
+    ).rejects.toThrow(text);
+  });
+  it('keeps the general text for an unknown cause', async () => {
+    const reply = json({ error: { code: 'database_error', message: 'x' } }, 422);
+    reply.headers.set('X-Error-Cause', 'private-detail');
+    const client = new ApiClient(vi.fn<typeof fetch>().mockResolvedValue(reply));
+    await expect(
+      client.request('/api/v1/query', 'Status', 'token', { sql: 'SELECT 1' }),
+    ).rejects.toThrow('abgelehnt');
+  });
   it('rejects malformed successful replies and network failures honestly', async () => {
     const bad = new ApiClient(vi.fn<typeof fetch>().mockResolvedValue(json({ tables: null })));
     await expect(bad.catalog(toConnection(draft), '')).rejects.toThrow('ungültige Antwort');

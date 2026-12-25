@@ -71,6 +71,8 @@ function databaseStepCode(code: string, path: string, body: unknown): string {
   // A SQLite file has no user name or password to check.
   return key === 'connect_failed' && driver === 'sqlite' ? 'open_failed' : key;
 }
+// Coarse reason of a failed database step (response header X-Error-Cause); picks a clearer text.
+const errorCauses = new Set(['login', 'permission', 'syntax', 'unknown_name']);
 const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 async function readJson(response: Response): Promise<unknown> {
   if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
@@ -173,6 +175,9 @@ export class ApiClient {
     }
     if (!response.ok) {
       const failure = validatePayload('Error', payload);
+      const cause = response.headers.get('x-error-cause');
+      if (failure.error.code === 'database_error' && cause && errorCauses.has(cause))
+        throw new ApiError(failure.error.code, errorText(`cause_${cause}`));
       throw new ApiError(
         failure.error.code,
         knownErrors.has(failure.error.code)

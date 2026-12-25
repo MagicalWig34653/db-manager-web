@@ -2132,6 +2132,13 @@ export const de = {
       'Der Zugangsschlüssel fehlt oder ist ungültig. Öffne „Serverzugang“ und prüfe deinen Schlüssel.',
     invalid_request: 'Die Anfrage ist ungültig. Prüfe Datenbankname, Verbindungsangaben und SQL.',
     invalid_connection: 'Die Verbindungsangaben sind ungültig. Prüfe Host, Port und Datenbankname.',
+    cause_login:
+      'Die Anmeldung an der Datenbank ist fehlgeschlagen. Prüfe Benutzername und Passwort.',
+    cause_permission:
+      'Dein Datenbankkonto hat dafür keine Berechtigung. Lass dir die nötigen Rechte geben oder melde dich mit einem anderen Konto an.',
+    cause_syntax: 'Die Datenbank versteht die Anweisung nicht. Prüfe sie auf Schreibfehler.',
+    cause_unknown_name:
+      'Eine Datenbank, Tabelle oder Spalte mit diesem Namen gibt es nicht. Prüfe die Schreibweise.',
     query_canceled:
       'Die Abfrage wurde abgebrochen oder ihr Zeitlimit wurde erreicht. Bereits ausgeführte Änderungen können bestehen bleiben.',
     database_error:
@@ -2917,7 +2924,7 @@ export const de = {
     modeLocal:
       'Lokaler Modus: Verlauf und Lesezeichen bleiben nur in diesem Browser. Es wird nichts auf dem Server gespeichert.',
     single:
-      'Hinweis: Alle Personen, die dasselbe Zugangstoken verwenden, teilen diese Daten. Es gibt noch keine Nutzertrennung.',
+      'Hinweis: Alle Personen, die denselben Zugangsschlüssel verwenden, teilen diese Daten. Es gibt noch keine Nutzertrennung.',
     degraded:
       'Der Serverspeicher antwortet derzeit nicht. Neue Einträge werden in diesem Browser zwischengespeichert und später übertragen ({count} offen). Es geht nichts verloren, solange der Browserspeicher erhalten bleibt.',
     bufferFailed:
@@ -3048,7 +3055,7 @@ export const de = {
       what: 'Was gespeichert wird: Abfrageverlauf (nur mit deiner Zustimmung), Lesezeichen, gespeicherte Suchen, Favoriten, zuletzt benutzte Tabellen, Thema und Sprache sowie Spaltenlayouts. Nie gespeichert werden Passwörter, Tokens, Verbindungsdaten und Abfrageergebnisse.',
       where:
         'Wo: im Serverspeicher des Betreibers (eine verschlüsselte Datenbank). Die Verbindung wird nur als nicht umkehrbare Kennung zugeordnet. Ohne Serverspeicher bleibt alles in diesem Browser.',
-      who: 'Wer sieht es: Alle, die dasselbe Zugangstoken nutzen, teilen die Daten. Datenbankadministratoren ohne den Serverschlüssel sehen nur Zeiten, Größen und Anzahlen. Wer den Server samt Schlüssel betreibt oder verwaltet, kann die Inhalte lesen.',
+      who: 'Wer sieht es: Alle, die denselben Zugangsschlüssel nutzen, teilen die Daten. Datenbankadministratoren ohne den Serverschlüssel sehen nur Zeiten, Größen und Anzahlen. Wer den Server samt Schlüssel betreibt oder verwaltet, kann die Inhalte lesen.',
       secrets:
         'Der Server lehnt SQL und Namen mit erkannten Zugangsdaten ab. Die Erkennung ist nicht vollständig: schreibe keine geheimen Werte in Abfragen oder Namen.',
       delete:
@@ -3081,7 +3088,7 @@ export const de = {
       state_unreadable:
         'Der Server kann gespeicherte Daten nicht lesen (Schlüsselproblem). Wende dich an den Betreiber.',
       state_unavailable: 'Der Serverspeicher ist derzeit nicht erreichbar.',
-      unauthorized: 'Das Zugangstoken wurde abgelehnt.',
+      unauthorized: 'Der Zugangsschlüssel wurde abgelehnt.',
       network_error: 'Der Server ist nicht erreichbar.',
       timeout: 'Zeitüberschreitung beim Server.',
       outcome_unknown: 'Der Ausgang ist unbekannt, weil die Antwort fehlte. Lade neu und prüfe.',

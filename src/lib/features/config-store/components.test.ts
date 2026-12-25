@@ -63,7 +63,7 @@ it('server mode: history opt-in is synchronous with the server, a double click s
   expect(
     await screen.findByRole('checkbox', { name: /Abfrageverlauf auf dem Server/ }),
   ).toBeChecked();
-  expect(screen.getByText(/Alle Personen, die dasselbe Zugangstoken/)).toBeInTheDocument();
+  expect(screen.getByText(/Alle Personen, die denselben Zugangsschlüssel/)).toBeInTheDocument();
 });
 
 it('clear everything: preview first, typed confirmation required, nothing deleted before', async () => {
