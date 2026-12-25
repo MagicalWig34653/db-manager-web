@@ -52,6 +52,18 @@ it('renders metadata as text and explains SQLite limits', async () => {
   expect(screen.getByTestId('sqlite-indexes-note')).toHaveTextContent('kein Tabellenneuaufbau');
   expect(screen.getByRole('option', { name: 'Primärschlüssel setzen / ersetzen' })).toBeDisabled();
 });
+it('asks for input neutrally before the form was touched', async () => {
+  arrange();
+  mount();
+  await ready();
+  expect(screen.queryByText(/Bitte prüfe Namen/)).toBeNull();
+  expect(screen.getByTestId('indexes-pending')).toHaveTextContent('Noch auszufüllen');
+  await fireEvent.input(screen.getByLabelText('Neuer Index- oder Constraintname'), {
+    target: { value: 'idx_new' },
+  });
+  expect(screen.queryByTestId('indexes-pending')).toBeNull();
+  expect(screen.getByText(/Bitte prüfe Namen/)).toBeVisible();
+});
 it('plans first, confirms and locks after exactly one dispatch', async () => {
   const spies = arrange();
   let release: (value: ReturnType<typeof result>) => void = () => {};

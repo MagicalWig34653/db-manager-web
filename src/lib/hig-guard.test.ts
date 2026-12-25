@@ -2,6 +2,7 @@
 // Static guards for HIG findings S1, S2, S5 and S10 (card A5D40FF1).
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { t } from './i18n';
 
 const files = readdirSync('src', { recursive: true, encoding: 'utf8' })
   .filter((file) => /\.(svelte|css)$/.test(file))
@@ -31,6 +32,18 @@ describe('HIG guards', () => {
     expect(readFileSync('src/lib/i18n/en.ts', 'utf8')).not.toMatch(
       /atomic batch|The client aborts/,
     );
+  });
+  it('uses no term or best-effort jargon (S4)', () => {
+    expect(readFileSync('src/lib/i18n/de.ts', 'utf8')).not.toMatch(
+      /\bTerm(e)?\b|Schlüsselterm|Hilfsterm|best effort/,
+    );
+    expect(readFileSync('src/lib/i18n/en.ts', 'utf8')).not.toMatch(
+      /(Remove|Key|Auxiliary) term|best[ -]effort/,
+    );
+  });
+  it('uses the singular for one row', () => {
+    expect(t('bulk.context', { table: 'x', count: 1 })).toBe('x · 1 Zeile');
+    expect(t('bulk.context', { table: 'x', count: 2 })).toBe('x · 2 Zeilen');
   });
   it('shows no request parameter names in translated strings (S4)', () => {
     for (const file of ['src/lib/i18n/de.ts', 'src/lib/i18n/en.ts'])

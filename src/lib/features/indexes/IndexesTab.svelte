@@ -82,6 +82,8 @@
     description?.kind === 'table' && object?.type !== 'view' && !engineBlocked,
   );
   const issues = $derived(caps ? draftIssues(draft, columns, driver, caps) : []);
+  // No complaints before the user has entered anything for the chosen action.
+  const pristine = $derived(JSON.stringify(draft) === JSON.stringify(emptyDraft(draft.action)));
   const availableTargets = $derived(
     draft.action.startsWith('foreign_key')
       ? (metadata?.constraints
@@ -401,7 +403,11 @@
               >{/each}</select
           >
         {/if}
-        {#each issues as issue}<p role="status">{issue}</p>{/each}
+        {#if pristine && issues.length}
+          <p data-testid="indexes-pending">{t('indexes.pending')}</p>
+        {:else}
+          {#each issues as issue}<p role="status">{issue}</p>{/each}
+        {/if}
         <Button
           type="submit"
           disabled={issues.length > 0 ||

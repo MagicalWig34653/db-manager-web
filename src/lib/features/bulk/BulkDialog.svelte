@@ -361,7 +361,7 @@
                 </li>{/each}
             </ul>
           {/if}
-          <PlanPreview statements={[]} warnings={plan.warnings} planSha256={plan.plan_sha256} />
+          <PlanPreview warnings={plan.warnings} planSha256={plan.plan_sha256} />
           {#if action === 'copy'}<p>{t('bulk.copyNote')}</p>{/if}
           {#if action === 'delete'}<p class="bulk-warning">
               <TriangleAlert size={16} />{t('bulk.deleteNote')}

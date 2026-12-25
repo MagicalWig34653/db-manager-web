@@ -8,23 +8,25 @@
     warnings = [],
     planSha256 = '',
   }: {
-    statements: string[];
+    statements?: string[];
     warnings?: string[];
     planSha256?: string;
   } = $props();
 </script>
 
-<section class="plan-preview" aria-label={t('shared.planTitle')}>
-  <h3>{t('shared.planTitle')}</h3>
-  <p class="plan-note">{t('shared.planReadonly')}</p>
-  {#if statements.length === 0}
-    <p>{t('shared.planEmpty')}</p>
-  {:else}
-    <ol class="plan-statements">
-      {#each statements as statement, index (index)}
-        <li><pre><code>{statement}</code></pre></li>
-      {/each}
-    </ol>
+<section class="plan-preview" aria-label={t(statements ? 'shared.planTitle' : 'bulk.planTitle')}>
+  {#if statements}
+    <h3>{t('shared.planTitle')}</h3>
+    <p class="plan-note">{t('shared.planReadonly')}</p>
+    {#if statements.length === 0}
+      <p>{t('shared.planEmpty')}</p>
+    {:else}
+      <ol class="plan-statements">
+        {#each statements as statement, index (index)}
+          <li><pre><code>{statement}</code></pre></li>
+        {/each}
+      </ol>
+    {/if}
   {/if}
   {#if warnings.length}
     <div class="plan-warnings" role="alert">

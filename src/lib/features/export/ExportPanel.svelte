@@ -586,6 +586,8 @@
   }
   label.stack {
     display: grid;
+    /* A long option must not widen the column beyond the screen. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
   textarea,
@@ -648,6 +650,7 @@
   }
   .aliases {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     width: 100%;
   }
