@@ -257,9 +257,9 @@
     locked || writeBusy || !isBase || engineBlocked || support(action)?.support === 'unsupported';
   const planCount = $derived(operation.plan?.statements.length ?? 0);
 
-  // Phones show the actions right after the name (no sideways scrolling), wider screens last.
-  const phone =
-    typeof window.matchMedia === 'function' ? new MediaQuery('max-width: 600px') : undefined;
+  // Phones and tablets show the actions right after the name (no sideways scrolling), desktops last.
+  const narrow =
+    typeof window.matchMedia === 'function' ? new MediaQuery('max-width: 1100px') : undefined;
 </script>
 
 <section class="columns-panel" aria-label={t('columns.heading')} data-testid="columns-tab">
@@ -319,11 +319,11 @@
             <tr>
               <th>{t('columns.colPosition')}</th>
               <th>{t('columns.colName')}</th>
-              {#if phone?.current}<th>{t('columns.colActions')}</th>{/if}
+              {#if narrow?.current}<th>{t('columns.colActions')}</th>{/if}
               <th>{t('columns.colType')}</th>
               <th>{t('columns.colNull')}</th>
               <th>{t('columns.colDefault')}</th>
-              {#if !phone?.current}<th>{t('columns.colActions')}</th>{/if}
+              {#if !narrow?.current}<th>{t('columns.colActions')}</th>{/if}
             </tr>
           </thead>
           <tbody>
@@ -376,11 +376,11 @@
                       >{t('columns.generated')}</span
                     >{/if}
                 </td>
-                {#if phone?.current}{@render actions()}{/if}
+                {#if narrow?.current}{@render actions()}{/if}
                 <td><code>{column.database_type}</code></td>
                 <td>{column.nullable ? t('columns.yes') : t('columns.no')}</td>
                 <td>{column.default_value ?? '–'}</td>
-                {#if !phone?.current}{@render actions()}{/if}
+                {#if !narrow?.current}{@render actions()}{/if}
               </tr>
             {/each}
           </tbody>
@@ -743,8 +743,8 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-  /* At phone width the actions are stacked so none of them is cut off. */
-  @media (max-width: 600px) {
+  /* On phones and tablets the actions are stacked so none of them is cut off. */
+  @media (max-width: 1100px) {
     td.name {
       min-width: 6rem;
     }

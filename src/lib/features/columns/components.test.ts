@@ -74,7 +74,21 @@ describe('ColumnsTab', () => {
     vi.unstubAllGlobals();
   });
 
-  it('puts the column actions last on tablets and desktops', async () => {
+  it('keeps the column actions next to the name on an 820 px tablet (HIG S11)', async () => {
+    // Answers like a real 820 px wide screen.
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: Number(/max-width:\s*(\d+)px/.exec(query)?.[1]) >= 820,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    arrange();
+    mount('mysql');
+    await ready();
+    expect(headers().slice(1, 4)).toEqual(['Name', 'Aktionen', 'Typ']);
+    vi.unstubAllGlobals();
+  });
+
+  it('puts the column actions last on desktops', async () => {
     arrange();
     mount('mysql');
     await ready();
