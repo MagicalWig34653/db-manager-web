@@ -19,7 +19,7 @@ it('renders ordered term roles, conservative flags and same-name constraint name
     expect(screen.getByRole('article', { name: 'Prüfbedingung (CHECK) shared' })).toBeVisible();
     expect(screen.getByText('Ausdruck (Definition nicht geliefert)')).toBeVisible();
     expect(screen.getByText('Mitgeführter Wert (INCLUDE)')).toBeVisible();
-    expect(screen.getByText('Hilfsterm')).toBeVisible();
+    expect(screen.getByText('Hilfsspalte')).toBeVisible();
     expect(screen.getByText('12 · Einheit unbekannt')).toBeVisible();
     expect(screen.getByText('Teilweise erfasst')).toBeVisible();
     expect(screen.getByText('Nicht verfügbar')).toBeVisible();

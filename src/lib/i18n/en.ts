@@ -727,7 +727,7 @@ export const en = {
       csvFormula:
         'CSV leaves formulas as raw text. Open only in suitable programs or choose Excel CSV.',
       queryBestEffort:
-        'Query export is read only on a best-effort basis: free queries run with actual connection permissions and do not provide a guaranteed snapshot.',
+        'Query export is not guaranteed to only read: free queries run with the actual permissions of the connection. The data can change while the export runs.',
       serverSnapshot: 'The selected databases are read sequentially, not atomically.',
       sqlFidelity:
         'The dump contains regular tables, columns, constraints, indexes and data. Views, routines, triggers, permissions and sequence states are not included; it is not a complete backup.',
@@ -735,7 +735,7 @@ export const en = {
       textFormat:
         'Text formats write data only. Every cell appears with its type and value so that NULL, empty text, numbers and binary data stay distinguishable. The file is not an SQL backup.',
       views:
-        'Views are written as tables with their current result data, without definition, keys or owner. The snapshot is best effort only. Restore into a fresh target database.',
+        'Views are written as tables with their current result data, without definition, keys or owner. The data can change while the export runs. Restore into a fresh target database.',
       dataStatement:
         'INSERT IGNORE may discard data when restoring, REPLACE may delete dependent rows and fire triggers. There is no automatic retry.',
       alias:
@@ -1197,6 +1197,7 @@ export const en = {
     },
   },
   indexes: {
+    pending: 'Still to fill in: the details of the change.',
     yes: 'Yes',
     no: 'No',
     tab: 'Indexes',
@@ -1211,7 +1212,7 @@ export const en = {
     name: 'Name',
     kind: 'Type / method',
     unique: 'Unique',
-    terms: 'Ordered columns and terms',
+    terms: 'Ordered columns',
     prefix: 'Prefix length',
     expression: 'Expression',
     partial: 'Partial condition',
@@ -1231,7 +1232,7 @@ export const en = {
     none: 'None',
     up: 'Move up',
     down: 'Move down',
-    remove: 'Remove term',
+    remove: 'Remove column',
     addTerm: 'Add column',
     operator: 'Condition',
     referenceSchema: 'Reference schema (optional)',
@@ -2411,6 +2412,7 @@ export const en = {
   bulk: {
     barLabel: 'Multi row actions',
     selected: '{count} rows selected (at most {max})',
+    selectedOne: '{count} row selected (at most {max})',
     update: 'Edit selected …',
     copy: 'Copy selected …',
     delete: 'Delete selected …',
@@ -2421,6 +2423,7 @@ export const en = {
     titleDelete: 'Delete selected rows',
     titleCopy: 'Copy selected rows',
     context: '{table} · {count} rows',
+    contextOne: '{table} · {count} row',
     updateHelp:
       'Only columns set to "Specify value" or NULL are set on all selected rows. "Unchanged" leaves the column out. Keys and generated columns cannot be changed.',
     copyHelp:
@@ -2449,6 +2452,7 @@ export const en = {
     executing: 'Request sent. An interrupted answer may hide changes that were already stored …',
     planTitle: 'Plan',
     planCount: '{count} rows in {table}',
+    planCountOne: '{count} row in {table}',
     changesTitle: 'These values are set on all selected rows:',
     copyNote:
       'Copies are created in the same table. A single automatic key is assigned by the database.',
@@ -2457,6 +2461,7 @@ export const en = {
       'All or nothing: if one row differs or violates a constraint, the whole operation is rejected. The plan is valid exactly once.',
     typeCount: 'Type the row count {count} to confirm',
     confirm: 'I confirm this operation for {count} rows.',
+    confirmOne: 'I confirm this operation for {count} row.',
     run: {
       update: 'Change all selected rows',
       delete: 'Delete all selected rows permanently',
@@ -2651,9 +2656,9 @@ export const en = {
     kindCheck: 'Check condition (CHECK)',
     kindNotNull: 'Not NULL',
     kindOther: 'Other',
-    roleKey: 'Key term',
+    roleKey: 'Key column',
     roleInclude: 'Carried value (INCLUDE)',
-    roleAuxiliary: 'Auxiliary term',
+    roleAuxiliary: 'Auxiliary column',
     dirAsc: 'Ascending',
     dirDesc: 'Descending',
     invalidResponse:
@@ -2687,7 +2692,7 @@ export const en = {
     valid: 'Valid',
     nullsDistinct: 'NULL values distinct',
     thPosition: 'Position',
-    thTerm: 'Term',
+    thTerm: 'Column or expression',
     thRole: 'Role',
     thDirection: 'Direction',
     thCollation: 'Collation',
