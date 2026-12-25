@@ -207,6 +207,7 @@ describe('create table panel', () => {
     render(CreateTablePanel, props());
     const box = await screen.findByTestId('create-issues');
     expect(box.className).not.toContain('error-feedback');
+    expect(box).not.toHaveTextContent('Bitte korrigieren');
     expect(document.querySelector('small.issue')).toBeNull();
     await fireEvent.input(screen.getByLabelText('Tabellenname'), { target: { value: 'x' } });
     await fireEvent.input(screen.getByLabelText('Tabellenname'), { target: { value: '' } });

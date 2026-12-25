@@ -187,6 +187,7 @@ export const de = {
   },
   shared: {
     close: 'Schließen',
+    scrollHint: 'Tabelle seitlich wischen, um alle Spalten zu sehen.',
     cancel: 'Abbrechen',
     retry: 'Erneut versuchen',
     loading: 'Wird geladen …',
@@ -199,7 +200,7 @@ export const de = {
     planTitle: 'Geplante SQL-Anweisungen',
     planReadonly: 'Schreibgeschützte Vorschau. Es wurde noch nichts ausgeführt.',
     planWarnings: 'Warnungen',
-    planHash: 'Plan-Prüfsumme',
+    planHash: 'Kennung des Plans',
     planEmpty: 'Keine Anweisungen im Plan.',
   },
   server: {
@@ -540,6 +541,7 @@ export const de = {
     primaryKeyUp: 'Primärschlüsselspalte {name} nach oben',
     primaryKeyDown: 'Primärschlüsselspalte {name} nach unten',
     issuesHeading: 'Bitte korrigieren',
+    pendingHeading: 'Noch auszufüllen',
     review: 'Definition prüfen',
     reviewHeading: 'Definition prüfen und bestätigen',
     reviewTarget: 'Zieltabelle',
@@ -1436,7 +1438,7 @@ export const de = {
     simulate: 'DML simulieren',
     sql: 'Vollständiger SQL-Text',
     delimiter: 'Eigener Trenner (leer: Semikolon)',
-    mode: 'Bei Statementfehler',
+    mode: 'Wenn eine Anweisung fehlschlägt',
     stop: 'Abbrechen',
     continue: 'Fortfahren',
     maxRows: 'Zeilenlimit je Ergebnis (0: 1.000)',
@@ -1444,7 +1446,7 @@ export const de = {
     delimiterHelp:
       'DELIMITER steht auf einer eigenen Zeile zwischen Anweisungen und wird nicht an die Datenbank gesendet. BEGIN … END mit inneren Semikolons braucht einen eigenen Trenner, auch bei SQLite und PostgreSQL. Wird die SQL-Datei als nicht unterstützt abgewiesen: Triggerkörper mit DELIMITER // umschließen und mit // beenden, danach DELIMITER ; setzen. Auch Transaktions- und Sitzungsanweisungen werden abgewiesen.',
     limits:
-      'Höchstens 100 Statements, 1 MiB für die gesamte Anfrage, 10.000 Zeilen je Ergebnis, 16 Ergebnisse je Statement, 1 MiB je Zelle, 8 MiB Antwort und 60 Sekunden. Nach Zeit-, Größenlimit oder abgeschnittenem Ergebnis wird immer abgebrochen. Keine atomare Stapeltransaktion. Der Client bricht spätestens 5 Sekunden nach dem gewählten Zeitbudget ab.',
+      'Höchstens 100 Anweisungen, 1 MiB für die gesamte Anfrage, 10.000 Zeilen je Ergebnis, 16 Ergebnisse je Anweisung, 1 MiB je Zelle, 8 MiB Antwort und 60 Sekunden. Nach Zeit-, Größenlimit oder abgeschnittenem Ergebnis wird immer abgebrochen. Der Stapel wird nicht als Ganzes zurückgenommen. Der Browser bricht spätestens 5 Sekunden nach dem gewählten Zeitbudget ab.',
     explainSqlite:
       'SQLite verwendet EXPLAIN QUERY PLAN. Genau eine Anweisung ohne EXPLAIN-Präfix eingeben: SELECT, WITH, VALUES, INSERT, UPDATE oder DELETE. Kein ANALYZE. Der Plan bleibt im Format des Datenbanksystems.',
     explainOther:
@@ -1453,7 +1455,7 @@ export const de = {
       'Simulation führt genau ein SQLite-INSERT, UPDATE oder DELETE tatsächlich aus und rollt danach zurück. Kein RETURNING, WITH, REPLACE oder virtuelle Tabellen. Lokale Triggeränderungen werden mit zurückgerollt; deren Zeilen zählen nicht mit. Spätere Ausführung kann anders ausfallen.',
     unsupported: 'Simulation wird für dieses Datenbanksystem nicht unterstützt.',
     writeWarning:
-      'Jede Ausführung verwendet die tatsächlichen Verbindungsrechte. Freies SQL, Routinen und Funktionen können Daten verändern oder externe Effekte auslösen. Abbruch garantiert keinen Rollback; vorherige Statements können bereits wirksam sein.',
+      'Jede Ausführung verwendet die tatsächlichen Verbindungsrechte. Freies SQL, Routinen und Funktionen können Daten verändern oder externe Effekte auslösen. Abbruch garantiert keinen Rollback; vorherige Anweisungen können bereits wirksam sein.',
     analyzeWarning:
       'Achtung: EXPLAIN ANALYZE <DML> im Stapel führt INSERT, UPDATE oder DELETE tatsächlich aus. Die separate EXPLAIN-Aktion verwendet kein ANALYZE.',
     readWarning:
@@ -1474,9 +1476,9 @@ export const de = {
     unknown:
       'Ausgang unbekannt: Die Ausführung kann bereits wirksam sein. Abbruch ist keine Rollbackgarantie. Nicht erneut senden; prüfe zuerst den Datenbankstand.',
     unknownTruncated:
-      'Ein Ergebnis wurde auf das Zeilenlimit gekürzt; das Statement lief, aber der Stapel wurde danach angehalten und weitere Statements wurden nicht ausgeführt. Der Server meldet den Ausgang deshalb als unbekannt. Bei Schreibanteilen den Datenbankstand prüfen; nicht automatisch wiederholen.',
+      'Ein Ergebnis wurde auf das Zeilenlimit gekürzt; die Anweisung lief, aber der Stapel wurde danach angehalten und weitere Anweisungen wurden nicht ausgeführt. Der Server meldet den Ausgang deshalb als unbekannt. Bei Schreibanteilen den Datenbankstand prüfen; nicht automatisch wiederholen.',
     duration: 'Dauer: {ms} ms',
-    statement: 'Statement {index}',
+    statement: 'Anweisung {index}',
     completed: 'Abgeschlossen',
     outcome_unknown: 'Ausgang unbekannt',
     not_executed: 'Nicht ausgeführt',
@@ -2260,7 +2262,7 @@ export const de = {
     sqlClasses:
       'Die Datei wird vor dem ersten Schreiben nur getrennt und auf gesperrte Anweisungen geprüft. Anweisungsklassen (DDL, DROP/TRUNCATE, DELETE, UPDATE, INSERT, sonstige) zählt der Server und meldet sie erst im Ergebnis als erste Warnung. Prüfe die Datei vorher selbst.',
     sqlRestrictions:
-      'Gesperrt sind unter anderem LOAD/COPY, USE, ATTACH, beliebige SET-Anweisungen, LOCK und eigene Transaktionssteuerung außer einfachem BEGIN/COMMIT. MySQL/MariaDB-DDL kann implizit committen; ein abgeschlossenes Statement beweist keinen Commit der ganzen Datei.',
+      'Gesperrt sind unter anderem LOAD/COPY, USE, ATTACH, beliebige SET-Anweisungen, LOCK und eigene Transaktionssteuerung außer einfachem BEGIN/COMMIT. MySQL/MariaDB-DDL kann implizit committen; eine abgeschlossene Anweisung beweist keinen Commit der ganzen Datei.',
     csvIntro:
       'Der CSV-Import fügt Zeilen in diese vorhandene Tabelle ein (kein CREATE, kein UPSERT, kein Ersetzen). Zuerst entsteht eine Vorschau ohne Schreibwirkung; erst danach kann der Plan genau einmal bestätigt werden.',
     tableNotSupported:

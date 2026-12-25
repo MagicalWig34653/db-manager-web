@@ -203,6 +203,7 @@
         metadata.coverage.constraints,
       )}
     </p>
+    <p class="scroll-hint">{t('shared.scrollHint')}</p>
     <div class="scroll">
       <table data-testid="index-list">
         <caption>{t('indexes.indexList')}</caption><thead
@@ -241,6 +242,7 @@
         </tbody>
       </table>
     </div>
+    <p class="scroll-hint">{t('shared.scrollHint')}</p>
     <div class="scroll">
       <table data-testid="foreign-key-list">
         <caption>{t('indexes.foreignList')}</caption><thead
