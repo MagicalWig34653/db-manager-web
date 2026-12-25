@@ -38,6 +38,25 @@ export const serverSentences: Record<string, string> = {
     'serverText.exportMysqlObjects',
   'Viewmaterialisierung nur feste Typteilmenge; externe Viewquellen nur Best-Effort. Objekte (Sichten, Funktionen, Prozeduren, Trigger) aus dem Katalog im Snapshot; keine Eigentümer, Rechte, Sequenzen, Typen, Regeln, Aggregate oder Events.':
     'serverText.exportPostgresObjects',
+  // Wording of servers since 25.12.2026; the older sentences above stay for older servers.
+  'Automatische Folgeaktionen der Datenbank (Trigger, Kaskaden) können weitere Daten ändern. Ändert jemand gleichzeitig dieselben Zeilen und stellt sie wieder her, fällt das nicht auf. Bleibt das Ergebnis unklar, prüfe die Daten, bevor du es erneut versuchst.':
+    'serverText.rowsBulk',
+  'Es gelten deine Rechte in der Datenbank. Die Tabelle kann während der Änderung gesperrt sein, und es kann lange dauern. Abhängige Objekte werden nicht mitgelöscht, und nichts wird automatisch wiederholt.':
+    'serverText.indexSupport',
+  'Bei dieser Datenbank nicht möglich. SQLite kann nur Indizes anlegen und löschen.':
+    'serverText.indexUnsupported',
+  'Die Datei wird während des Exports gesperrt gelesen. Sichten werden als Tabellen ohne feste Spaltentypen ausgegeben. Trigger, Routinen und Events fehlen.':
+    'serverText.exportSqlite',
+  'Die Datei wird während des Exports gesperrt gelesen. Sichten werden als Tabellen ohne feste Spaltentypen ausgegeben. Als Objekte gehen Sichten und Trigger mit, keine Routinen oder Events.':
+    'serverText.exportSqliteObjects',
+  'Tabellen nur mit InnoDB. Bei Sichten ist nicht sicher, dass alle Daten denselben Stand haben. Trigger, Routinen, Events und Angaben zum Ersteller (DEFINER) fehlen.':
+    'serverText.exportMysql',
+  'Tabellen nur mit InnoDB. Bei Sichten und Objekten ist nicht sicher, dass alles denselben Stand hat. Der Ersteller (DEFINER) wird normalerweise weggelassen; Sichten lassen sich nur in eine Datenbank mit gleichem Namen zurückspielen.':
+    'serverText.exportMysqlObjects',
+  'Sichten gehen nur mit üblichen Spaltentypen; bei Quellen außerhalb der Datenbank ist der Stand nicht gesichert. Eigentümer, Sequenzen, Trigger, Routinen und Events fehlen.':
+    'serverText.exportPostgres',
+  'Sichten gehen nur mit üblichen Spaltentypen; bei Quellen außerhalb der Datenbank ist der Stand nicht gesichert. Sichten, Funktionen, Prozeduren und Trigger gehen mit; Eigentümer, Rechte, Sequenzen, Typen, Regeln, Aggregate und Events fehlen.':
+    'serverText.exportPostgresObjects',
 };
 
 const foreignKey = /^Fremdschlüssel betroffen: (.+); Entfernen benötigter Schlüssel/;
