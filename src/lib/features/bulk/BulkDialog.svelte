@@ -6,6 +6,7 @@
   import * as Dialog from '$lib/components/ui/dialog';
   import ResultTable from '$lib/components/ResultTable.svelte';
   import PlanPreview from '$lib/components/shared/PlanPreview.svelte';
+  import PlanHash from '$lib/components/shared/PlanHash.svelte';
   import { t } from '$lib/i18n';
   import {
     defaultKind,
@@ -361,7 +362,7 @@
                 </li>{/each}
             </ul>
           {/if}
-          <PlanPreview warnings={plan.warnings} planSha256={plan.plan_sha256} />
+          <PlanPreview warnings={plan.warnings} />
           {#if action === 'copy'}<p>{t('bulk.copyNote')}</p>{/if}
           {#if action === 'delete'}<p class="bulk-warning">
               <TriangleAlert size={16} />{t('bulk.deleteNote')}
@@ -400,6 +401,7 @@
               >
             </div>
           {/if}
+          <PlanHash sha256={plan.plan_sha256} />
         </section>
       {/if}
 

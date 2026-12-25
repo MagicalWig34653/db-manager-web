@@ -56,13 +56,30 @@ describe('ColumnsTab', () => {
     expect(screen.getByRole('button', { name: 'Spalte note verschieben' })).toBeEnabled();
   });
 
-  it('keeps the column actions next to the name so phones show them (HIG S11)', async () => {
+  const headers = () =>
+    [...screen.getByTestId('column-list').querySelectorAll('thead th')].map((th) => th.textContent);
+
+  it('keeps the column actions next to the name on phones (HIG S11)', async () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
     arrange();
     mount('mysql');
     await ready();
-    const headers = screen.getByTestId('column-list').querySelectorAll('thead th');
-    expect(headers[2]).toHaveTextContent('Aktionen');
+    expect(headers().slice(1, 4)).toEqual(['Name', 'Aktionen', 'Typ']);
+    expect(document.querySelector('tbody td:nth-child(3)')).toHaveClass('row-actions');
     expect(document.querySelector('.scroll-hint')).not.toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('puts the column actions last on tablets and desktops', async () => {
+    arrange();
+    mount('mysql');
+    await ready();
+    expect(headers().slice(2)).toEqual(['Typ', 'NULL', 'Standard', 'Aktionen']);
+    expect(document.querySelector('tbody td:last-child')).toHaveClass('row-actions');
   });
 
   it('explains unsupported and limited SQLite actions and disables the unsupported ones', async () => {

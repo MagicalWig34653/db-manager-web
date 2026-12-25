@@ -2,6 +2,8 @@
 <script lang="ts">
   import { TriangleAlert } from '@lucide/svelte';
   import { t } from '$lib/i18n';
+  import { plainServerText } from '$lib/plain';
+  import PlanHash from './PlanHash.svelte';
 
   let {
     statements,
@@ -32,12 +34,12 @@
     <div class="plan-warnings" role="alert">
       <strong><TriangleAlert size={16} />{t('shared.planWarnings')}</strong>
       <ul>
-        {#each warnings as warning, index (index)}<li>{warning}</li>{/each}
+        {#each warnings as warning, index (index)}<li>{plainServerText(warning)}</li>{/each}
       </ul>
     </div>
   {/if}
   {#if planSha256}
-    <p class="plan-hash">{t('shared.planHash')}: <code>{planSha256}</code></p>
+    <PlanHash sha256={planSha256} />
   {/if}
 </section>
 
@@ -63,10 +65,6 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     user-select: text;
-  }
-  .plan-hash {
-    overflow-wrap: anywhere;
-    font-size: 0.75rem;
   }
   .plan-warnings {
     padding: 0.5rem 0.75rem;

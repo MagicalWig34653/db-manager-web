@@ -650,7 +650,7 @@ export const de = {
       'Exportiert werden alle regulären Tabellen ({n}) der Datenbank „{database}“. Sichten und andere Objekte sind nicht enthalten.',
     databasesLabel: 'Datenbanken (eine je Zeile, höchstens 20)',
     serverHint:
-      'Nicht aufgeführte Datenbanken werden nie automatisch entdeckt oder exportiert. Es gibt keinen gemeinsamen Snapshot über Datenbankgrenzen.',
+      'Nicht aufgeführte Datenbanken werden nie automatisch entdeckt oder exportiert. Jede Datenbank wird für sich gelesen.',
     sqlLabel: 'Lesende Abfrage (SELECT)',
     formatLegend: 'Format',
     textFormatsLegend: 'Weitere Textformate (nur Daten)',
@@ -691,7 +691,7 @@ export const de = {
     optDrop: 'DROP TABLE vor CREATE',
     extended: 'Erweiterte INSERTs (mehrere Zeilen je Anweisung)',
     singleInserts: 'ein INSERT je Zeile',
-    transaction: 'In BEGIN/COMMIT einschließen',
+    transaction: 'Alles in einem Vorgang einspielen',
     disableFk: 'Fremdschlüsselprüfung während des Einspielens abschalten',
     statementKiB: 'Höchstgröße je INSERT in KiB (1 bis 4096)',
     csvLegend: 'CSV-Optionen',
@@ -728,7 +728,7 @@ export const de = {
       target: 'Speichern',
     },
     target: {
-      disk: 'Direkt in die gewählte Datei (Streaming). Erst nach erfolgreicher Prüfung wird die Datei abgeschlossen.',
+      disk: 'Direkt in die gewählte Datei. Fertig ist sie erst nach der Prüfung.',
       memory: 'Im Arbeitsspeicher gesammelt und nach erfolgreicher Prüfung als Download angeboten.',
     },
     memoryHint:
@@ -740,11 +740,10 @@ export const de = {
         'CSV lässt Formeln als Rohtext stehen. Nur in geeigneten Programmen öffnen oder Excel-CSV wählen.',
       queryBestEffort:
         'Beim Abfrageexport ist nicht garantiert, dass nur gelesen wird: freie Abfragen laufen mit den tatsächlichen Rechten der Verbindung. Die Daten können sich währenddessen ändern.',
-      serverSnapshot: 'Die gewählten Datenbanken werden nacheinander gelesen, nicht atomar.',
+      serverSnapshot: 'Die Datenbanken werden nacheinander gelesen, nicht im selben Augenblick.',
       sqlFidelity:
-        'Der Dump enthält reguläre Tabellen, Spalten, Constraints, Indizes und Daten. Sichten, Routinen, Trigger, Rechte und Sequenzstände sind nicht enthalten; er ist keine vollständige Sicherung.',
-      mysqlDdl:
-        'MySQL und MariaDB: DDL kann auch innerhalb einer Transaktion implizit abschließen.',
+        'Keine vollständige Sicherung: Sichten, gespeicherte Abläufe, Trigger, Rechte und Zählerstände fehlen.',
+      mysqlDdl: 'MySQL und MariaDB speichern Änderungen an Tabellen sofort, ohne Rücknahme.',
       textFormat:
         'Textformate geben nur Daten aus. Jede Zelle erscheint mit Typ und Wert, damit NULL, leerer Text, Zahlen und Binärdaten unterscheidbar bleiben. Die Datei ist keine SQL-Sicherung.',
       views:
@@ -1224,6 +1223,40 @@ export const de = {
       checksum_unavailable: 'Die Engine hat keine Prüfsumme geliefert.',
     },
   },
+  serverText: {
+    rowsBulk:
+      'Automatische Folgeaktionen der Datenbank können auch andere Daten ändern. Wurde eine Zeile inzwischen geändert und wieder zurückgesetzt, fällt das nicht auf. Ist der Ausgang unklar, erst den Stand prüfen.',
+    indexSupport:
+      'Es gelten deine Rechte in der Datenbank. Die Tabelle kann länger gesperrt sein. Abhängige Objekte werden nicht mitgelöscht.',
+    indexUnsupported:
+      'Bei diesem Datenbanktyp nicht möglich. SQLite kann hier nur Indizes anlegen und löschen.',
+    planLocks: 'Die Tabelle kann länger gesperrt sein. Große Tabellen brauchen Zeit und Speicher.',
+    planRemoval:
+      'Beim Entfernen oder Ersetzen gehen Regeln verloren, aber keine Zeilen. Eine neue Eindeutigkeit kann an vorhandenen Daten scheitern.',
+    planScope:
+      'Abhängige Objekte werden nicht mitgelöscht, und nicht alle werden hier angezeigt. Nach der Ausführung die Vorschau neu erstellen.',
+    planRebuild:
+      'Die Datenbank baut die Tabelle dabei möglicherweise neu auf. Speichern kann so lange blockiert sein.',
+    planBuildMysql:
+      'Der Index liest die ganze Tabelle. Gleichzeitiges Speichern kann eingeschränkt sein.',
+    planBuildPostgres: 'Speichern in der Tabelle ist gesperrt, bis der Index fertig ist.',
+    planLockSqlite: 'Während der Änderung kann nichts in der Datenbank gespeichert werden.',
+    planForeignData:
+      'Ob die vorhandenen Daten passen, prüft die Datenbank. Spätere Änderungen können verknüpfte Zeilen mitändern oder mitlöschen.',
+    foreignKey: 'Verknüpfung betroffen: {name}. Die Datenbank kann das Entfernen ablehnen.',
+    exportSqlite:
+      'Während des Exports ist die Datenbank gesperrt. Trigger, gespeicherte Abläufe und Zeitaufgaben sind nicht dabei.',
+    exportMysql:
+      'Nur Tabellen vom Typ InnoDB. Sichten werden nur so gut wie möglich gelesen. Trigger, gespeicherte Abläufe und Zeitaufgaben sind nicht dabei.',
+    exportPostgres:
+      'Sichten gehen nur mit einfachen Spaltentypen. Eigentümer, Zähler, Trigger, gespeicherte Abläufe und Zeitaufgaben sind nicht dabei.',
+    exportSqliteObjects:
+      'Während des Exports ist die Datenbank gesperrt. Sichten und Trigger sind dabei, gespeicherte Abläufe und Zeitaufgaben nicht.',
+    exportMysqlObjects:
+      'Nur Tabellen vom Typ InnoDB. Sichten und andere Objekte werden nur so gut wie möglich gelesen. Sichten lassen sich nur in eine Datenbank mit gleichem Namen zurückspielen.',
+    exportPostgresObjects:
+      'Sichten gehen nur mit einfachen Spaltentypen. Eigentümer, Rechte, Zähler, eigene Typen und Zeitaufgaben sind nicht dabei.',
+  },
   indexes: {
     pending: 'Noch auszufüllen: die Angaben zur Änderung.',
     yes: 'Ja',
@@ -1232,9 +1265,10 @@ export const de = {
     loading: 'Indizes und Schlüssel werden geladen …',
     reload: 'Neu laden',
     sqlite:
-      'SQLite unterstützt hier ausschließlich CREATE/DROP INDEX. Primär- und Fremdschlüssel sowie Indexersetzung und Umbenennung werden nicht unterstützt; kein Tabellenneuaufbau.',
+      'Bei SQLite lassen sich hier nur Indizes anlegen und löschen. Schlüssel ändern und Indizes umbenennen geht nicht.',
     engine: 'Nur InnoDB-Tabellen werden unterstützt.',
-    coverage: 'Erfassung (Indizes / Constraints)',
+    coverageFull: 'Alle Angaben stammen aus der Datenbank.',
+    coverage: 'Indizes: {indexes} · Schlüsselregeln: {constraints}',
     indexList: 'Indizes und Primärschlüssel',
     foreignList: 'Fremdschlüssel',
     name: 'Name',
@@ -1252,7 +1286,7 @@ export const de = {
     action: 'Aktion',
     target: 'Bestehender Name aus dem Katalog',
     select: 'Bitte auswählen',
-    newName: 'Neuer Index- oder Constraintname',
+    newName: 'Neuer Name für Index oder Schlüssel',
     column: 'Spalte {position}',
     referenceColumn: 'Referenzspalte (exakter Name)',
     direction: 'Sortierrichtung',
@@ -1266,11 +1300,12 @@ export const de = {
     referenceSchema: 'Referenzschema (optional)',
     referenceTable: 'Referenztabelle (exakter Name)',
     replacement:
-      'Ändern ersetzt die vollständige Definition. Referenznamen werden vom Server im Katalog geprüft. CASCADE und SET-Aktionen können bei späteren Datenänderungen Daten ändern oder löschen.',
+      'Ändern ersetzt den ganzen Eintrag. Spätere Änderungen können verknüpfte Zeilen mitändern oder mitlöschen.',
     showPlan: 'Plan anzeigen',
     plan: 'Planvorschau',
-    transactional: 'DDL wird transaktional ausgeführt. Abbruch ist keine Rücknahmegarantie.',
-    notTransactional: 'DDL kann implizit committen; keine garantierte Rücknahme.',
+    transactional: 'Die Änderung läuft als ein Vorgang. Abbrechen nimmt sie nicht sicher zurück.',
+    notTransactional:
+      'Die Änderung wird sofort gespeichert und lässt sich womöglich nicht zurücknehmen.',
     duplicates: 'Doppelte Wertgruppen',
     containsNull: 'NULL-Werte im Primärschlüssel',
     affected: 'Betroffene Objekte',
@@ -1288,7 +1323,7 @@ export const de = {
     resultCompleted: 'Änderung abgeschlossen',
     resultRejected: 'Änderung abgewiesen oder fehlgeschlagen',
     executed: 'Bestätigte Anweisungen: {count}',
-    atomic: 'Transaktionscommit bestätigt.',
+    atomic: 'Alle Änderungen wurden gemeinsam gespeichert.',
     newPlan: 'Neue Änderung vorbereiten',
     invalidDraft:
       'Bitte prüfe Namen, Spalten und Indexoptionen. Neue Namen: höchstens 63 Byte, keine Steuerzeichen oder Rand-Leerzeichen. Bis zu 16 verschiedene Spalten; Referenzspalten paarweise in derselben Reihenfolge.',
@@ -1344,7 +1379,7 @@ export const de = {
     reason_canceled: 'Die Anfrage wurde abgebrochen.',
     reason_observation_unavailable: 'Der Tabellenzustand konnte nicht beobachtet werden.',
     reason_connection_lost: 'Die Verbindung ging während der Ausführung verloren.',
-    reason_commit_unknown: 'Die Commitbestätigung fehlt.',
+    reason_commit_unknown: 'Nicht bestätigt, ob gespeichert wurde.',
     observation_transactional:
       'Spalten in der Transaktion beobachtet; Schlüssel separat neu laden.',
     observation_observed: 'Spalten nachträglich beobachtet; Schlüssel separat neu laden.',
@@ -2527,7 +2562,7 @@ export const de = {
       'Kopien entstehen in derselben Tabelle. Ein einzelner automatischer Schlüssel wird von der Datenbank vergeben.',
     deleteNote: 'Gelöschte Zeilen können nicht wiederhergestellt werden.',
     atomicNote:
-      'Alles oder nichts: Weicht eine Zeile ab oder verletzt eine Bedingung, wird der gesamte Vorgang abgewiesen. Der Plan gilt genau einmal.',
+      'Alles oder nichts: Passt eine Zeile nicht mehr, wird nichts geändert. Die Vorschau gilt nur einmal.',
     typeCount: 'Zur Bestätigung die Zeilenzahl {count} eingeben',
     confirm: 'Ich bestätige diesen Vorgang für {count} Zeilen.',
     confirmOne: 'Ich bestätige diesen Vorgang für {count} Zeile.',

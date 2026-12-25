@@ -102,7 +102,7 @@ const singleLine = (page: Page) =>
     );
 
 async function define(page: Page) {
-  await page.getByLabel('Neuer Index- oder Constraintname').fill('idx_new');
+  await page.getByLabel('Neuer Name für Index oder Schlüssel').fill('idx_new');
   await page.getByLabel('Spalte 1', { exact: true }).selectOption('note');
 }
 test('index plan, confirmation, one dispatch and navigation lock at 320px', async ({ page }) => {

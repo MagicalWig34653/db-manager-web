@@ -75,3 +75,12 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
   Unbekannte Werte werden ignoriert, der Fehlerkörper bleibt unverändert.
 - Ein abgelehnter Zugangsschlüssel wird als Hinweis auf der Seite gemeldet, nicht durch erneutes Öffnen des Dialogs.
   Grund: Der Dialog schließt wie bisher; die Ablauftests des Serverrepos und die Sitzungsleerung bleiben unverändert.
+
+## 25.12.2026 – Alltagssprache in Löschdialog, Export und Indizes (Karte 402986A6)
+
+- **Entscheidung:** Fertige Hinweissätze des Servers, die Fachwörter enthalten, ersetzt die Oberfläche (`src/lib/plain.ts`,
+  nur bei wörtlicher Übereinstimmung); unbekannte Sätze bleiben wie gesendet. Die Plankennung steht in Löschdialog und
+  Indizes hinter den Aktionen. Die Spaltenaktionen stehen nur am Handy (bis 600 px) direkt nach dem Namen, sonst wie vor
+  PR 8 am Ende.
+- **Grund:** Der Auftrag erlaubt nur Wortwahl und ändert das Serverrepo nicht (nur Web-Pin). Ändert der Server einen Satz,
+  erscheint er wieder unverändert; dann die Liste nachziehen.

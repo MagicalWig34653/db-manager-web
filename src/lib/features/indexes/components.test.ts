@@ -36,7 +36,7 @@ async function ready() {
   await waitFor(() => expect(screen.getByTestId('index-list')).toBeVisible());
 }
 async function define() {
-  await fireEvent.input(screen.getByLabelText('Neuer Index- oder Constraintname'), {
+  await fireEvent.input(screen.getByLabelText('Neuer Name für Index oder Schlüssel'), {
     target: { value: 'idx_new' },
   });
   await fireEvent.change(screen.getByLabelText('Spalte 1'), { target: { value: 'note' } });
@@ -49,7 +49,9 @@ it('renders metadata as text and explains SQLite limits', async () => {
   expect(document.querySelector('img')).toBeNull();
   expect(screen.getByTestId('index-list')).toHaveTextContent('7');
   expect(screen.getByTestId('foreign-key-list')).toHaveTextContent('CASCADE');
-  expect(screen.getByTestId('sqlite-indexes-note')).toHaveTextContent('kein Tabellenneuaufbau');
+  expect(screen.getByTestId('sqlite-indexes-note')).toHaveTextContent(
+    'nur Indizes anlegen und löschen',
+  );
   expect(screen.getByRole('option', { name: 'Primärschlüssel setzen / ersetzen' })).toBeDisabled();
 });
 it('asks for input neutrally before the form was touched', async () => {
@@ -58,7 +60,7 @@ it('asks for input neutrally before the form was touched', async () => {
   await ready();
   expect(screen.queryByText(/Bitte prüfe Namen/)).toBeNull();
   expect(screen.getByTestId('indexes-pending')).toHaveTextContent('Noch auszufüllen');
-  await fireEvent.input(screen.getByLabelText('Neuer Index- oder Constraintname'), {
+  await fireEvent.input(screen.getByLabelText('Neuer Name für Index oder Schlüssel'), {
     target: { value: 'idx_new' },
   });
   expect(screen.queryByTestId('indexes-pending')).toBeNull();
@@ -127,7 +129,7 @@ it('clears drafts and discards late plans on token change', async () => {
   await view.rerender({ token: 'new' });
   release(plan());
   await waitFor(() =>
-    expect(screen.getByLabelText('Neuer Index- oder Constraintname')).toHaveValue(''),
+    expect(screen.getByLabelText('Neuer Name für Index oder Schlüssel')).toHaveValue(''),
   );
   expect(screen.queryByTestId('indexes-plan')).toBeNull();
 });
