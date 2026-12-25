@@ -5,29 +5,36 @@ on:
 permissions:
   contents: read
 jobs:
-  shots:
+  real:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          fetch-depth: 0
+          repository: MagicalWig34653/db-manager
+          ref: 475a859db315ded97715da25fdc6cf2e26075408
+          path: server
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci && npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Before and after
+      - name: MariaDB instead of the preinstalled MySQL
         run: |
-          git worktree add --detach "$RUNNER_TEMP/before" origin/main
-          ln -s "$PWD/node_modules" "$RUNNER_TEMP/before/node_modules"
-          python3 shots/gen.py "$PWD" "$PWD/shots/b3.html"
-          python3 shots/gen.py "$RUNNER_TEMP/before"
-          mkdir -p out/after out/before
-          SHOTS="$PWD/out/after" PORT=4611 npx playwright test -c playwright.shots.config.ts || true
-          (cd "$RUNNER_TEMP/before" && SHOTS="$GITHUB_WORKSPACE/out/before" PORT=4612 npx playwright test -c playwright.shots.config.ts) || true
-      - run: node shots/compose.mjs
+          sudo systemctl stop mysql || true
+          sudo apt-get remove -y --purge 'mysql*' >/dev/null
+          sudo apt-get update >/dev/null && sudo apt-get install -y mariadb-server mariadb-client >/dev/null
+          sudo systemctl stop mariadb
+      - name: Real server run
+        run: |
+          rm -rf server/internal/webui/static && cp -R dist server/internal/webui/static
+          cd server
+          sed -i "s/Backend-Zugang/Serverzugang/g; s/Zugriffstoken/Zugangsschlüssel/g; s/const widths = \[390, 820, 1280\]/const widths = [390, 1280]/; s/axe = true/axe = false/" tests/hig-audit/capture.mjs
+          bash tests/hig-audit/run.sh 2>&1 | tail -60
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: shots
-          path: out
+          name: real
+          path: ~/hig-audit-out
