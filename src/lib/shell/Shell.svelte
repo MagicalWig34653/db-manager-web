@@ -36,6 +36,8 @@
     type FeatureRegistry,
   } from '$lib/features';
   import FeatureHost from './FeatureHost.svelte';
+  import ViewMenu from './ViewMenu.svelte';
+  import { isCompact } from './compact.svelte';
   import { t } from '$lib/i18n';
   import type { CatalogObject } from '$lib/workbench';
   import { setShellContext } from './context';
@@ -130,6 +132,55 @@
     featuresFor('table-tab', session.capabilities, registry.features).filter(
       (e) => e.feature.tab !== 'daten',
     ),
+  );
+
+  // Menu order on phone and tablet; tabs not listed here follow in registry order.
+  const tableOrder = [
+    'daten',
+    'definition',
+    'spalten',
+    'indizes',
+    'partitionen',
+    'ersetzen',
+    'import',
+    'export',
+    'sql-stapel',
+    'wartung',
+    'operationen',
+  ];
+  const databaseOrder = [
+    'sql',
+    'uebersicht',
+    'suche',
+    'tabelle-anlegen',
+    'import',
+    'export',
+    'sql-stapel',
+    'wartung',
+    'praefix-stapel',
+    'programmobjekte',
+    'datenbank-aktionen',
+  ];
+  function menuItems(slot: 'database-tab' | 'table-tab', order: string[]) {
+    const rank = (tab: string) => (order.includes(tab) ? order.indexOf(tab) : order.length);
+    return featuresFor(slot, session.capabilities, registry.features)
+      .map(({ feature, available }) => ({
+        value: feature.tab ?? '',
+        label: feature.id === 'shell.table' ? t('shell.tabData') : t(feature.titleKey),
+        unavailable: !available,
+        disabled: !session.connection && feature.tab !== 'sql',
+      }))
+      .sort((a, b) => rank(a.value) - rank(b.value));
+  }
+  function openDatabaseTab(tab: string) {
+    if (tab === 'sql') navigate(sqlRoute());
+    else if (session.connection)
+      navigate({ kind: 'database', database: session.connection.database, tab });
+  }
+  const objectTitle = $derived(
+    isCompact() && route.kind === 'table'
+      ? `${route.schema ? `${route.schema}.` : ''}${route.table}`
+      : '',
   );
 
   // Resolves the table of a table route once the catalog is available; never from the URL alone.
@@ -429,22 +480,24 @@
             {registry.errors.join(' ')}</span
           >
         </div>{/if}
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">{t('shell.eyebrow')}</p>
-          <h1>{heading}</h1>
-          <p>
-            {route.kind === 'server'
-              ? t('shell.subtitleServer')
-              : isTableView
-                ? t('shell.subtitleTable')
-                : t('shell.subtitleSql')}
-          </p>
+      {#if objectTitle}<h1 class="object-title">{objectTitle}</h1>{:else}
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">{t('shell.eyebrow')}</p>
+            <h1>{heading}</h1>
+            <p>
+              {route.kind === 'server'
+                ? t('shell.subtitleServer')
+                : isTableView
+                  ? t('shell.subtitleTable')
+                  : t('shell.subtitleSql')}
+            </p>
+          </div>
+          <div class="connection-status" class:connected={!!session.connection}>
+            <span></span>{session.connection ? t('shell.connected') : t('shell.notConnected')}
+          </div>
         </div>
-        <div class="connection-status" class:connected={!!session.connection}>
-          <span></span>{session.connection ? t('shell.connected') : t('shell.notConnected')}
-        </div>
-      </div>
+      {/if}
       {#if !session.connection}<div class="onboarding">
           <div class="onboarding-icon"><Database size={22} /></div>
           <div>
@@ -468,7 +521,30 @@
           {/each}
         </nav>
       {/if}
-      {#if route.kind !== 'server'}
+      {#if route.kind !== 'server' && isCompact()}
+        <div class="view-menus">
+          {#if route.kind === 'table'}
+            <ViewMenu
+              label={t('shell.menuTable')}
+              placeholder={t('shell.menuChoose')}
+              value={route.tab}
+              items={menuItems('table-tab', tableOrder)}
+              disabled={session.writeInFlight}
+              onselect={(tab) => route.kind === 'table' && navigate({ ...route, tab })}
+            />
+          {/if}
+          <ViewMenu
+            label={session.connection
+              ? t('shell.menuDatabase', { database: session.connection.database })
+              : t('shell.menuDatabaseNone')}
+            placeholder={t('shell.menuChoose')}
+            value={route.kind === 'table' ? '' : route.kind === 'database' ? route.tab : 'sql'}
+            items={menuItems('database-tab', databaseOrder)}
+            disabled={session.writeInFlight}
+            onselect={openDatabaseTab}
+          />
+        </div>
+      {:else if route.kind !== 'server'}
         <nav class="workspace-tabs" aria-label={t('shell.tabsLabel')}>
           <button
             aria-pressed={isSqlView}
@@ -492,7 +568,7 @@
             >{/each}
         </nav>
       {/if}
-      {#if route.kind === 'table' && extraTableTabs.length > 0}
+      {#if route.kind === 'table' && extraTableTabs.length > 0 && !isCompact()}
         <nav class="workspace-tabs" aria-label={t('shell.tableTabsLabel')}>
           <button
             aria-pressed={route.tab === 'daten'}

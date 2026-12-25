@@ -2,6 +2,14 @@
 
 Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
 
+## 2026-12-25: Zwei Auswahlmenüs am Handy und Tablet, SQL-Hinweise eingeklappt (Karte 402986A6)
+
+- **Entscheidung:** (Lino, Fragen 3E37D74B und 4225C820) Bis 900 px Breite und auf Touch-Geräten bis 1366 px stehen statt der
+  zwei Reiterreihen die Menüs „Diese Tabelle“ und „Ganze Datenbank“, darüber der Tabellenname; am Rechner bleibt alles. Die
+  Hinweise und Grenzen des SQL-Stapels sind in allen Breiten eingeklappt.
+- **Grund:** Vorschlagsbilder B3 und S4. Die Frage zum SQL-Stapel nennt keine Gerätegrenze; eine zweite Fassung nur für den
+  Rechner wäre ein Sonderweg. Der Reiter „Tabelle“ fällt in den Menüs weg, er war die offene Tabelle selbst.
+
 ## 2026-12-24: HIG-Behebung (Karte 402986A6, Prüfung A5D40FF1)
 
 - **Entscheidung:** In der Oberfläche heißt es „Server“ statt „Backend“, „Serverzugang“ statt „Backend-Zugang“ und „Zugangsschlüssel“

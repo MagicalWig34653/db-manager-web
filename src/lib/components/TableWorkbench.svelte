@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isCompact } from '$lib/shell/compact.svelte';
   import { onMount, onDestroy } from 'svelte';
   import {
     ArrowLeft,
@@ -224,8 +225,13 @@
 >
   <div class="table-heading">
     <div>
-      <p class="eyebrow">{description ? t(kindNames[description.kind]) : t('tableView.object')}</p>
-      <h2><Table2 size={20} />{object.schema ? `${object.schema}.` : ''}{object.name}</h2>
+      {#if !isCompact() || description?.kind === 'view'}<p class="eyebrow">
+          {description ? t(kindNames[description.kind]) : t('tableView.object')}
+        </p>{/if}
+      <!-- On phone and tablet the page title above the menus already names the table. -->
+      {#if isCompact()}<h2>{t('shell.tabData')}</h2>{:else}<h2>
+          <Table2 size={20} />{object.schema ? `${object.schema}.` : ''}{object.name}
+        </h2>{/if}
       <p>{t('tableView.rowActionsNote')}</p>
     </div>
     <Button

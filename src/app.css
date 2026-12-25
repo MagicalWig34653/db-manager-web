@@ -1810,3 +1810,77 @@ input[type='radio'] {
   min-width: 20px;
   min-height: 20px;
 }
+/* Phone and tablet: two selection menus instead of the two tab rows (HIG finding B3). */
+.object-title {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.view-menus {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.view-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  text-align: start;
+  font-size: 15px;
+}
+.view-menu span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.view-menu small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.view-menu:disabled {
+  opacity: 0.4;
+}
+.view-menu-list {
+  z-index: 50;
+  width: var(--bits-select-anchor-width);
+  max-height: var(--bits-select-content-available-height);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+.view-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.view-menu-item + .view-menu-item {
+  border-top: 1px solid var(--border);
+}
+.view-menu-item[data-selected] {
+  font-weight: 650;
+}
+.view-menu-item[data-highlighted] {
+  background: var(--muted);
+}
+.view-menu-item[data-disabled],
+.view-menu-item[data-unavailable] {
+  color: var(--muted-foreground);
+}
+.view-menu-item[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
