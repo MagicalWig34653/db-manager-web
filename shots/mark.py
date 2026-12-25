@@ -25,4 +25,20 @@ marks = """      const selector = {
           if (selector.includes('dialog')) found[0]?.scrollIntoView({ block: 'center' });
         }, selector);
 """
-open(p, 'w').write(s.replace(needle, marks + needle))
+crops = """
+      const crop = {
+        '59-dialog-bulk-delete': '[data-testid=bulk-dialog]',
+        '40-table-export': '[data-testid=export-panel]',
+        '40-table-indizes': '.indexes-panel',
+        '40-table-spalten': '[data-testid=column-list]',
+      }[name];
+      if (crop && (await page.locator(crop).count())) {
+        const size = page.viewportSize();
+        await page.setViewportSize({ width: size.width, height: 2600 });
+        await page.addStyleTag({ content: '[data-testid=bulk-dialog]{max-height:none!important}' });
+        await page.waitForTimeout(300);
+        await page.locator(crop).first().screenshot({ path: `${OUT}/crop__${file}` });
+        await page.setViewportSize(size);
+      }
+"""
+open(p, 'w').write(s.replace(needle, marks + needle + "\n" + crops))

@@ -7,9 +7,13 @@ permissions:
 jobs:
   real:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 679deea606650a494032490a7ef77847373302a0
+          path: before
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: MagicalWig34653/db-manager
@@ -28,18 +32,21 @@ jobs:
           sudo apt-get update >/dev/null && sudo apt-get install -y mariadb-server mariadb-client >/dev/null
           sudo systemctl stop mariadb
           sudo aa-teardown >/dev/null || true
-      - name: Real server run
+      - name: Real server runs, before and after
         run: |
-          rm -rf server/internal/webui/static && cp -R dist server/internal/webui/static
+          (cd before && npm ci && npm run build)
           cd server
           sed -i "s/Backend-Zugang/Serverzugang/g; s/Zugriffstoken/Zugangsschlüssel/g; s/axe = true/axe = false/" tests/hig-audit/capture.mjs
           python3 ../shots/mark.py tests/hig-audit/capture.mjs
-          bash tests/hig-audit/run.sh 2>&1 | tail -60
-      - name: Captions and the B3 proposal
-        run: |
-          node shots/caption.mjs "$HOME/hig-audit-out"
-          mkdir -p "$RUNNER_TEMP/ev" && ln -s "$HOME/hig-audit-out" "$RUNNER_TEMP/ev/real"
-          node shots/b3.mjs "$PWD" "$RUNNER_TEMP/ev" "$HOME/hig-audit-out/captioned"
+          run() {
+            rm -rf internal/webui/static && cp -R "$1" internal/webui/static
+            bash tests/hig-audit/run.sh 2>&1 | tail -60
+          }
+          run ../before/dist
+          mv "$HOME/hig-audit-out" "$HOME/before-out"
+          run ../dist
+          cp -R "$HOME/before-out" "$HOME/hig-audit-out/before"
+          node ../shots/pairs.mjs "$HOME/hig-audit-out"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
