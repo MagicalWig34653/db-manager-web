@@ -98,7 +98,7 @@ for (const driver of ['sqlite', 'postgresql', 'mysql', 'mariadb'] as const) {
       .getByRole('navigation', { name: 'Tabellenreiter' })
       .getByRole('button', { name: 'Indizes', exact: true })
       .click();
-    await page.getByLabel('Neuer Index- oder Constraintname').fill(name);
+    await page.getByLabel('Neuer Name für Index oder Schlüssel').fill(name);
     await page.getByLabel('Spalte 1', { exact: true }).selectOption('note');
     await page.getByRole('button', { name: 'Plan anzeigen' }).click();
     await expect(page.getByTestId('indexes-plan')).toBeVisible();

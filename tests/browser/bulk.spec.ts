@@ -197,6 +197,9 @@ test('delete: preview writes nothing, typed count and consent are required, doub
   expect(mock.executes).toHaveLength(0);
   await expect(page.getByTestId('bulk-plan-keys')).toContainText('id = 1');
   const run = page.getByTestId('bulk-execute');
+  // The long plan identifier comes after the action, not in front of it.
+  const hash = await page.getByTestId('plan-hash').boundingBox();
+  expect(hash!.y).toBeGreaterThan((await run.boundingBox())!.y);
   await expect(run).toBeDisabled();
   await page.getByRole('checkbox', { name: /Ich bestätige diesen Vorgang für 2 Zeilen/ }).check();
   await expect(run).toBeDisabled();

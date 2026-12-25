@@ -1196,6 +1196,39 @@ export const en = {
       checksum_unavailable: 'The engine did not return a checksum.',
     },
   },
+  serverText: {
+    rowsBulk:
+      'Automatic follow-up actions of the database can change other data too. A row that was changed and changed back goes unnoticed. If the outcome is unclear, check the current state first.',
+    indexSupport:
+      'Your database permissions apply. The table may stay locked for a while. Dependent objects are not deleted with it.',
+    indexUnsupported:
+      'Not possible with this kind of database. SQLite can only create and delete indexes here.',
+    planLocks: 'The table may stay locked for a while. Large tables need time and space.',
+    planRemoval:
+      'Removing or replacing drops rules, but no rows. A new uniqueness rule can fail on existing data.',
+    planScope:
+      'Dependent objects are not deleted with it, and not all of them are listed here. Create a new preview after running it.',
+    planRebuild: 'The database may rebuild the table. Saving can be blocked meanwhile.',
+    planBuildMysql:
+      'Building the index reads the whole table. Saving at the same time may be restricted.',
+    planBuildPostgres: 'Saving to the table is blocked until the index is finished.',
+    planLockSqlite: 'Nothing can be saved to the database while the change runs.',
+    planForeignData:
+      'The database checks whether existing data fits. Later changes can change or delete linked rows.',
+    foreignKey: 'Link affected: {name}. The database may refuse to remove it.',
+    exportSqlite:
+      'The database is locked during the export. Triggers, stored routines and scheduled tasks are not included.',
+    exportMysql:
+      'InnoDB tables only. Views are read on a best possible basis. Triggers, stored routines and scheduled tasks are not included.',
+    exportPostgres:
+      'Views work with simple column types only. Owners, counters, triggers, stored routines and scheduled tasks are not included.',
+    exportSqliteObjects:
+      'The database is locked during the export. Views and triggers are included, stored routines and scheduled tasks are not.',
+    exportMysqlObjects:
+      'InnoDB tables only. Views and other objects are read on a best possible basis. Views can only be restored into a database with the same name.',
+    exportPostgresObjects:
+      'Views work with simple column types only. Owners, permissions, counters, custom types and scheduled tasks are not included.',
+  },
   indexes: {
     pending: 'Still to fill in: the details of the change.',
     yes: 'Yes',
@@ -1206,7 +1239,8 @@ export const en = {
     sqlite:
       'Here, SQLite supports only CREATE/DROP INDEX. Primary and foreign keys as well as index replacement and renaming are not supported; no table rebuild.',
     engine: 'Only InnoDB tables are supported.',
-    coverage: 'Coverage (indexes / constraints)',
+    coverageFull: 'All details come from the database.',
+    coverage: 'Indexes: {indexes} · Key rules: {constraints}',
     indexList: 'Indexes and primary keys',
     foreignList: 'Foreign keys',
     name: 'Name',
