@@ -60,6 +60,20 @@
   const existing = $derived(columns.map((column) => column.name));
   const types = $derived(caps?.types[driver] ?? []);
   const support = (action: ActionKey) => caps?.drivers[driver][action];
+  // Actions that share level and reason are listed once instead of repeating the sentence (HIG S4).
+  const supportGroups = $derived.by(() => {
+    const groups: Record<string, { level: string; reason?: string; actions: ActionKey[] }> = {};
+    for (const action of ['add', 'change', 'rename', 'drop', 'reorder'] as const) {
+      const entry = support(action);
+      if (!entry || entry.support === 'supported') continue;
+      (groups[`${entry.support}|${entry.reason}`] ??= {
+        level: entry.support,
+        reason: entry.reason,
+        actions: [],
+      }).actions.push(action);
+    }
+    return Object.values(groups);
+  });
   const isBase = $derived(description?.kind === 'table' && object?.type !== 'view');
   // MySQL/MariaDB only alter InnoDB tables; the description reports the engine.
   const engineBlocked = $derived(
@@ -264,15 +278,12 @@
       <div class="note" role="note" data-testid="sqlite-note">{t('columns.sqliteNote')}</div>
     {/if}
     <ul class="support" data-testid="support-list">
-      {#each ['add', 'change', 'rename', 'drop', 'reorder'] as const as action (action)}
-        {@const entry = support(action)}
-        {#if entry && entry.support !== 'supported'}
-          <li data-support={entry.support} data-action={action}>
-            <strong>{t(`columns.act_${action}`)}:</strong>
-            {entry.support === 'unsupported' ? t('columns.supportNo') : t('columns.supportLimited')}
-            {#if entry.reason}<span>{entry.reason}</span>{/if}
-          </li>
-        {/if}
+      {#each supportGroups as group (group.actions.join())}
+        <li data-support={group.level}>
+          <strong>{group.actions.map((action) => t(`columns.act_${action}`)).join(', ')}:</strong>
+          {group.level === 'unsupported' ? t('columns.supportNo') : t('columns.supportLimited')}
+          {#if group.reason}<span>{group.reason}</span>{/if}
+        </li>
       {/each}
     </ul>
     {#if describeState === 'loading'}
