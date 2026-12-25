@@ -10,8 +10,10 @@ export function t(
   key: TextKey | (string & {}),
   params: Record<string, string | number> = {},
 ): string {
-  const translated = lookup(language.locale === 'en' ? en : de, key);
-  const node = translated ?? lookup(de, key);
+  const catalog = language.locale === 'en' ? en : de;
+  // A count of one uses the `<key>One` text where a catalog has it.
+  const one = params.count === 1 ? lookup(catalog, `${key}One`) : undefined;
+  const node = one ?? lookup(catalog, key) ?? lookup(de, key);
   if (typeof node !== 'string') return key;
   return node.replace(/\{(\w+)\}/g, (match, name: string) =>
     name in params ? String(params[name]) : match,

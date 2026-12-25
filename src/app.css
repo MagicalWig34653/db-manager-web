@@ -1799,7 +1799,7 @@ kbd {
   display: none;
   font-size: 0.8125rem;
 }
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .scroll-hint {
     display: block;
   }
