@@ -140,6 +140,35 @@ for (const [name, hang] of [['s6-laden', true], ['s9-fehler', false]] as const)
     await all(page, name, '.table-feedback');
   });
 """)
+if len(sys.argv) > 2:
+    with open(target / 'sql-batch.spec.ts', 'a') as f:
+        f.write("""
+test('s4 proposal', async ({ page }) => {
+  await open(page);
+  await page.getByTestId('batch-driver-reason').evaluate((first) => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '\u25b8 Hinweise und Grenzen';
+    summary.style.cssText = 'font-weight:700;list-style:none;padding:12px 0';
+    details.append(summary);
+    first.before(details);
+    while (details.nextElementSibling && details.nextElementSibling.tagName !== 'FORM')
+      details.append(details.nextElementSibling);
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByTestId('sql-batch-panel').screenshot({ path: `${OUT}/s4-proposal.png` });
+});
+""")
+    with open(target / 'sql-batch.spec.ts', 'a') as f:
+        f.write("""
+test('s4 today', async ({ page }) => {
+  await open(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByTestId('sql-batch-panel').screenshot({ path: `${OUT}/s4-today.png` });
+});
+""")
 (repo / 'playwright.shots.config.ts').write_text("""import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests/shots',

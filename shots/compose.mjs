@@ -32,4 +32,13 @@ for (const [name, shot, title, check] of pairs) {
   await page.goto(pathToFileURL(`out/pairs/${name}.html`).href);
   await page.screenshot({ path: `out/pairs/${name}.png`, fullPage: true });
 }
+await page.setContent('<body></body>');
+writeFileSync('out/pairs/S4-vorschlag.html', `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:24px;font:17px sans-serif;background:#fff;color:#111;width:max-content}
+.row{display:flex;gap:28px;align-items:flex-start}figure{margin:0}figcaption{font-weight:700;margin-bottom:8px}
+.crop{width:390px;height:844px;overflow:hidden;border:2px solid #8a93a6}img{width:390px;display:block}</style>
+<h2 style="margin:0 0 4px">SQL-Stapel am Handy: langen Hinweistext einklappen?</h2><p style="margin:0 0 16px">Hier prüfen: Soll der Text so eingeklappt werden? Noch nicht gebaut.</p><div class="row">
+<figure><figcaption>Heute</figcaption><div class="crop"><img src="../after/s4-today.png"></div></figure>
+<figure><figcaption style="color:#1b5e20">Vorschlag</figcaption><div class="crop"><img src="../after/s4-proposal.png"></div></figure></div>`);
+await page.goto(pathToFileURL('out/pairs/S4-vorschlag.html').href);
+await page.screenshot({ path: 'out/pairs/S4-vorschlag.png', fullPage: true });
 await browser.close();
