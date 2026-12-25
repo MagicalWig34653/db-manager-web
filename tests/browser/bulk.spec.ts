@@ -438,3 +438,17 @@ test('bulk dialog and selection stay usable at 320px without horizontal scroll',
   expect(box!.x + box!.width).toBeLessThanOrEqual(320);
   await expect(page.getByTestId('bulk-plan-view')).toContainText(hostile.slice(0, 0));
 });
+
+// A button row that cannot wrap widens the whole dialog past its right edge on a small phone.
+test('delete preview fits a 320px phone without scrolling sideways', async ({ page }) => {
+  await mockBackend(page);
+  await openTable(page);
+  await page.getByRole('checkbox', { name: 'Zeile 1 auswählen' }).check();
+  await page.getByTestId('bulk-delete').click();
+  await expect(page.getByTestId('bulk-plan-view')).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 700 });
+  const overflow = await page
+    .getByRole('dialog')
+    .evaluate((dialog) => dialog.scrollWidth - dialog.clientWidth);
+  expect(overflow).toBe(0);
+});
