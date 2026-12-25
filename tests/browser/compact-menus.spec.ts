@@ -60,9 +60,9 @@ async function open(page: Page) {
   await expect(page.getByRole('region', { name: 'Tabellenarbeitsplatz' })).toBeVisible();
 }
 
-const tableMenu = (page: Page) => page.getByRole('button', { name: /^Diese Tabelle/ });
+const tableMenu = (page: Page) => page.getByRole('combobox', { name: 'Diese Tabelle' });
 const databaseMenu = (page: Page) =>
-  page.getByRole('button', { name: /^Ganze Datenbank synthetic/ });
+  page.getByRole('combobox', { name: 'Ganze Datenbank synthetic' });
 
 async function reachesEveryFunction(page: Page) {
   await expect(page.locator('nav.workspace-tabs')).toHaveCount(0);

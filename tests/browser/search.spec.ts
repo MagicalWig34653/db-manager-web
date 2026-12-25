@@ -119,7 +119,7 @@ test('search: select table and column, escaped literal highlighting, no horizont
   const mock = await mockBackend(page);
   await connect(page);
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.getByRole('button', { name: /^Ganze Datenbank/ }).click();
+  await page.getByRole('combobox', { name: /^Ganze Datenbank/ }).click();
   await page.getByRole('option', { name: 'Suche', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Suche', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Suchen', exact: true })).toBeDisabled();
@@ -167,7 +167,7 @@ test('replace: plan writes nothing, exact name and count are required, one write
   await connect(page);
   await page.getByRole('button', { name: /orders/ }).click();
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.getByRole('button', { name: /^Diese Tabelle/ }).click();
+  await page.getByRole('combobox', { name: /^Diese Tabelle/ }).click();
   await page.getByRole('option', { name: 'Ersetzen', exact: true }).click();
   await page.getByRole('combobox', { name: 'Spalte', exact: true }).selectOption('note');
   await page.getByRole('textbox', { name: 'Suchtext' }).fill('fox');

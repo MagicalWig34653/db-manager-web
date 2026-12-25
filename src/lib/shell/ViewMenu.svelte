@@ -34,7 +34,8 @@
   {items}
   bind:value={() => value, onselect}
 >
-  <Select.Trigger class="view-menu">
+  <!-- The trigger is a combobox: its name does not come from its content. -->
+  <Select.Trigger class="view-menu" aria-label={label}>
     <span><small>{label}</small> {current?.label ?? placeholder}</span>
     <ChevronDown size={18} aria-hidden="true" />
   </Select.Trigger>
