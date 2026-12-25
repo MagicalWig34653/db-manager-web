@@ -8,7 +8,9 @@ assert needle in s
 marks = """      const selector = {
         '07-connect-wrong-password': '[role=dialog] .form-message',
         '10-server-benutzer': '.table-scroll',
-        '40-table-daten': 'table',
+        '40-table-daten': '.table-scroll',
+        '32-sql-error': '[role=alert]',
+        '40-table-export': '[data-testid=aliases]',
         '40-table-spalten': '[data-testid=column-list] tbody td:nth-child(3)',
         '40-table-indizes': '.scroll-hint',
         '20-db-tabelle-anlegen': '[data-testid=create-issues]',

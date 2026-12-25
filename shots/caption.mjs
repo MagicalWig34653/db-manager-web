@@ -9,6 +9,8 @@ const items = [
   ['10-server-benutzer', 390, 'Benutzer und Rechte', 'Ist die umrandete Kontenliste lesbar (seitlich wischbar)?'],
   ['10-server-benutzer', 1280, 'Benutzer und Rechte', 'Erscheinen die Konten in der umrandeten Liste?'],
   ['40-table-daten', 390, 'Tabellendaten', 'Sind die Daten in der umrandeten Tabelle lesbar?'],
+  ['32-sql-error', 390, 'SQL mit Fehler', 'Versteht man an der umrandeten Meldung, was zu tun ist?'],
+  ['40-table-export', 390, 'Tabelle exportieren', 'Bleibt die umrandete Auswahl im Bildschirm?'],
   ['40-table-spalten', 390, 'Spalten ändern', 'Sind die Knöpfe je Spalte (umrandet) im Bild?'],
   ['40-table-spalten', 820, 'Spalten ändern', 'Sind die Knöpfe je Spalte (umrandet) im Bild?'],
   ['40-table-indizes', 390, 'Indizes', 'Sagt der umrandete Satz, dass man wischen kann?'],
