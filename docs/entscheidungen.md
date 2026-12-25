@@ -84,3 +84,10 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
   PR 8 am Ende.
 - **Grund:** Der Auftrag erlaubt nur Wortwahl und ändert das Serverrepo nicht (nur Web-Pin). Ändert der Server einen Satz,
   erscheint er wieder unverändert; dann die Liste nachziehen.
+
+## 25.12.2026: CI läuft je Push einmal
+
+- **Entscheidung:** `push` löst nur auf `main` aus, Zweige werden über `pull_request` geprüft. Ältere Läufe desselben Workflows und
+  Refs werden abgebrochen, auf `main` nicht.
+- **Grund:** Jeder Push an einem PR-Zweig startete jeden Workflow doppelt, alte Läufe blieben in der Warteschlange. Folge: Ein Zweig
+  ohne PR und ein Tag haben keine CI. Branchschutz und Skripte brauchen die Zweig-`push`-Läufe nicht.
