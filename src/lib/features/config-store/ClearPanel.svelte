@@ -33,7 +33,9 @@
   {#if flow.phase === 'idle' || flow.phase === 'failed'}
     <button type="button" onclick={() => flow.loadPlan(kinds, scope)}>{label}</button>
   {/if}
-  {#if flow.phase === 'planning'}<p role="status">{t('configStore.library.loading')}</p>{/if}
+  {#if flow.phase === 'planning'}<p class="skeleton" role="status">
+      {t('configStore.library.loading')}
+    </p>{/if}
   {#if flow.plan && (flow.phase === 'planned' || flow.phase === 'executing')}
     <p>{t('configStore.clear.intro')}</p>
     <ul>

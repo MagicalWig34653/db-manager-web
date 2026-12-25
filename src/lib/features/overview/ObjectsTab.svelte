@@ -185,7 +185,7 @@
       />
     {/if}
     {#if objects.busy || capabilities.busy}
-      <p class="catalog-message" role="status">{t('overview.loading')}</p>
+      <p class="skeleton catalog-message" role="status">{t('overview.loading')}</p>
     {/if}
     {#if objects.error}
       <ErrorPanel
@@ -335,7 +335,7 @@
     border-radius: 6px;
     padding: 6px 8px;
     font-size: 12px;
-    background: white;
+    background: var(--surface);
   }
   .sort-button {
     border: 0;

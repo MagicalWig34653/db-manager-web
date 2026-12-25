@@ -62,8 +62,8 @@ test('production validators enforce the contract under a CSP without inline scri
       });
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
@@ -75,7 +75,7 @@ test('production validators enforce the contract under a CSP without inline scri
   invalidReply = true;
   await page.getByRole('button', { name: 'Abfrage ausführen' }).click();
   await expect(
-    page.getByText('Das Backend hat eine ungültige Antwort geliefert.', { exact: true }),
+    page.getByText('Der Server hat eine ungültige Antwort geliefert.', { exact: true }),
   ).toBeVisible();
   expect(await page.evaluate(() => window.cspViolations)).toEqual([]);
 });

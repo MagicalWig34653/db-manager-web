@@ -237,7 +237,7 @@
   {#if !connection || !object || !ref}
     <p class="catalog-message">{t('partitions.noTable')}</p>
   {:else if caps.state === 'loading'}
-    <p class="catalog-message" role="status">{t('partitions.capsLoading')}</p>
+    <p class="skeleton catalog-message" role="status">{t('partitions.capsLoading')}</p>
   {:else if caps.state === 'unsupported'}
     <CapabilityNotice title={t('partitions.unsupportedTitle')} reason={caps.message} />
   {:else if caps.state === 'failed'}
@@ -268,7 +268,7 @@
           <p>{listError}</p>
         </div>
       {:else if listBusy && !list}
-        <p role="status">{t('partitions.listLoading')}</p>
+        <p class="skeleton" role="status">{t('partitions.listLoading')}</p>
       {:else if list}
         {#if list.method === ''}
           <p data-testid="not-partitioned">{t('partitions.notPartitioned')}</p>

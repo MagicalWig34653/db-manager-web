@@ -54,7 +54,7 @@
         onretry={loadCapabilities}
       />
     {:else if capabilities.busy}
-      <p class="catalog-message" role="status">{t('monitor.loading')}</p>
+      <p class="skeleton catalog-message" role="status">{t('monitor.loading')}</p>
     {:else if capabilities.data}
       {@const caps = capabilities.data}
       <SubTabs

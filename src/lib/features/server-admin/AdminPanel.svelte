@@ -155,7 +155,7 @@
 </div>
 
 {#if list.busy && !list.data}
-  <p class="catalog-message" role="status">{t('serverAdmin.loading')}</p>
+  <p class="skeleton catalog-message" role="status">{t('serverAdmin.loading')}</p>
 {/if}
 {#if list.error}
   <ErrorPanel title={t('serverAdmin.errTitle')} message={list.error} onretry={() => void load()} />

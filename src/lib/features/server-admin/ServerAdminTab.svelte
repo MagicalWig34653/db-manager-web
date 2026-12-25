@@ -59,7 +59,7 @@
         onretry={loadCapabilities}
       />
     {:else if capabilities.busy}
-      <p class="catalog-message" role="status">{t('serverAdmin.loading')}</p>
+      <p class="skeleton catalog-message" role="status">{t('serverAdmin.loading')}</p>
     {:else if capabilities.data}
       <SubTabs
         {tabs}

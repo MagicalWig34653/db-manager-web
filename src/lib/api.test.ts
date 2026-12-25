@@ -91,7 +91,7 @@ describe('API transport', () => {
           ),
         ),
     );
-    await expect(client.test(toConnection(draft), '')).rejects.toThrow('Prüfe Verbindung');
+    await expect(client.test(toConnection(draft), '')).rejects.toThrow('Datenbankdatei');
     await expect(client.test(toConnection(draft), '')).rejects.not.toThrow(
       'synthetic-private-value',
     );
@@ -104,7 +104,7 @@ describe('API transport', () => {
           json({ error: { code: 'unauthorized', message: 'Anmeldung erforderlich.' } }, 401),
         ),
     );
-    await expect(client.capabilities('bad-token')).rejects.toThrow('Backend-Zugang');
+    await expect(client.capabilities('bad-token')).rejects.toThrow('Serverzugang');
   });
   it('rejects malformed successful replies and network failures honestly', async () => {
     const bad = new ApiClient(vi.fn<typeof fetch>().mockResolvedValue(json({ tables: null })));
@@ -177,5 +177,43 @@ describe('API transport', () => {
         new AbortController().signal,
       ),
     ).rejects.toThrow('Spalten');
+  });
+});
+
+describe('database errors name the step that failed (HIG S8)', () => {
+  const failing = () =>
+    new ApiClient(
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: { code: 'database_error', message: 'x' } }), {
+            status: 422,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+      ) as unknown as typeof fetch,
+    );
+  const connection = toConnection(draft);
+
+  it('points to the login data when connecting fails', async () => {
+    const network = toConnection({
+      ...draft,
+      driver: 'postgresql',
+      host: 'db.invalid',
+      port: 5432,
+      username: 'u',
+      password: 'p',
+    });
+    await expect(failing().test(network, 't')).rejects.toThrow(/Benutzername und Passwort/);
+  });
+  it('does not ask for a password when a SQLite file cannot be opened', async () => {
+    await expect(failing().test(connection, 't')).rejects.toThrow(/Datenbankdatei/);
+  });
+  it('points to the statement when a query fails', async () => {
+    await expect(
+      failing().query(
+        { connection, sql: 'selec 1', max_rows: 10, timeout_ms: 1000 } as never,
+        't',
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow(/SQL/);
   });
 });

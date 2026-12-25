@@ -62,6 +62,17 @@
   const writeBusy = $derived(!!shell?.session.writeInFlight);
   const columns = $derived(description?.columns.map((c) => c.name) ?? []);
   const support = $derived(caps?.drivers[driver]);
+  // Actions that share level and reason are listed once instead of repeating the sentence (HIG S4).
+  const supportGroups = $derived.by(() => {
+    const groups: Record<string, { level: string; reason: string; keys: string[] }> = {};
+    for (const [key, value] of Object.entries(support ?? {}))
+      (groups[`${value.support}|${value.reason}`] ??= {
+        level: value.support,
+        reason: value.reason,
+        keys: [],
+      }).keys.push(key);
+    return Object.values(groups);
+  });
   const engineBlocked = $derived(
     driver === 'mysql' &&
       !!description?.storage_engine &&
@@ -179,7 +190,7 @@
 
 <section class="indexes-panel" aria-label={t('indexes.tab')}>
   <h2>{t('indexes.tab')}</h2>
-  {#if loading}<p role="status">{t('indexes.loading')}</p>{/if}
+  {#if loading}<p class="skeleton" role="status">{t('indexes.loading')}</p>{/if}
   {#if error}<p role="alert">{error}</p>
     <Button disabled={writeBusy || operation.phase === 'executing'} onclick={() => void reload()}
       >{t('indexes.reload')}</Button
@@ -256,8 +267,8 @@
   {/if}
   {#if support}
     <ul data-testid="indexes-support">
-      {#each Object.entries(support) as [key, value]}<li>
-          {label(key)}: {label(value.support)} — {value.reason}
+      {#each supportGroups as group}<li>
+          {group.keys.map((key) => label(key)).join(', ')}: {label(group.level)} — {group.reason}
         </li>{/each}
     </ul>
     {#if !baseTable}<p>{t('indexes.baseOnly')}</p>{/if}
@@ -526,6 +537,15 @@
     padding: 0.5rem;
     text-align: left;
     vertical-align: top;
+  }
+  /* Narrow screens scroll the tables instead of breaking words (HIG S11). */
+  table {
+    min-width: 36rem;
+    overflow-wrap: normal;
+  }
+  th,
+  code {
+    white-space: nowrap;
   }
   caption {
     text-align: left;

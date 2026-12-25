@@ -102,7 +102,7 @@
   {#if !connection}
     <p class="catalog-message">{t('partitions.noConnection')}</p>
   {:else if caps.state === 'loading'}
-    <p class="catalog-message" role="status">{t('partitions.capsLoading')}</p>
+    <p class="skeleton catalog-message" role="status">{t('partitions.capsLoading')}</p>
   {:else if caps.state === 'unsupported'}
     <CapabilityNotice title={t('partitions.unsupportedTitle')} reason={caps.message} />
   {:else if caps.state === 'failed'}

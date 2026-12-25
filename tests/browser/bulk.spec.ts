@@ -144,8 +144,8 @@ async function mockBackend(page: Page, options: Options = {}): Promise<Mock> {
 }
 async function openTable(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
@@ -334,8 +334,8 @@ test('outcome_unknown result: no retry, honest message', async ({ page }) => {
 test('instances without v19 keep the single row editor and say so', async ({ page }) => {
   await mockBackend(page, { noBulk: true });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');

@@ -49,6 +49,8 @@
   let busy = $state(false);
   let writing = $state(false);
   let error = $state('');
+  // Only a failed load can be retried; input errors must be corrected instead.
+  let loadFailed = $state(false);
   let cancelled = $state(false);
   let unsupported = $state(false);
   let tab = $state<'data' | 'structure'>('data');
@@ -94,6 +96,7 @@
   async function initialize() {
     const current = ++version;
     busy = true;
+    error = '';
     try {
       await tables.capabilities(token, controller.signal);
       const metadata = await tables.describe(
@@ -110,6 +113,7 @@
         if (controller.signal.aborted) cancelled = true;
         else {
           unsupported = cause instanceof ApiError && cause.code === 'unsupported_feature';
+          loadFailed = true;
           error = cause instanceof Error ? cause.message : t('tableView.openFailed');
         }
       }
@@ -149,6 +153,7 @@
         if (request.signal.aborted) cancelled = true;
         else {
           unsupported = cause instanceof ApiError && cause.code === 'unsupported_feature';
+          loadFailed = true;
           error = cause instanceof Error ? cause.message : t('tableView.rowsFailed');
         }
       }
@@ -191,6 +196,7 @@
       appliedQuery = nextQuery;
       void loadPage(0);
     } catch (cause) {
+      loadFailed = false;
       error = cause instanceof Error ? cause.message : t('tableView.checkFilters');
     }
   }
@@ -469,7 +475,7 @@
     {/if}
   {/if}
   {#if busy}<div class="table-feedback" role="status">
-      <p>{t('tableView.loading')}</p>
+      <p class="skeleton">{t('tableView.loading')}</p>
       <Button variant="outline" onclick={() => controller.abort()}
         ><Square size={14} />{t('tableView.abortLoad')}</Button
       >
@@ -477,6 +483,13 @@
   {#if error}<div class="table-feedback table-error" role="alert">
       {error}{#if unsupported}<Button variant="outline" onclick={onsql}
           >{t('tableView.toSql')}</Button
+        >{:else if loadFailed}<Button
+          variant="outline"
+          disabled={busy || writing}
+          onclick={() => {
+            if (description) void loadPage(0);
+            else void initialize();
+          }}>{t('shared.retry')}</Button
         >{/if}
     </div>{/if}
   {#if cancelled}<div class="table-feedback" role="status">

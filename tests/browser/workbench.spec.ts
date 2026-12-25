@@ -31,8 +31,8 @@ const result = {
   ],
 };
 async function setToken(page: Page) {
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
 }
 async function connect(page: Page) {
@@ -81,7 +81,7 @@ test('auth, connection, catalog, explicit SQL, precision, truncation, cancellati
   await page.goto('/');
   await expect(page.getByText('Nicht verbunden', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
-  await expect(page.getByText(/Der Zugriffstoken fehlt/)).toBeVisible();
+  await expect(page.getByText(/Der Zugangsschlüssel fehlt/)).toBeVisible();
   await page.getByRole('button', { name: 'Schließen' }).click();
   await setToken(page);
   await connect(page);
@@ -139,7 +139,7 @@ test('unavailable backend drivers never report a successful connection', async (
   await page.goto('/');
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await expect(
-    page.getByText('Dieses Backend bietet derzeit keine Datenbanktreiber an.'),
+    page.getByText('Dieser Server bietet derzeit keine Datenbanktreiber an.'),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Verbinden', exact: true })).toBeDisabled();
 });
@@ -201,13 +201,13 @@ test('network credentials stay ephemeral and clearing a running session cannot r
   await page.getByRole('textbox', { name: 'SQL-Abfrage', exact: true }).fill('SELECT 1');
   await page.getByRole('button', { name: 'Abfrage ausführen' }).click();
   await expect.poll(() => queryRequests).toBe(1);
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
   await page.getByRole('button', { name: 'Sitzung leeren' }).click();
   await expect(page.getByText('Nicht verbunden', { exact: true })).toBeVisible();
   await expect(page.getByText('Platz für deine Ergebnisse', { exact: true })).toBeVisible();
   await expect(page.getByText('9007199254740993123456789', { exact: true })).not.toBeVisible();
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await expect(page.getByLabel('Zugriffstoken')).toHaveValue('');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await expect(page.getByLabel('Zugangsschlüssel')).toHaveValue('');
   const state = await page.evaluate(() =>
     JSON.stringify({
       local: { ...localStorage },
@@ -262,8 +262,8 @@ test('changing the backend token invalidates the complete previous session and d
   await expect(page.getByText('9007199254740993123456789', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Abfrage ausführen' }).click();
   await expect.poll(() => queries).toBe(2);
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-next-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-next-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await expect(page.getByText('Nicht verbunden', { exact: true })).toBeVisible();
   await expect

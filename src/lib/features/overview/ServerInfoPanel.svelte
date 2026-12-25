@@ -148,7 +148,9 @@
       </div>
     {/if}
 
-    {#if info.busy}<p class="catalog-message" role="status">{t('overview.loading')}</p>{/if}
+    {#if info.busy}<p class="skeleton catalog-message" role="status">
+        {t('overview.loading')}
+      </p>{/if}
     {#if info.error}
       <ErrorPanel
         title={t('serverInfo.loadFailedTitle')}
@@ -213,7 +215,9 @@
         reason={databasesCap.reason ?? t('shared.unsupportedReason')}
       />
     {/if}
-    {#if databases.busy}<p class="catalog-message" role="status">{t('overview.loading')}</p>{/if}
+    {#if databases.busy}<p class="skeleton catalog-message" role="status">
+        {t('overview.loading')}
+      </p>{/if}
     {#if databases.error}
       <ErrorPanel
         title={t('overview.databasesFailedTitle')}

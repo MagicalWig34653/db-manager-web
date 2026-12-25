@@ -128,7 +128,7 @@
 
 <section class="replace-panel" aria-label={t('search.replaceTab')}>
   <h2>{t('search.replaceTab')}</h2>
-  {#if setup.busy}<p role="status">{t('search.loading')}</p>{/if}
+  {#if setup.busy}<p class="skeleton" role="status">{t('search.loading')}</p>{/if}
   {#if setup.error}<p role="alert">{setup.error}</p>{/if}
   {#if setup.data && !available}<p>{t('search.unsupported')}</p>{/if}
   {#if support?.reason}<p>{support.reason}</p>{/if}
@@ -174,7 +174,7 @@
       >
       <button onclick={plan} disabled={!valid}>{t('search.plan')}</button>
     </fieldset>
-    {#if operation.phase === 'planning'}<p role="status">{t('search.loading')}</p>
+    {#if operation.phase === 'planning'}<p class="skeleton" role="status">{t('search.loading')}</p>
       <button onclick={reset}>{t('search.abort')}</button>{/if}
     {#if operation.error}<p role="alert">{operation.error}</p>{/if}
     {#if operation.plan}

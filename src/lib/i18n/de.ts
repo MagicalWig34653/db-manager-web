@@ -28,14 +28,13 @@ export const de = {
   },
   overview: {
     errInvalidResponse:
-      'Das Backend hat eine ungültige Antwort geliefert ({name}). Die Übersicht bleibt leer.',
+      'Der Server hat eine ungültige Antwort geliefert ({name}). Die Übersicht bleibt leer.',
     errInvalidOverview:
       'Die Anfrage für die Übersicht ist ungültig. Prüfe Schemaname, Limit und Zeitgrenze.',
     errObjectNotFound:
       'Das Objekt wurde nicht gefunden oder ist für diese Verbindung nicht sichtbar. Aktualisiere die Objektliste.',
     errUnsupportedFeature: 'Diese Datenbank bietet die gewünschte Übersichtsfunktion nicht an.',
-    errNoV7:
-      'Diese Instanz bietet die Übersicht (API 0.7) noch nicht an. Aktualisiere das Backend.',
+    errNoV7: 'Diese Instanz bietet die Übersicht (API 0.7) noch nicht an. Aktualisiere den Server.',
     title: 'Objekte der Datenbank',
     tabTitle: 'Übersicht',
     definitionTab: 'Definition',
@@ -50,7 +49,7 @@ export const de = {
     copied: 'In die Zwischenablage kopiert.',
     copyFailed: 'Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand.',
     loading: 'Wird geladen …',
-    loadFailed: 'Die Fähigkeiten des Backends konnten nicht geladen werden.',
+    loadFailed: 'Die Fähigkeiten des Servers konnten nicht geladen werden.',
     objectsFailed: 'Die Objekte konnten nicht geladen werden.',
     objectsFailedTitle: 'Objekte nicht verfügbar',
     databasesFailed: 'Die Datenbanken konnten nicht geladen werden.',
@@ -132,7 +131,7 @@ export const de = {
     status: 'Status',
     pluginVersion: 'Version',
     none: 'Keine Einträge.',
-    truncated: 'Die Liste wurde vom Backend begrenzt und ist nicht vollständig.',
+    truncated: 'Die Liste wurde vom Server begrenzt und ist nicht vollständig.',
   },
   shell: {
     skipLink: 'Zum Arbeitsbereich',
@@ -183,7 +182,7 @@ export const de = {
     loading: 'Objekte werden geladen …',
     sessionOnly: 'Nur in dieser Sitzung',
     noStoredCredentials: 'Keine gespeicherten Zugangsdaten',
-    emptyHint: 'Deine Tabellen und Views<br />erscheinen nach dem Verbinden.',
+    emptyHint: 'Deine Tabellen und Views erscheinen nach dem Verbinden.',
     view: 'View',
   },
   shared: {
@@ -200,7 +199,7 @@ export const de = {
     planTitle: 'Geplante SQL-Anweisungen',
     planReadonly: 'Schreibgeschützte Vorschau. Es wurde noch nichts ausgeführt.',
     planWarnings: 'Warnungen',
-    planHash: 'Plan-Prüfsumme (SHA-256)',
+    planHash: 'Plan-Prüfsumme',
     planEmpty: 'Keine Anweisungen im Plan.',
   },
   server: {
@@ -216,14 +215,14 @@ export const de = {
     focusEditor: 'Editor fokussieren',
   },
   token: {
-    set: 'Token hinterlegt',
-    button: 'Backend-Zugang',
-    label: 'Zugriffstoken',
-    placeholder: 'Token eingeben',
+    set: 'Schlüssel hinterlegt',
+    button: 'Serverzugang',
+    label: 'Zugangsschlüssel',
+    placeholder: 'Schlüssel eingeben',
     clear: 'Sitzung leeren',
     apply: 'Übernehmen',
     description:
-      'Gib den Zugriffstoken deiner Instanz ein. Er bleibt ausschließlich für diese Sitzung im Arbeitsspeicher.',
+      'Gib den Zugangsschlüssel deiner Instanz ein. Er bleibt ausschließlich für diese Sitzung im Arbeitsspeicher.',
   },
   onboarding: {
     title: 'Beginne mit einer Verbindung',
@@ -256,8 +255,7 @@ export const de = {
     toRun: 'zum Ausführen',
     noRounding: 'Werte werden ohne numerische Rundung angezeigt',
     ready: 'Bereit für deine erste Abfrage',
-    emptyText:
-      'Führe eine Abfrage aus, um Daten, Spalten und<br class="desktop-break" /> Rückmeldungen hier zu sehen.',
+    emptyText: 'Führe eine Abfrage aus, um Daten, Spalten und Rückmeldungen hier zu sehen.',
     placeholder:
       '-- Schreibe hier deine SQL-Abfrage.\n-- Ausgeführt wird erst mit „Ausführen“ oder ⌘ / Strg + Enter.',
     resultTab: 'Ergebnis {n}',
@@ -267,7 +265,7 @@ export const de = {
     executeFailed: 'Die Abfrage konnte nicht ausgeführt werden.',
   },
   session: {
-    backendUnreachable: 'Das Backend ist nicht erreichbar.',
+    backendUnreachable: 'Der Server ist nicht erreichbar.',
     testFailed: 'Die Verbindung konnte nicht geprüft werden.',
     connectFailed: 'Die Verbindung konnte nicht hergestellt werden.',
     catalogFailed: 'Die Objekte konnten nicht geladen werden.',
@@ -278,7 +276,7 @@ export const de = {
     intro:
       'Stelle Änderungen zusammen (höchstens 16), prüfe den Plan mit den exakten Anweisungen und bestätige ihn. Es wird erst nach deiner Bestätigung etwas geändert.',
     noTable: 'Wähle zuerst eine Tabelle.',
-    capsLoading: 'Fähigkeiten des Backends werden geladen …',
+    capsLoading: 'Fähigkeiten des Servers werden geladen …',
     loading: 'Spalten werden geladen …',
     retry: 'Erneut versuchen',
     unsupportedTitle: 'Spaltenänderungen nicht verfügbar',
@@ -291,7 +289,7 @@ export const de = {
       'Spalten lassen sich nur an regulären Tabellen ändern, nicht an Sichten, virtuellen oder fremden Tabellen.',
     listCaption: 'Spalten der Tabelle',
     listHint:
-      'Kommentar und Kollation bestehender Spalten zeigt das Backend nicht an. Beim Ändern einer Definition werden deine Eingaben dafür verwendet.',
+      'Kommentar und Kollation bestehender Spalten zeigt der Server nicht an. Beim Ändern einer Definition werden deine Eingaben dafür verwendet.',
     colPosition: 'Pos.',
     colName: 'Name',
     colType: 'Typ',
@@ -322,7 +320,7 @@ export const de = {
       'Der bisherige Typ {value} wurde nicht eindeutig erkannt. Wähle den neuen Typ bewusst; eine Typkonvertierung wird nur mit deiner Auswahl gesendet.',
     replaceWarnTitle: 'Bestehender Kommentar und Zeichensatz/Kollation werden ersetzt.',
     replaceWarn:
-      'Das Backend zeigt sie nicht an. Die Definition unten ersetzt sie vollständig; ein bestehender Kommentar geht verloren, wenn du ihn nicht erneut einträgst.',
+      'Der Server zeigt sie nicht an. Die Definition unten ersetzt sie vollständig; ein bestehender Kommentar geht verloren, wenn du ihn nicht erneut einträgst.',
     replaceAck: 'Ich habe Kommentar und Kollation geprüft und möchte sie so ersetzen.',
     errReplaceAck: 'Bestätige, dass Kommentar und Kollation ersetzt werden.',
     replaceWarnPlan:
@@ -334,7 +332,7 @@ export const de = {
     replaceNote:
       'Die Definition ersetzt Typ, NULL-Erlaubnis und Standardwert vollständig. Datenverlust ist möglich.',
     replaceNoteMysql:
-      'Die Definition ersetzt die Spalte vollständig, auch Kommentar und Kollation (hier eingeben, bisherige Werte sind nicht sichtbar). AUTO_INCREMENT und andere Sonderattribute werden nicht übernommen; solche Spalten lehnt das Backend ab. Datenverlust ist möglich.',
+      'Die Definition ersetzt die Spalte vollständig, auch Kommentar und Kollation (hier eingeben, bisherige Werte sind nicht sichtbar). AUTO_INCREMENT und andere Sonderattribute werden nicht übernommen; solche Spalten lehnt der Server ab. Datenverlust ist möglich.',
     fieldName: 'Name',
     fieldNewName: 'Neuer Name',
     fieldType: 'Typ',
@@ -471,10 +469,10 @@ export const de = {
     errUnsupportedFeature: 'Diese Instanz bietet noch keine Spaltenänderungen (API 0.9).',
     errUnknown:
       'Der Ausgang ist unbekannt. Die Datenbank kann die Änderung bereits übernommen haben. Nicht erneut senden.',
-    errUnauthorized: 'Der Zugriffstoken fehlt oder ist ungültig.',
+    errUnauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig.',
     errTimeout: 'Das Zeitlimit wurde erreicht.',
-    errNetwork: 'Keine Verbindung zum Backend.',
-    errResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
+    errNetwork: 'Keine Verbindung zum Server.',
+    errResponse: 'Der Server hat eine ungültige Antwort geliefert.',
     errGeneric: 'Die Anfrage ist fehlgeschlagen ({code}).',
   },
   'table-create': {
@@ -491,7 +489,7 @@ export const de = {
     limits:
       'Grenzen: höchstens {columns} Spalten, Namen bis {nameBytes} Bytes, Primärschlüssel mit höchstens {keyColumns} Spalten. Der Server prüft alles erneut und bleibt maßgeblich.',
     timeoutHint:
-      'Das Backend bricht die Anlage ohne eigene Angabe nach 10 Sekunden ab (höchstens 60 Sekunden). Ein Abbruch kann bedeuten, dass der Ausgang unbekannt ist.',
+      'Der Server bricht die Anlage ohne eigene Angabe nach 10 Sekunden ab (höchstens 60 Sekunden). Ein Abbruch kann bedeuten, dass der Ausgang unbekannt ist.',
     sqliteNoteTitle: 'Hinweise zu SQLite',
     sqliteNoteKey:
       'Ein BIGINT-Primärschlüssel ist in SQLite kein Alias für die interne Zeilennummer (rowid) und vergibt keine Werte automatisch.',
@@ -501,7 +499,7 @@ export const de = {
     schemaHintPostgres: 'Leer lässt das Schema „public“ wählen. Es wird kein Schema angelegt.',
     schemaHintMysql: 'Leer verwendet die Datenbank der Verbindung. Es wird nichts angelegt.',
     tableName: 'Tabellenname',
-    tableNameHint: 'Sonderzeichen sind erlaubt und werden als Bezeichner gequotet.',
+    tableNameHint: 'Sonderzeichen sind erlaubt und werden im Namen korrekt geschützt.',
     columnsHeading: 'Spalten',
     column: 'Spalte {n}',
     columnName: 'Spaltenname {n}',
@@ -555,9 +553,9 @@ export const de = {
     reviewDefaultNull: 'Standardwert NULL',
     reviewDefaultValue: 'Standardwert {value}',
     reviewNoSql:
-      'Die Oberfläche zeigt hier die strukturierte Definition. Das Backend erzeugt die SQL-Anweisung selbst; es wird kein freies SQL gesendet.',
+      'Die Oberfläche zeigt hier die strukturierte Definition. Der Server erzeugt die SQL-Anweisung selbst; es wird kein freies SQL gesendet.',
     existsWarning:
-      'Laut aktuellem Objektkatalog gibt es bereits ein Objekt mit diesem Namen. Das Backend lehnt einen Namenskonflikt ab und ändert die vorhandene Tabelle nicht.',
+      'Laut aktuellem Objektkatalog gibt es bereits ein Objekt mit diesem Namen. Der Server lehnt einen Namenskonflikt ab und ändert die vorhandene Tabelle nicht.',
     confirm: 'Ich bestätige, dass die Tabelle {table} angelegt werden soll.',
     back: 'Zurück zur Bearbeitung',
     submit: 'Tabelle anlegen',
@@ -589,19 +587,19 @@ export const de = {
     errConflict:
       'Es gibt bereits ein Objekt mit diesem Namen. Die vorhandene Tabelle und ihre Daten wurden nicht verändert. Wähle einen anderen Namen.',
     errInvalidCreate:
-      'Das Backend hat die Definition abgewiesen. Prüfe Namen, Typen, Standardwerte und Primärschlüssel.',
+      'Der Server hat die Definition abgewiesen. Prüfe Namen, Typen, Standardwerte und Primärschlüssel.',
     errUnknown:
       'Der Ausgang ist unbekannt. Die Tabelle kann bereits angelegt worden sein. Nicht erneut senden; aktualisiere die Objektliste und prüfe zuerst den aktuellen Datenbankstand.',
     errUnauthorized:
-      'Der Zugriffstoken fehlt oder ist ungültig. Öffne „Backend-Zugang“ und prüfe deinen Token.',
+      'Der Zugangsschlüssel fehlt oder ist ungültig. Öffne „Serverzugang“ und prüfe deinen Schlüssel.',
     errTimeout:
       'Die Anlage wurde wegen des Zeitlimits abgebrochen. Prüfe den Objektkatalog, bevor du etwas erneut versuchst.',
     errBusy: 'Die Datenbank wird gerade verwendet. Warte kurz und prüfe dann den Objektkatalog.',
     errDatabase:
       'Die Datenbank hat die Anlage abgelehnt. Prüfe die Rechte der Verbindung (CREATE) und das Zielschema.',
-    errDriver: 'Dieses Datenbanksystem ist auf dem Backend nicht verfügbar.',
+    errDriver: 'Dieses Datenbanksystem ist auf dem Server nicht verfügbar.',
     errGeneric: 'Die Anlage ist fehlgeschlagen (Code {code}).',
-    errInvalidResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
+    errInvalidResponse: 'Der Server hat eine ungültige Antwort geliefert.',
     errTableNameEmpty: 'Gib einen Tabellennamen ein.',
     errColumnNameEmpty: 'Gib jeder Spalte einen Namen.',
     errNameLong: 'Der Name darf höchstens {max} Bytes (UTF-8) lang sein.',
@@ -803,21 +801,21 @@ export const de = {
         'Die Struktur hat sich während des Exports geändert. Starte den Export erneut.',
       export_denied: 'Dir fehlen Rechte für einen Teil des Exports.',
       database_error: 'Die Datenbankoperation ist fehlgeschlagen. Prüfe Verbindung und Rechte.',
-      unauthorized: 'Der Zugriffstoken fehlt oder ist ungültig. Prüfe den Backend-Zugang.',
+      unauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig. Prüfe den Serverzugang.',
       export_failed: 'Der Export ist fehlgeschlagen.',
-      not_found: 'Diese Instanz bietet den Export (API 0.11) nicht an. Aktualisiere das Backend.',
+      not_found: 'Diese Instanz bietet den Export (API 0.11) nicht an. Aktualisiere den Server.',
       request_too_large: 'Die Anfrage ist zu groß. Kürze die Abfrage.',
       unknown: 'Der Export wurde abgewiesen.',
       insecure: 'Für den Zugriff auf entfernte Instanzen ist HTTPS erforderlich.',
       client_timeout:
-        'Das Backend antwortet nicht mehr. Der Export wurde beendet und nicht gespeichert.',
+        'Der Server antwortet nicht mehr. Der Export wurde beendet und nicht gespeichert.',
       network:
-        'Die Verbindung zum Backend wurde unterbrochen. Der Export ist unvollständig und wurde nicht gespeichert.',
+        'Die Verbindung zum Server wurde unterbrochen. Der Export ist unvollständig und wurde nicht gespeichert.',
       save: 'Die Datei konnte nicht gespeichert werden.',
       memoryLimit:
         'Der Export ist größer als 256 MiB und passt nicht in den Arbeitsspeicher dieses Browsers. Er wurde nicht gespeichert.',
-      invalidCaps: 'Das Backend hat eine ungültige Antwort zu den Exportfähigkeiten geliefert.',
-      noV11: 'Diese Instanz bietet den Export (API 0.11) noch nicht an. Aktualisiere das Backend.',
+      invalidCaps: 'Der Server hat eine ungültige Antwort zu den Exportfähigkeiten geliefert.',
+      noV11: 'Diese Instanz bietet den Export (API 0.11) noch nicht an. Aktualisiere den Server.',
       unavailable: 'Der Export ist auf dieser Instanz nicht verfügbar.',
     },
     problem: {
@@ -842,7 +840,7 @@ export const de = {
       maxBytes: 'Die Größengrenze muss eine ganze Zahl zwischen 1 und 1024 MiB sein.',
       memoryCap: 'Ohne direktes Schreiben in eine Datei sind höchstens {mib} MiB möglich.',
       timeout: 'Das Zeitlimit muss zwischen 1 und 300 Sekunden liegen.',
-      needsV21: 'Dieses Format benötigt API 0.21. Aktualisiere das Backend.',
+      needsV21: 'Dieses Format benötigt API 0.21. Aktualisiere den Server.',
       dataOnlyConflict:
         '„Nur Daten“ verträgt sich nicht mit Struktur, DROP oder IF NOT EXISTS. Schalte diese Optionen ab.',
       dataStatementPostgres: 'PostgreSQL kennt nur INSERT als Datenanweisung.',
@@ -1002,14 +1000,14 @@ export const de = {
     errUnsupportedAction:
       'Diese Aktion wird von diesem Datenbanksystem oder dieser Engine nicht unterstützt.',
     errUnsupportedFeature:
-      'Diese Instanz bietet Partitionen und Präfix-Stapel (API 0.22) nicht an. Aktualisiere das Backend.',
+      'Diese Instanz bietet Partitionen und Präfix-Stapel (API 0.22) nicht an. Aktualisiere den Server.',
     errUnknown:
       'Der Ausgang ist unbekannt: Die Änderung kann ganz, teilweise oder gar nicht wirksam geworden sein. Es wird nicht automatisch wiederholt. Lade den Katalog neu, prüfe den Zustand und erstelle erst dann einen neuen Plan.',
-    errUnauthorized: 'Der Zugriffstoken fehlt oder ist ungültig. Prüfe den Backend-Zugang.',
+    errUnauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig. Prüfe den Serverzugang.',
     errTimeout: 'Das Zeitlimit wurde erreicht oder die Anfrage abgebrochen.',
     errTooMany: 'Zu viele Treffer oder Partitionen (höchstens 100). Es wird nie still gekürzt.',
-    errNetwork: 'Die Verbindung zum Backend ist fehlgeschlagen.',
-    errResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
+    errNetwork: 'Die Verbindung zum Server ist fehlgeschlagen.',
+    errResponse: 'Der Server hat eine ungültige Antwort geliefert.',
     errConnection: 'Die Verbindungsangaben sind ungültig.',
     errGeneric: 'Die Anfrage wurde abgewiesen (Code {code}).',
   },
@@ -1138,7 +1136,7 @@ export const de = {
     reasonDatabase: 'Die Datenbank hat die Aktion abgelehnt.',
     reasonObservation: 'Das Ergebnis entsprach nicht dem Plan; die Änderung wurde zurückgenommen.',
     reasonCanceled: 'Die Aktion wurde abgebrochen.',
-    errInvalid: 'Die Eingaben wurden vom Backend abgewiesen. Prüfe Namen und Werte.',
+    errInvalid: 'Die Eingaben wurden vom Server abgewiesen. Prüfe Namen und Werte.',
     errConfirmation: 'Die Bestätigung stimmt nicht mit dem Plan überein.',
     errPlanMismatch: 'Der Plan ist veraltet. Lade einen neuen Plan und bestätige erneut.',
     errNotFound: 'Das Objekt wurde nicht gefunden oder die Funktion wird nicht angeboten.',
@@ -1148,10 +1146,10 @@ export const de = {
     errUnknown:
       'Der Ausgang ist unbekannt. Die Aktion kann bereits wirksam geworden sein. Nicht erneut senden; prüfe zuerst den aktuellen Datenbankstand.',
     errUnauthorized:
-      'Der Zugriffstoken fehlt oder ist ungültig. Öffne „Backend-Zugang“ und prüfe deinen Token.',
+      'Der Zugangsschlüssel fehlt oder ist ungültig. Öffne „Serverzugang“ und prüfe deinen Schlüssel.',
     errTimeout: 'Das Zeitlimit wurde erreicht. Prüfe den aktuellen Datenbankstand.',
-    errNetwork: 'Das Backend ist nicht erreichbar.',
-    errResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
+    errNetwork: 'Der Server ist nicht erreichbar.',
+    errResponse: 'Der Server hat eine ungültige Antwort geliefert.',
     errGeneric: 'Die Anfrage ist fehlgeschlagen (Code {code}).',
   },
   maintenance: {
@@ -1202,7 +1200,7 @@ export const de = {
       'Der Ausgang ist unbekannt. Wartung kann bereits wirksam sein. Nicht erneut senden; zuerst den aktuellen Datenbankstand prüfen.',
     locked: 'Eine weitere Ausführung erfordert einen neuen Plan und eine neue Bestätigung.',
     reset: 'Neue Wartung vorbereiten',
-    invalidResponse: 'Die Backendantwort ist ungültig.',
+    invalidResponse: 'Die Serverantwort ist ungültig.',
     failed: 'Die Anfrage ist fehlgeschlagen (Code {code}).',
     reasons: {
       invalid_maintenance: 'Die Wartungsoptionen sind ungültig.',
@@ -1220,7 +1218,7 @@ export const de = {
       session_setup_failed: 'Die Wartungsverbindung konnte nicht vorbereitet werden.',
       execution_unconfirmed: 'Die Engine hat die Ausführung nicht bestätigt.',
       integrity_check_failed:
-        'Die Integritätsprüfung hat kein positives Ergebnis bestätigt. Details werden vom Backend unterdrückt.',
+        'Die Integritätsprüfung hat kein positives Ergebnis bestätigt. Details werden vom Server unterdrückt.',
       checksum_unavailable: 'Die Engine hat keine Prüfsumme geliefert.',
     },
   },
@@ -1265,7 +1263,7 @@ export const de = {
     referenceSchema: 'Referenzschema (optional)',
     referenceTable: 'Referenztabelle (exakter Name)',
     replacement:
-      'Ändern ersetzt die vollständige Definition. Referenznamen werden vom Backend im Katalog geprüft. CASCADE und SET-Aktionen können bei späteren Datenänderungen Daten ändern oder löschen.',
+      'Ändern ersetzt die vollständige Definition. Referenznamen werden vom Server im Katalog geprüft. CASCADE und SET-Aktionen können bei späteren Datenänderungen Daten ändern oder löschen.',
     showPlan: 'Plan anzeigen',
     plan: 'Planvorschau',
     transactional: 'DDL wird transaktional ausgeführt. Abbruch ist keine Rücknahmegarantie.',
@@ -1290,7 +1288,7 @@ export const de = {
     atomic: 'Transaktionscommit bestätigt.',
     newPlan: 'Neue Änderung vorbereiten',
     invalidDraft:
-      'Bitte prüfe Namen, Spalten und Indexoptionen. Neue Namen: höchstens 63 UTF-8-Bytes, keine Steuerzeichen oder Rand-Leerzeichen. Bis zu 16 verschiedene Spalten; Referenzspalten paarweise in derselben Reihenfolge.',
+      'Bitte prüfe Namen, Spalten und Indexoptionen. Neue Namen: höchstens 63 Byte, keine Steuerzeichen oder Rand-Leerzeichen. Bis zu 16 verschiedene Spalten; Referenzspalten paarweise in derselben Reihenfolge.',
     index_create: 'Index anlegen',
     index_alter: 'Index ersetzen',
     index_rename: 'Index umbenennen',
@@ -1327,10 +1325,10 @@ export const de = {
       'Index- und Schlüsseländerungen benötigen API 0.13 und erweiterte Strukturangaben.',
     errUnknown:
       'Der Ausgang ist unbekannt. Die Änderung kann bereits wirksam sein. Nicht erneut senden; zuerst den aktuellen Datenbankstand prüfen.',
-    errUnauthorized: 'Der Zugriffstoken fehlt oder ist ungültig.',
+    errUnauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig.',
     errTimeout: 'Zeitlimit erreicht. Prüfe den aktuellen Stand.',
-    errNetwork: 'Das Backend ist nicht erreichbar.',
-    errResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
+    errNetwork: 'Der Server ist nicht erreichbar.',
+    errResponse: 'Der Server hat eine ungültige Antwort geliefert.',
     errGeneric: 'Die Anfrage ist fehlgeschlagen (Code {code}).',
     reasonInUse: 'Die Datenbank ist belegt.',
     reasonDatabase: 'Die Datenbank hat die Änderung abgewiesen.',
@@ -1374,14 +1372,14 @@ export const de = {
     more: 'Weitere Tabellen laden',
     noColumns: 'Keine durchsuchbaren Textspalten.',
     searchHint:
-      'Wähle Tabellen und Textspalten. Suchtext: höchstens 4096 UTF-8-Byte, ohne NUL; alle Wörter: höchstens 32 Wörter. Vergleich und Regex folgen dem Datenbanksystem. SQLite bietet keine Regex.',
+      'Wähle Tabellen und Textspalten. Suchtext: höchstens 4096 Byte, ohne Null-Zeichen; alle Wörter: höchstens 32 Wörter. Vergleich und Regex folgen dem Datenbanksystem. SQLite bietet keine Regex.',
     previewHint:
       'Vorschau: höchstens 256 Zeichen je Wert, keine vollständigen Zeilen oder stabile Reihenfolge. Markiert werden nur exakte literale Textstellen; Regex und abweichende DB-Kollation werden nicht nachgebildet. „Tabelle öffnen“ zeigt die allgemeine Tabellenansicht ohne Suchfilter.',
     countExact: '{count} Treffer (exakt)',
     countLower: 'Mindestens {count} Treffer; Budget erreicht, Zählung unvollständig.',
     openTable: 'Tabelle öffnen',
     replaceHint:
-      'Ersetzt wird genau eine Textspalte. Planen schreibt keine Daten. Such- und Ersatztext: höchstens 4096 UTF-8-Byte ohne NUL. Die Obergrenze gilt für die gesamte Tabelle, auch bei wenigen Treffern; kein Teilersatz. Native Ersetzung, Groß-/Kleinschreibung und Regex-Rückreferenzen sind DB-spezifisch. Trigger und Kaskaden können weitere Effekte haben. Abbruch garantiert keine Rücknahme.',
+      'Ersetzt wird genau eine Textspalte. Planen schreibt keine Daten. Such- und Ersatztext: höchstens 4096 Byte ohne Null-Zeichen. Die Obergrenze gilt für die gesamte Tabelle, auch bei wenigen Treffern; kein Teilersatz. Native Ersetzung, Groß-/Kleinschreibung und Regex-Rückreferenzen sind DB-spezifisch. Trigger und Kaskaden können weitere Effekte haben. Abbruch garantiert keine Rücknahme.',
     ineligible:
       'Ersetzen benötigt eine transaktionale Basistabelle mit stabilem Primärschlüssel. PK-, generierte und Binärspalten sind ausgeschlossen. Weitere Eignung und Rechte prüft der Server.',
     plan: 'Plan anzeigen',
@@ -1414,10 +1412,10 @@ export const de = {
       'Der vollständige Tabellenbestand überschreitet die Ersetzungsgrenze; keine Teilersetzung.',
     stale: 'Der Plan ist veraltet. Bestand prüfen, neu planen und erneut bestätigen.',
     confirmationError: 'Die Bestätigung stimmt nicht mit dem Plan überein.',
-    unauthorized: 'Zugriffstoken fehlt oder ist ungültig.',
+    unauthorized: 'Zugangsschlüssel fehlt oder ist ungültig.',
     canceled: 'Anfrage abgebrochen oder Zeitlimit erreicht.',
-    network: 'Das Backend ist nicht erreichbar.',
-    response: 'Ungültige Backendantwort; Daten werden nicht verwendet.',
+    network: 'Der Server ist nicht erreichbar.',
+    response: 'Ungültige Serverantwort; Daten werden nicht verwendet.',
     missing: 'Die Tabelle wurde nicht gefunden.',
     conflict: 'Der Bestand wurde zwischenzeitlich geändert. Neu laden und planen.',
     busy: 'Die Datenbank wird gerade verwendet. Warte auf die laufende Anfrage.',
@@ -1444,7 +1442,7 @@ export const de = {
     maxRows: 'Zeilenlimit je Ergebnis (0: 1.000)',
     timeout: 'Zeitlimit in Millisekunden (0: 10.000)',
     delimiterHelp:
-      'DELIMITER steht auf einer eigenen Zeile zwischen Anweisungen und wird nicht an die Datenbank gesendet. BEGIN … END mit inneren Semikolons braucht einen eigenen Trenner, auch bei SQLite und PostgreSQL. Bei 422 sql_not_supported: Triggerkörper mit DELIMITER // umschließen und mit // beenden, danach DELIMITER ; setzen. Auch Transaktions- und Sitzungsanweisungen werden abgewiesen.',
+      'DELIMITER steht auf einer eigenen Zeile zwischen Anweisungen und wird nicht an die Datenbank gesendet. BEGIN … END mit inneren Semikolons braucht einen eigenen Trenner, auch bei SQLite und PostgreSQL. Wird die SQL-Datei als nicht unterstützt abgewiesen: Triggerkörper mit DELIMITER // umschließen und mit // beenden, danach DELIMITER ; setzen. Auch Transaktions- und Sitzungsanweisungen werden abgewiesen.',
     limits:
       'Höchstens 100 Statements, 1 MiB für die gesamte Anfrage, 10.000 Zeilen je Ergebnis, 16 Ergebnisse je Statement, 1 MiB je Zelle, 8 MiB Antwort und 60 Sekunden. Nach Zeit-, Größenlimit oder abgeschnittenem Ergebnis wird immer abgebrochen. Keine atomare Stapeltransaktion. Der Client bricht spätestens 5 Sekunden nach dem gewählten Zeitbudget ab.',
     explainSqlite:
@@ -1457,7 +1455,7 @@ export const de = {
     writeWarning:
       'Jede Ausführung verwendet die tatsächlichen Verbindungsrechte. Freies SQL, Routinen und Funktionen können Daten verändern oder externe Effekte auslösen. Abbruch garantiert keinen Rollback; vorherige Statements können bereits wirksam sein.',
     analyzeWarning:
-      'Achtung: EXPLAIN ANALYZE <DML> im Stapel führt INSERT, UPDATE oder DELETE tatsächlich aus. explain_analyze=false gilt nur für die separate EXPLAIN-Aktion.',
+      'Achtung: EXPLAIN ANALYZE <DML> im Stapel führt INSERT, UPDATE oder DELETE tatsächlich aus. Die separate EXPLAIN-Aktion verwendet kein ANALYZE.',
     readWarning:
       'Auch ein lesend aussehender SQL-Text ist kein geschützter Lesemodus. EXPLAIN kann Planungsfunktionen oder Hooks berühren. Die Zustimmung zum SQL-Text ersetzt nicht die separate Zustimmung zu möglichen Schreibwirkungen.',
     consent: 'Ausdrückliche Zustimmung für diesen Aufruf',
@@ -1469,14 +1467,14 @@ export const de = {
     running: 'Anfrage läuft … Navigation ist während der Ausführung gesperrt.',
     invalidInput:
       'Ungültige Eingaben: SQL darf nicht leer sein. Prüfe Trenner, ganzzahlige Zeilen-/Zeitlimits und die 1-MiB-Anfragegrenze.',
-    invalidResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
-    unauthorized: 'Der Zugriffstoken fehlt oder ist ungültig. Prüfe den Backend-Zugang.',
+    invalidResponse: 'Der Server hat eine ungültige Antwort geliefert.',
+    unauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig. Prüfe den Serverzugang.',
     secureOrigin: 'Entfernte Instanzen erfordern HTTPS.',
     failed: 'Die Anfrage wurde abgewiesen. Prüfe Eingaben, Verbindung und Berechtigungen.',
     unknown:
       'Ausgang unbekannt: Die Ausführung kann bereits wirksam sein. Abbruch ist keine Rollbackgarantie. Nicht erneut senden; prüfe zuerst den Datenbankstand.',
     unknownTruncated:
-      'Ein Ergebnis wurde auf das Zeilenlimit gekürzt; das Statement lief, aber der Stapel wurde danach angehalten und weitere Statements wurden nicht ausgeführt. Das Backend meldet den Ausgang deshalb als unbekannt. Bei Schreibanteilen den Datenbankstand prüfen; nicht automatisch wiederholen.',
+      'Ein Ergebnis wurde auf das Zeilenlimit gekürzt; das Statement lief, aber der Stapel wurde danach angehalten und weitere Statements wurden nicht ausgeführt. Der Server meldet den Ausgang deshalb als unbekannt. Bei Schreibanteilen den Datenbankstand prüfen; nicht automatisch wiederholen.',
     duration: 'Dauer: {ms} ms',
     statement: 'Statement {index}',
     completed: 'Abgeschlossen',
@@ -1578,6 +1576,8 @@ export const de = {
   },
   accounts: {
     title: 'Benutzer und Rechte',
+    anonymous:
+      'Konten ohne Namen (anonyme Konten) werden nicht angezeigt: {count}. Sie lassen sich hier nicht bearbeiten.',
     boundary: 'Datenbankkonten. Authentifizierung, SSL und Ressourcenlimits werden nur angezeigt.',
     sqlite: 'SQLite unterstützt keine Datenbankbenutzer oder Kontorechte.',
     capabilities: 'Fähigkeiten und Grenzen',
@@ -1646,7 +1646,7 @@ export const de = {
       'Ich bestätige zusätzlich: Diese Änderung kann mich selbst oder indirekt meine Zugriffsrechte aussperren.',
     secret: 'Neues Passwort',
     secretBoundary:
-      'Nur bei Ausführung übertragen, nie Bestandteil des Plans. Nach Absenden wird das Eingabefeld geleert. 1 bis 4096 UTF-8-Bytes, kein NUL.',
+      'Nur bei Ausführung übertragen, nie Bestandteil des Plans. Nach Absenden wird das Eingabefeld geleert. 1 bis 4096 Byte, ohne Null-Zeichen.',
     execute: 'Bestätigt ausführen',
     executing: 'Änderung wird gesendet …',
     executed: '{count} Anweisungen bestätigt.',
@@ -1665,13 +1665,13 @@ export const de = {
     unsupported: 'Diese Instanz bietet die Kontenverwaltung (API 0.15) nicht an.',
     unsupportedAction:
       'Diese Aktion wird vom Datenbanksystem oder der Serverversion nicht unterstützt.',
-    unauthorized: 'Der Zugriffstoken fehlt oder ist ungültig.',
+    unauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig.',
     permission_denied: 'Erforderliche Datenbankrechte fehlen.',
     planMismatch: 'Der Plan hat sich geändert. Aktuellen Stand prüfen und neu planen.',
     confirmationMismatch: 'Die Bestätigung stimmt nicht mit dem Plan überein.',
-    network: 'Das Backend ist nicht erreichbar.',
+    network: 'Der Server ist nicht erreichbar.',
     timeout: 'Das Zeitlimit wurde erreicht.',
-    invalidResponse: 'Das Backend hat eine ungültige Antwort geliefert.',
+    invalidResponse: 'Der Server hat eine ungültige Antwort geliefert.',
     invalidRequest: 'Die Eingaben sind ungültig. Namen und aktionsbezogene Felder prüfen.',
     systemAccount:
       'Systemkonten des Servers werden hier nicht verändert. Die Aktion wurde abgewiesen.',
@@ -1722,7 +1722,7 @@ export const de = {
     loading: 'Wird geladen …',
     unavailable: 'Programmobjekte benötigen API 0.16 mit vollständigen Lese- und Planfähigkeiten.',
     error: 'Die Anfrage ist fehlgeschlagen (Code {code}).',
-    invalidResponse: 'Die Backendantwort ist ungültig.',
+    invalidResponse: 'Die Serverantwort ist ungültig.',
     mismatch: 'Der Plan ist veraltet. Neu laden und erneut bestätigen.',
     unknown:
       'Ausgang unbekannt. Die Änderung kann bereits wirksam sein. Nicht erneut senden; zuerst den Katalog prüfen.',
@@ -1893,7 +1893,7 @@ export const de = {
     updating: 'Wird aktualisiert …',
     errTitle: 'Serverdaten nicht verfügbar',
     errNotOfferedTitle: 'Serververwaltung nicht angeboten',
-    errNotOffered: 'Das Backend bietet die Serververwaltung (API 0.17) nicht an.',
+    errNotOffered: 'Der Server bietet die Serververwaltung (API 0.17) nicht an.',
     errUnsupported: 'Diese Auswertung wird für den Datenbanktyp der Verbindung nicht unterstützt.',
     errDatabase:
       'Der Datenbankserver hat die Abfrage abgelehnt, etwa wegen fehlender Rechte oder Anmeldedaten. Es werden keine Teilergebnisse gezeigt.',
@@ -1926,19 +1926,19 @@ export const de = {
     self: 'eigene Verbindung',
     masked: 'maskiert',
     maskedNote:
-      'Maskierte Werte überträgt das Backend aus Sicherheitsgründen nie; Namen mit Passwort-, Schlüssel-, Pfad- oder TLS-Bezug und alle unbekannten Variablen bleiben verborgen.',
+      'Maskierte Werte überträgt der Server aus Sicherheitsgründen nie; Namen mit Passwort-, Schlüssel-, Pfad- oder TLS-Bezug und alle unbekannten Variablen bleiben verborgen.',
     unknown: 'unbekannt',
     rangeNone: 'Keine Einträge auf dieser Seite.',
     moreAvailable: 'Weitere Einträge vorhanden.',
     lastPage: 'Letzte Seite; keine Gesamtzahl verfügbar.',
     noSnapshot:
       'Wechselnde Listen sind kein stabiler Schnappschuss: beim Blättern können Einträge fehlen oder doppelt erscheinen.',
-    errUnauthorized: 'Das Zugriffstoken wurde abgewiesen. Bitte Token prüfen.',
+    errUnauthorized: 'Der Zugangsschlüssel wurde abgewiesen. Bitte Schlüssel prüfen.',
     errTimeout: 'Keine Antwort innerhalb der Wartezeit.',
-    errNetwork: 'Das Backend ist nicht erreichbar.',
+    errNetwork: 'Der Server ist nicht erreichbar.',
     errCanceled: 'Die Abfrage wurde wegen des Zeitlimits oder auf Abbruch beendet.',
     errInvalidResponse:
-      'Die Antwort des Backends entspricht nicht dem Vertrag und wird nicht angezeigt.',
+      'Die Antwort des Servers entspricht nicht dem Vertrag und wird nicht angezeigt.',
     errInvalidRequest: 'Die Anfrage wurde abgewiesen. Bitte Eingaben prüfen.',
     errInvalidConnection: 'Die Verbindungsangaben sind ungültig.',
     errBusy: 'Die Datenbank ist mit einer anderen Anfrage beschäftigt. Bitte erneut versuchen.',
@@ -1967,7 +1967,7 @@ export const de = {
       'Nur lesend: Replikation starten oder stoppen, Logs ändern oder Abfragen ausführen ist hier nicht möglich. Es gelten die Rechte der Verbindung; die Anzeige ersetzt keine Diagnose.',
     errTitle: 'Monitordaten nicht verfügbar',
     errNotOfferedTitle: 'Monitor nicht angeboten',
-    errNotOffered: 'Das Backend bietet den Monitor (API 0.20) nicht an.',
+    errNotOffered: 'Der Server bietet den Monitor (API 0.20) nicht an.',
     errUnsupported: 'Diese Aktion wird für den Datenbanktyp der Verbindung nicht unterstützt.',
     errDatabase:
       'Der Datenbankserver hat die Abfrage abgelehnt, etwa wegen Anmeldefehlern oder einer fehlerhaften Anweisung. Das ist ein Fehler und keine fehlende Quelle.',
@@ -1978,8 +1978,8 @@ export const de = {
     unavailableTitle: 'Quelle nicht verfügbar',
     unavailableNote:
       'Das ist kein Fehler der Anfrage: Die Quelle fehlt oder ist mit den Systemrechten dieser Verbindung nicht lesbar. Anmeldefehler und fehlerhafte Anweisungen erscheinen stattdessen als Fehler.',
-    noReason: 'Das Backend nennt keinen Grund.',
-    backendUnavailable: 'Das Backend meldet den Monitor als nicht verfügbar.',
+    noReason: 'Der Server nennt keinen Grund.',
+    backendUnavailable: 'Der Server meldet den Monitor als nicht verfügbar.',
     meta: 'Quelle: {source} · Beobachtung begann {time} · Dauer {ms} ms',
     source: {
       none: 'Keine Quelle',
@@ -2107,12 +2107,12 @@ export const de = {
       event_type: 'Ereignistyp',
       node_type: 'Plan-Knoten',
     },
-    errUnauthorized: 'Das Zugriffstoken wurde abgewiesen. Bitte Token prüfen.',
+    errUnauthorized: 'Der Zugangsschlüssel wurde abgewiesen. Bitte Schlüssel prüfen.',
     errTimeout: 'Keine Antwort innerhalb der Wartezeit.',
-    errNetwork: 'Das Backend ist nicht erreichbar.',
+    errNetwork: 'Der Server ist nicht erreichbar.',
     errCanceled: 'Die Abfrage wurde wegen des Zeitlimits oder auf Abbruch beendet.',
     errInvalidResponse:
-      'Die Antwort des Backends entspricht nicht dem Vertrag und wird nicht angezeigt.',
+      'Die Antwort des Servers entspricht nicht dem Vertrag und wird nicht angezeigt.',
     errInvalidRequest: 'Die Anfrage wurde abgewiesen. Bitte Eingaben prüfen.',
     errInvalidConnection: 'Die Verbindungsangaben sind ungültig.',
     errBusy: 'Die Datenbank ist mit einer anderen Anfrage beschäftigt. Bitte erneut versuchen.',
@@ -2127,13 +2127,19 @@ export const de = {
   },
   api: {
     unauthorized:
-      'Der Zugriffstoken fehlt oder ist ungültig. Öffne „Backend-Zugang“ und prüfe deinen Token.',
+      'Der Zugangsschlüssel fehlt oder ist ungültig. Öffne „Serverzugang“ und prüfe deinen Schlüssel.',
     invalid_request: 'Die Anfrage ist ungültig. Prüfe Datenbankname, Verbindungsangaben und SQL.',
     invalid_connection: 'Die Verbindungsangaben sind ungültig. Prüfe Host, Port und Datenbankname.',
     query_canceled:
       'Die Abfrage wurde abgebrochen oder ihr Zeitlimit wurde erreicht. Bereits ausgeführte Änderungen können bestehen bleiben.',
     database_error:
       'Die Datenbankoperation ist fehlgeschlagen. Prüfe Verbindung, SQL und Datenbankrechte.',
+    open_failed:
+      'Die Datenbankdatei lässt sich nicht öffnen. Prüfe den Dateinamen und die Zugriffsrechte auf dem Server.',
+    connect_failed:
+      'Die Anmeldung an der Datenbank ist fehlgeschlagen. Prüfe Benutzername und Passwort, dann Host, Port und Datenbankname.',
+    query_failed:
+      'Die Datenbank hat die Anweisung abgelehnt. Prüfe die Schreibweise deines SQL und ob dein Benutzer die Rechte dafür hat.',
     row_conflict:
       'Die Zeile wurde zwischenzeitlich geändert oder entfernt. Lade die Daten neu; diese Änderung wird nicht automatisch erneut gesendet.',
     insert_conflict:
@@ -2147,20 +2153,20 @@ export const de = {
     database_busy:
       'Diese SQLite-Datenbank wird gerade verwendet. Warte auf die laufende Anfrage oder brich sie ab.',
     table_not_found: 'Das Objekt ist nicht mehr verfügbar. Aktualisiere den Katalog.',
-    unsupported_driver: 'Dieses Datenbanksystem ist auf dem Backend nicht verfügbar.',
-    driver_unavailable: 'Dieses Datenbanksystem ist auf dem Backend nicht verfügbar.',
+    unsupported_driver: 'Dieses Datenbanksystem ist auf dem Server nicht verfügbar.',
+    driver_unavailable: 'Dieses Datenbanksystem ist auf dem Server nicht verfügbar.',
     result_too_large:
       'Das Ergebnis ist zu groß. Grenze Zeilen und Spalten in deiner Abfrage weiter ein.',
     request_too_large: 'Die Anfrage ist zu groß. Kürze die SQL-Anweisung.',
-    invalid_response: 'Das Backend hat eine ungültige Antwort geliefert.',
+    invalid_response: 'Der Server hat eine ungültige Antwort geliefert.',
     notJson:
-      'Die Antwort des Backends ist kein gültiges Datenformat. Prüfe die Adresse deiner Instanz.',
-    emptyBody: 'Die Antwort des Backends ist leer.',
-    unreadable: 'Das Backend hat eine unlesbare Antwort geliefert.',
+      'Die Antwort des Servers ist kein gültiges Datenformat. Prüfe die Adresse deiner Instanz.',
+    emptyBody: 'Die Antwort des Servers ist leer.',
+    unreadable: 'Der Server hat eine unlesbare Antwort geliefert.',
     insecure_origin:
       'Für den Zugriff auf entfernte Instanzen ist HTTPS erforderlich. Öffne die gesicherte Adresse deiner Instanz.',
-    timeout: 'Das Backend antwortet nicht rechtzeitig. Prüfe den Verbindungsstatus.',
-    network_error: 'Das Backend ist nicht erreichbar. Prüfe, ob deine Instanz läuft.',
+    timeout: 'Der Server antwortet nicht rechtzeitig. Prüfe den Verbindungsstatus.',
+    network_error: 'Der Server ist nicht erreichbar. Prüfe, ob deine Instanz läuft.',
     interrupted:
       'Die Verbindung wurde während der Übertragung unterbrochen. Der Ausführungsstatus muss geprüft werden.',
     not_found: 'Der angeforderte Bereich wird von dieser Instanz nicht angeboten.',
@@ -2188,7 +2194,7 @@ export const de = {
     tlsNote:
       'Serververbindungen verwenden geprüftes TLS. Ein unsicherer Fallback ist ausgeschlossen.',
     memoryNote: 'Zugangsdaten bleiben nur für diese Sitzung im Arbeitsspeicher.',
-    noDrivers: 'Dieses Backend bietet derzeit keine Datenbanktreiber an.',
+    noDrivers: 'Dieser Server bietet derzeit keine Datenbanktreiber an.',
     test: 'Verbindung testen',
     connect: 'Verbinden',
   },
@@ -2229,7 +2235,7 @@ export const de = {
     truncated: ' Ergebnis gekürzt; nicht alle Datensätze enthalten.',
     noQuery: ' Keine zusätzliche Abfrage.',
     csvLoss:
-      'CSV verliert Zelltypen. NULL: ungequotetes \\N; Text „\\N“: gequotet. UTF-8, Komma, CRLF, Binärwerte als Base64. Andere Steuerzeichen als CR/LF (etwa TAB oder NUL) verlangen JSON. Für verlustlosen Austausch JSON verwenden.',
+      'CSV verliert Zelltypen. NULL: \\N ohne Anführungszeichen; Text „\\N“: in Anführungszeichen. UTF-8, Komma, CRLF, Binärwerte als Base64. Andere Steuerzeichen als CR/LF (etwa TAB oder NUL) verlangen JSON. Für verlustlosen Austausch JSON verwenden.',
     csvSpreadsheetNote:
       'Jeder Spaltenname und Nicht-NULL-Wert erhält ein Apostrophpräfix. Das verändert die Daten; keine allgemeine Sicherheits- oder Excel-Roundtripgarantie.',
     csvRawNote:
@@ -2421,7 +2427,7 @@ export const de = {
         'Der Trenner darf nur aus den Zeichen ; ! % & * + , - . / : < = > ? @ ^ | ~ $ bestehen (höchstens 16, nicht mit -- oder /* beginnen).',
       mode: 'Dieser Modus ist für das Format nicht erlaubt.',
       invalidResponse:
-        'Die Antwort des Backends passt nicht zum Importvertrag. Prüfe die Version deiner Instanz.',
+        'Die Antwort des Servers passt nicht zum Importvertrag. Prüfe die Version deiner Instanz.',
     },
     error: {
       failed: 'Der Import wurde abgewiesen oder ist fehlgeschlagen.',
@@ -2437,16 +2443,16 @@ export const de = {
       not_found:
         'Der Import ist auf dieser Instanz nicht verfügbar oder das Ergebnis ist abgelaufen.',
       import_not_found: 'Der Import ist unbekannt oder das Ergebnis ist abgelaufen.',
-      unauthorized: 'Der Zugriffstoken fehlt oder ist ungültig.',
+      unauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig.',
       unsupported_media_type: 'Der Server erwartet einen Multipart-Upload.',
       insecure_origin: 'Für entfernte Instanzen ist HTTPS erforderlich.',
-      network_error: 'Das Backend ist nicht erreichbar.',
-      timeout: 'Das Backend antwortet nicht rechtzeitig.',
-      invalid_response: 'Das Backend hat eine ungültige Antwort geliefert.',
+      network_error: 'Der Server ist nicht erreichbar.',
+      timeout: 'Der Server antwortet nicht rechtzeitig.',
+      invalid_response: 'Der Server hat eine ungültige Antwort geliefert.',
       outcome_unknown: 'Der Ausgang ist unbekannt. Nicht erneut senden.',
       invalid_connection: 'Die Verbindungsangaben sind ungültig.',
-      unsupported_driver: 'Dieses Datenbanksystem ist auf dem Backend nicht verfügbar.',
-      driver_unavailable: 'Dieses Datenbanksystem ist auf dem Backend nicht verfügbar.',
+      unsupported_driver: 'Dieses Datenbanksystem ist auf dem Server nicht verfügbar.',
+      driver_unavailable: 'Dieses Datenbanksystem ist auf dem Server nicht verfügbar.',
       database_error: 'Datenbankfehler.',
       query_canceled: 'Abgebrochen oder Zeitlimit erreicht.',
     },
@@ -2555,13 +2561,13 @@ export const de = {
       unsupported_lookup:
         'Für diese Spalte ist keine Fremdschlüsselsuche möglich (nur einfache, eindeutige Ziele).',
       table_not_found: 'Objekt nicht mehr verfügbar',
-      unauthorized: 'Der Zugriffstoken fehlt oder ist ungültig.',
+      unauthorized: 'Der Zugangsschlüssel fehlt oder ist ungültig.',
       unsupported_feature: 'Diese Instanz bietet die Funktion nicht an.',
       request_too_large: 'Die Anfrage ist zu groß.',
       unsupported_media_type: 'Der Server erwartet einen Multipart-Upload.',
       invalid_request: 'Die Anfrage ist ungültig.',
-      invalid_response: 'Das Backend hat eine ungültige Antwort geliefert.',
-      network_error: 'Das Backend ist nicht erreichbar.',
+      invalid_response: 'Der Server hat eine ungültige Antwort geliefert.',
+      network_error: 'Der Server ist nicht erreichbar.',
       insecure_origin: 'Für entfernte Instanzen ist HTTPS erforderlich.',
       not_found: 'Die Funktion ist auf dieser Instanz nicht verfügbar.',
       database_error: 'Datenbankfehler',
@@ -2575,7 +2581,7 @@ export const de = {
       sameKey: 'Jede Kopie braucht einen eigenen Schlüsselwert.',
       invalidInput: 'Prüfe die Eingaben.',
       invalidResponse:
-        'Die Antwort des Backends passt nicht zum Vertrag 0.19. Prüfe die Version deiner Instanz.',
+        'Die Antwort des Servers passt nicht zum Vertrag 0.19. Prüfe die Version deiner Instanz.',
       incompleteDownload: 'Der Download wurde unvollständig übertragen und nicht gespeichert.',
     },
     file: {
@@ -2875,12 +2881,12 @@ export const de = {
   },
   coreText: {
     versionUnsupported:
-      'Diese Backend-Version wird noch nicht unterstützt. Prüfe die Version deiner Instanz.',
-    driverUnavailable: 'Dieses Datenbanksystem ist auf dem Backend nicht verfügbar.',
-    notConfirmed: 'Die Verbindung wurde vom Backend nicht bestätigt.',
+      'Diese Serverversion wird noch nicht unterstützt. Prüfe die Version deiner Instanz.',
+    driverUnavailable: 'Dieses Datenbanksystem ist auf dem Server nicht verfügbar.',
+    notConfirmed: 'Die Verbindung wurde vom Server nicht bestätigt.',
     connectionOk: 'Verbindung erfolgreich. Die Datenbank ist erreichbar.',
     rowsMismatch: 'Die Ergebniszeilen passen nicht zu den gelieferten Spalten.',
-    rowLimit: 'Das Backend hat das vereinbarte Zeilenlimit überschritten.',
+    rowLimit: 'Der Server hat das vereinbarte Zeilenlimit überschritten.',
     invalidCell: 'Das Ergebnis enthält einen ungültigen Zellwert.',
     exportRows: 'Die Ergebniszeilen passen nicht zu den Spalten.',
     csvControl:
@@ -3009,7 +3015,7 @@ export const de = {
     },
     library: {
       server:
-        'Gespeichert auf dem Server (verschlüsselt, ohne Zugangsdaten). Mehrere Geräte mit demselben Token sehen dieselben Einträge.',
+        'Gespeichert auf dem Server (verschlüsselt, ohne Zugangsdaten). Mehrere Geräte mit demselben Schlüssel sehen dieselben Einträge.',
       historyOff:
         'Der Abfrageverlauf ist auf dem Server aus. Schalte ihn in den Einstellungen unter „Speicher“ ein.',
       more: 'Mehr laden',

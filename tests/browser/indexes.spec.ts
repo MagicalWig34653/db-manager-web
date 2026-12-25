@@ -90,6 +90,16 @@ async function open(page: Page) {
     .click();
   await expect(page.getByTestId('index-list')).toBeVisible();
 }
+// HIG S11: headings and names stay on one line; the table scrolls instead.
+const singleLine = (page: Page) =>
+  page
+    .getByTestId('index-list')
+    .locator('th, code')
+    .evaluateAll((nodes) =>
+      nodes.every(
+        (node) => node.getClientRects().length === 1 && node.getBoundingClientRect().height < 40,
+      ),
+    );
 
 async function define(page: Page) {
   await page.getByLabel('Neuer Index- oder Constraintname').fill('idx_new');
@@ -98,6 +108,7 @@ async function define(page: Page) {
 test('index plan, confirmation, one dispatch and navigation lock at 320px', async ({ page }) => {
   const mock = await mockBackend(page, { alter: () => 'hang' });
   await open(page);
+  expect(await singleLine(page)).toBe(true);
   await page.setViewportSize({ width: 320, height: 800 });
   await define(page);
   expect(mock.alters).toHaveLength(0);

@@ -22,8 +22,8 @@ async function appearance(request: APIRequestContext) {
   return (await response.json()).items[0]?.data;
 }
 async function signIn(page: Page) {
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill(config.token);
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill(config.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
 }
 async function toServer(page: Page) {

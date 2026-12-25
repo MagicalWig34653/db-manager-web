@@ -350,8 +350,8 @@ async function bulkBackend(
 }
 async function openRowEditor(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
@@ -461,8 +461,8 @@ test('REVIEW F-1: closing the bulk dialog (Escape) while the execute request is 
 }) => {
   const mock = await bulkBackend(page, { hangExecute: true });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
@@ -552,8 +552,8 @@ test('REVIEW F-1 (all writers): the bulk dialog also ignores the close icon and 
 }) => {
   const mock = await bulkBackend(page, { hangExecute: true });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
@@ -586,8 +586,8 @@ test('opening a table reads no structure; the foreign key read happens once when
     if (request.url().endsWith('/api/v5/tables/structure')) structureReads++;
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
@@ -620,8 +620,8 @@ test('a failed foreign key read is announced in the editor and retried at the ne
     });
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill('synthetic-token');
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill('synthetic-token');
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');

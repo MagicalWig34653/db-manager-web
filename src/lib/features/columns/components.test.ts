@@ -69,6 +69,25 @@ describe('ColumnsTab', () => {
     expect(screen.getByRole('button', { name: 'Spalte note entfernen' })).toBeEnabled();
   });
 
+  it('lists actions with the same limit once instead of repeating the sentence (HIG S4)', async () => {
+    const limited = support('limited', 'Sperren möglich.');
+    arrange({
+      mysql: {
+        add: limited,
+        change: limited,
+        rename: limited,
+        drop: limited,
+        reorder: limited,
+        generated: support('unsupported'),
+      },
+    });
+    mount('mysql');
+    await ready();
+    const items = screen.getByTestId('support-list').querySelectorAll('li');
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent('Hinzufügen, Ändern, Umbenennen, Entfernen, Verschieben:');
+  });
+
   it('shows a notice and loads no table when the backend lacks API 0.9', async () => {
     vi.spyOn(columnsClient, 'capabilities').mockRejectedValue(
       new ApiError('unsupported_feature', 'x'),

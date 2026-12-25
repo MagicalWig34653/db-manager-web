@@ -199,7 +199,10 @@
 <section class="programs" aria-label={t('programs.tab')} data-testid="programs">
   <h2>{t('programs.tab')}</h2>
   <p>{t('programs.scope')}</p>
-  {#if !connection}<p>{t('programs.noConnection')}</p>{:else if caps.busy}<p role="status">
+  {#if !connection}<p>{t('programs.noConnection')}</p>{:else if caps.busy}<p
+      class="skeleton"
+      role="status"
+    >
       {t('programs.loading')}
     </p>{:else if caps.error}<p role="alert">{caps.error}</p>{:else if caps.data}
     <fieldset disabled={busy} class="filters">
@@ -228,7 +231,7 @@
         }}>{t('programs.reload')}</button
       >
       <button disabled={busy} onclick={() => start('create')}>{t('programs.create')}</button>
-      {#if list.busy}<p role="status">{t('programs.loading')}</p>{/if}
+      {#if list.busy}<p class="skeleton" role="status">{t('programs.loading')}</p>{/if}
       {#if list.error}<p role="alert">{list.error}</p>{/if}
       {#if list.data}
         {#each list.data.warnings as warning}<p role="alert">{warning}</p>{/each}
@@ -255,7 +258,7 @@
         >
         {#if list.data.has_more}<p>{t('programs.more')}</p>{/if}
       {/if}
-      {#if detail.busy}<p role="status">{t('programs.loading')}</p>{/if}
+      {#if detail.busy}<p class="skeleton" role="status">{t('programs.loading')}</p>{/if}
       {#if detail.error}<p role="alert">{detail.error}</p>{/if}
       {#if detail.data}
         <section data-testid="program-detail">

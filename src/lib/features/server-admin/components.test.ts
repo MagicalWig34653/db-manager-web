@@ -171,7 +171,7 @@ describe('ServerAdminTab', () => {
 
   it('says so when the backend does not offer the API', async () => {
     vi.spyOn(serverAdminClient, 'capabilities').mockRejectedValue(
-      new ApiError('not_found', 'Das Backend bietet die Serververwaltung (API 0.17) nicht an.'),
+      new ApiError('not_found', 'Der Server bietet die Serververwaltung (API 0.17) nicht an.'),
     );
     mount();
     expect(await screen.findByRole('alert')).toHaveTextContent('nicht an');

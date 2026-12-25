@@ -36,8 +36,8 @@ async function list(request: APIRequestContext, kind: string) {
   }[];
 }
 async function signIn(page: Page) {
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill(config.token);
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill(config.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
 }
 async function connect(page: Page) {
@@ -354,8 +354,8 @@ test('a backend without server state keeps the local mode with the reason (secon
   page,
 }) => {
   await page.goto(config.localOnlyURL);
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill(config.token);
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill(config.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await toServer(page);
   const panel = page.locator('#config-store');

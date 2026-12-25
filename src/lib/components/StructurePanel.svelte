@@ -77,7 +77,7 @@
   <p>
     {t('structureView.disclaimer')}
   </p>
-  {#if busy}<p role="status">{t('structureView.loading')}</p>{/if}
+  {#if busy}<p class="skeleton" role="status">{t('structureView.loading')}</p>{/if}
   {#if error}<p role="status">{error}</p>{/if}
   {#if data}
     <dl class="structure-coverage">

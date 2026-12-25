@@ -50,7 +50,7 @@
   {#if !connection}
     <p class="catalog-message">{t('object-ops.noConnection')}</p>
   {:else if caps.state === 'loading'}
-    <p class="catalog-message" role="status">{t('object-ops.capsLoading')}</p>
+    <p class="skeleton catalog-message" role="status">{t('object-ops.capsLoading')}</p>
   {:else if caps.state === 'unsupported'}
     <CapabilityNotice title={t('object-ops.unsupportedTitle')} reason={caps.message} />
   {:else if caps.state === 'failed'}

@@ -24,7 +24,7 @@
   const uid = $props.id();
   let caps = $state<Schemas['AccountsCapabilities'] | null>(null);
   let access = $state<Schemas['AccountAccess'] | null>(null);
-  let accounts = $state<Schemas['AccountsResult'] | null>(null);
+  let accounts = $state<(Schemas['AccountsResult'] & { anonymous?: number }) | null>(null);
   let details = $state<Schemas['AccountDetails'] | null>(null);
   let selected = $state<AccountRef | null>(null);
   let busy = $state(false);
@@ -276,7 +276,7 @@
   {#if !connection}<p>{t('server.noConnection')}</p>
   {:else}
     {#if error}<p role="alert">{error}</p>{/if}
-    {#if busy || inspecting}<p role="status">{t('shared.loading')}</p>{/if}
+    {#if busy || inspecting}<p class="skeleton" role="status">{t('shared.loading')}</p>{/if}
     {#if caps}
       {#if driver === 'sqlite'}<p data-testid="accounts-unsupported">{t('accounts.sqlite')}</p>{/if}
       <details>
@@ -342,6 +342,7 @@
       </div>
       <p>{t('accounts.page', { offset, count: accounts.accounts.length })}</p>
       {#if accounts.truncated}<p>{t('accounts.truncated')}</p>{/if}
+      {#if accounts.anonymous}<p>{t('accounts.anonymous', { count: accounts.anonymous })}</p>{/if}
       <button
         disabled={!offset || busy || frozen || writeBusy}
         onclick={() => refresh(Math.max(0, offset - 100))}>{t('accounts.previous')}</button

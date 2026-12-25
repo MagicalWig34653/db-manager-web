@@ -58,6 +58,19 @@ const knownErrors = new Set([
 ]);
 const errorText = (code: string, params: Record<string, string | number> = {}) =>
   t(`api.${code}`, params);
+// The server answers every failed database step with the same code, so the step picks the text.
+const databaseErrorByPath: Record<string, string> = {
+  '/api/v1/connections/test': 'connect_failed',
+  '/api/v1/catalog': 'connect_failed',
+  '/api/v1/query': 'query_failed',
+};
+function databaseStepCode(code: string, path: string, body: unknown): string {
+  if (code !== 'database_error') return code;
+  const key = databaseErrorByPath[path] ?? code;
+  const driver = (body as { connection?: { driver?: string } } | undefined)?.connection?.driver;
+  // A SQLite file has no user name or password to check.
+  return key === 'connect_failed' && driver === 'sqlite' ? 'open_failed' : key;
+}
 const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 async function readJson(response: Response): Promise<unknown> {
   if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
@@ -163,7 +176,7 @@ export class ApiClient {
       throw new ApiError(
         failure.error.code,
         knownErrors.has(failure.error.code)
-          ? errorText(failure.error.code)
+          ? errorText(databaseStepCode(failure.error.code, path, body))
           : errorText('rejectedHttp', { status: response.status }),
       );
     }

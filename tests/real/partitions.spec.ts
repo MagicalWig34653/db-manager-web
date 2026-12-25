@@ -62,8 +62,8 @@ const names = async (request: APIRequestContext, driver: Driver, like: string) =
 
 async function connect(page: Page, driver: Driver) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend-Zugang' }).click();
-  await page.getByLabel('Zugriffstoken').fill(config.token);
+  await page.getByRole('button', { name: 'Serverzugang' }).click();
+  await page.getByLabel('Zugangsschlüssel').fill(config.token);
   await page.getByRole('button', { name: 'Übernehmen' }).click();
   await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
   if (driver === 'postgresql') await page.getByRole('button', { name: 'PostgreSQL' }).click();

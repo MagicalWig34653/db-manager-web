@@ -178,7 +178,7 @@ export const en = {
     loading: 'Loading objects …',
     sessionOnly: 'Only in this session',
     noStoredCredentials: 'No stored credentials',
-    emptyHint: 'Your tables and views<br />appear after connecting.',
+    emptyHint: 'Your tables and views appear after connecting.',
     view: 'View',
   },
   shared: {
@@ -251,7 +251,7 @@ export const en = {
     toRun: 'to run',
     noRounding: 'Values are displayed without numeric rounding',
     ready: 'Ready for your first query',
-    emptyText: 'Run a query to see data, columns and<br class="desktop-break" /> feedback here.',
+    emptyText: 'Run a query to see data, columns and feedback here.',
     placeholder:
       '-- Write your SQL query here.\n-- Execution starts only with “Run” or ⌘ / Ctrl + Enter.',
     resultTab: 'Result {n}',
@@ -1424,7 +1424,7 @@ export const en = {
     writeWarning:
       'Every execution uses the actual connection permissions. Free-form SQL, routines and functions can change data or trigger external effects. Canceling does not guarantee a rollback; previous statements may already have taken effect.',
     analyzeWarning:
-      'Warning: EXPLAIN ANALYZE <DML> in a batch actually executes INSERT, UPDATE or DELETE. explain_analyze=false applies only to the separate EXPLAIN action.',
+      'Warning: EXPLAIN ANALYZE <DML> in a batch actually executes INSERT, UPDATE or DELETE. The separate EXPLAIN action does not use ANALYZE.',
     readWarning:
       'Even SQL text that looks read-only is not a protected read mode. EXPLAIN may touch planner functions or hooks. Consent to the SQL text does not replace the separate consent to possible write effects.',
     consent: 'Explicit consent for this call',
@@ -1540,6 +1540,8 @@ export const en = {
   },
   accounts: {
     title: 'Users and privileges',
+    anonymous:
+      'Accounts without a name (anonymous accounts) are not listed: {count}. They cannot be edited here.',
     boundary: 'Database accounts. Authentication, SSL and resource limits are display-only.',
     sqlite: 'SQLite does not support database users or account privileges.',
     capabilities: 'Capabilities and limits',
@@ -2090,6 +2092,12 @@ export const en = {
       'The query was canceled or reached its time limit. Changes that were already executed may remain.',
     database_error:
       'The database operation failed. Check the connection, SQL and database privileges.',
+    open_failed:
+      'The database file cannot be opened. Check the file name and the access rights on the server.',
+    connect_failed:
+      'Signing in to the database failed. Check user name and password, then host, port and database name.',
+    query_failed:
+      'The database rejected the statement. Check the spelling of your SQL and whether your user may run it.',
     row_conflict:
       'The row was changed or removed in the meantime. Reload the data; this change is not sent again automatically.',
     insert_conflict:

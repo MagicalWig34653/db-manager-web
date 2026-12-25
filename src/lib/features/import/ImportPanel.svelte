@@ -220,7 +220,7 @@
     {#if capsError}
       <ErrorPanel message={capsError} />
     {:else if !caps}
-      <p role="status">{t('importData.loading')}</p>
+      <p class="skeleton" role="status">{t('importData.loading')}</p>
     {:else if !available}
       <CapabilityNotice
         title={t('importData.unsupported')}

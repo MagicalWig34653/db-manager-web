@@ -97,7 +97,7 @@
   {:else if capsError}
     <p role="alert">{t('maintenance.unavailable')} {capsError}</p>
   {:else if !caps}
-    <p role="status">{t('maintenance.loading')}</p>
+    <p class="skeleton" role="status">{t('maintenance.loading')}</p>
   {:else if object?.type === 'view'}
     <p>{t('maintenance.view')}</p>
   {:else}
