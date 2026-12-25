@@ -54,7 +54,11 @@ async function open(page: Page) {
     });
   });
   await page.goto(`/${tableHash}daten`);
-  await page.getByRole('button', { name: 'Verbindung hinzufügen', exact: true }).first().click();
+  // On a phone the sidebar button is off screen; the one in the workspace is always reachable.
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: 'Verbindung hinzufügen', exact: true })
+    .click();
   await page.getByLabel('Datenbank', { exact: true }).fill('synthetic');
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Tabellenarbeitsplatz' })).toBeVisible();
