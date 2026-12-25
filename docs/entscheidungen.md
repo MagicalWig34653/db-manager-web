@@ -11,6 +11,12 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
   Konto ließe sich nicht bearbeiten. Der Server meldet falsches Passwort, SQL-Fehler und Rechtefehler mit demselben Code
   `database_error`; die Oberfläche unterscheidet daher nur nach Schritt (Anmelden oder Anweisung), nicht nach Ursache.
 
+## 2026-12-25: Offen aus der HIG-Behebung (Karte 402986A6)
+
+- **Entscheidung:** Die langen Hinweis- und Grenzwerttexte (Rest von S4) werden wie die Reiterleisten (B3) erst nach Linos Ja
+  zum Bildvorschlag umgebaut. „Erneut versuchen“ lädt weiterhin die erste Seite der Tabelle.
+- **Grund:** Einklappen ist deutlich sichtbar. Die gemerkte Seite ist ein Komfortpunkt aus dem Gegenlesen, kein HIG-Befund.
+
 ## 2026-12-13: Wachstumsvergleich misst bei Ausreißern neu
 
 - **Entscheidung:** `growthRatio` (`src/lib/testing/timing.ts`) misst ein Verhältnis ab 8 bis zu dreimal und nimmt das kleinste.
