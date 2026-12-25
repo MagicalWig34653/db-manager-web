@@ -305,8 +305,8 @@
           reason={t('columns.engineBlocked', { engine: description.storage_engine })}
         />
       {/if}
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable table needs a keyboard focus target.) -->
       <p class="scroll-hint">{t('shared.scrollHint')}</p>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable table needs a keyboard focus target.) -->
       <div class="table-scroll" role="region" tabindex="0" aria-label={t('columns.listCaption')}>
         <table data-testid="column-list">
           <caption class="sr-only">{t('columns.listCaption')}</caption>
@@ -732,5 +732,16 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+  /* At phone width the actions are stacked so none of them is cut off. */
+  @media (max-width: 600px) {
+    td.name {
+      min-width: 6rem;
+    }
+    .row-actions {
+      min-width: 0;
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 </style>
