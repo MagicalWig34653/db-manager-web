@@ -104,10 +104,13 @@
     {#if capsError}<p role="alert">{capsError}</p>{:else if !caps}<p role="status">
         {t('sqlBatch.loading')}
       </p>{:else if !caps.available}<p role="alert">{t('sqlBatch.unavailable')}</p>{/if}
-    {#if driverCaps}<p data-testid="batch-driver-reason">{driverCaps.reason}</p>{/if}
-    <p>{t('sqlBatch.delimiterHelp')}</p>
-    <pre>{'DELIMITER //\nCREATE TRIGGER … BEGIN …; END//\nDELIMITER ;'}</pre>
-    <p>{t('sqlBatch.limits')}</p>
+    <details>
+      <summary>{t('sqlBatch.help')}</summary>
+      {#if driverCaps}<p data-testid="batch-driver-reason">{driverCaps.reason}</p>{/if}
+      <p>{t('sqlBatch.delimiterHelp')}</p>
+      <pre>{'DELIMITER //\nCREATE TRIGGER … BEGIN …; END//\nDELIMITER ;'}</pre>
+      <p>{t('sqlBatch.limits')}</p>
+    </details>
     <form
       onsubmit={(event) => {
         event.preventDefault();
@@ -294,6 +297,12 @@
     min-width: 0;
     font-size: 13px;
     overflow-wrap: anywhere;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    min-height: 44px;
+    align-content: center;
   }
   form,
   fieldset,

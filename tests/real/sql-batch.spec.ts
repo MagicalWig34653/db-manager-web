@@ -51,7 +51,7 @@ async function open(page: Page, driver: Driver) {
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'SQL-Stapel', exact: true }).click();
-  await expect(page.getByTestId('batch-driver-reason')).toBeVisible();
+  await expect(page.getByText('Hinweise und Grenzen')).toBeVisible();
 }
 async function run(page: Page, sql: string, action = 'batch', mode = 'stop') {
   await page.getByRole('combobox', { name: /^Aktion/ }).selectOption(action);
