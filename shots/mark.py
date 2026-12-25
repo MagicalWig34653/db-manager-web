@@ -6,7 +6,7 @@ s = open(p).read()
 needle = "      await page.screenshot({ path: `${OUT}/${file}`, fullPage: true });"
 assert needle in s
 marks = """      const selector = {
-        '07-connect-wrong-password': '[role=dialog] [role=alert], [role=dialog] .feedback, [role=dialog] .error-feedback',
+        '07-connect-wrong-password': '[role=dialog] .form-message',
         '10-server-benutzer': '.table-scroll',
         '40-table-daten': 'table',
         '40-table-spalten': '[data-testid=column-list] tbody td:nth-child(3)',
