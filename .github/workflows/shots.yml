@@ -33,7 +33,13 @@ jobs:
           rm -rf server/internal/webui/static && cp -R dist server/internal/webui/static
           cd server
           sed -i "s/Backend-Zugang/Serverzugang/g; s/Zugriffstoken/Zugangsschlüssel/g; s/axe = true/axe = false/" tests/hig-audit/capture.mjs
+          python3 ../shots/mark.py tests/hig-audit/capture.mjs
           bash tests/hig-audit/run.sh 2>&1 | tail -60
+      - name: Captions and the B3 proposal
+        run: |
+          node shots/caption.mjs "$HOME/hig-audit-out"
+          mkdir -p "$RUNNER_TEMP/ev" && ln -s "$HOME/hig-audit-out" "$RUNNER_TEMP/ev/real"
+          node shots/b3.mjs "$PWD" "$RUNNER_TEMP/ev" "$HOME/hig-audit-out/captioned"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

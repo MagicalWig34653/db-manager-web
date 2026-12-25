@@ -1,0 +1,26 @@
+"""Patch the audit capture: mark the point under review and scroll the dialog message into view."""
+import sys
+
+p = sys.argv[1]
+s = open(p).read()
+needle = "      await page.screenshot({ path: `${OUT}/${file}`, fullPage: true });"
+assert needle in s
+marks = """      const selector = {
+        '07-connect-wrong-password': '[role=dialog] [role=alert], [role=dialog] .feedback, [role=dialog] .error-feedback',
+        '10-server-benutzer': '.table-scroll',
+        '40-table-daten': 'table',
+        '40-table-spalten': '[data-testid=column-list] tbody td:nth-child(3)',
+        '40-table-indizes': '.scroll-hint',
+        '20-db-tabelle-anlegen': '[data-testid=create-issues]',
+        '59-dialog-bulk-delete': '.plan-hash',
+        '60-loading-table': '.skeleton',
+        '61-error-table': '[role=alert]',
+      }[name];
+      if (selector)
+        await page.evaluate((selector) => {
+          const found = [...document.querySelectorAll(selector)];
+          for (const e of found) e.style.outline = '4px solid #d32f2f';
+          if (selector.includes('dialog')) found[0]?.scrollIntoView({ block: 'center' });
+        }, selector);
+"""
+open(p, 'w').write(s.replace(needle, marks + needle))
