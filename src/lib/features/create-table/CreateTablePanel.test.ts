@@ -213,4 +213,14 @@ describe('create table panel', () => {
     expect(screen.getByTestId('create-issues').className).toContain('error-feedback');
     expect(document.querySelector('small.issue')).not.toBeNull();
   });
+
+  it('starts the next table without error colour (HIG S7)', async () => {
+    render(CreateTablePanel, props());
+    await fillAndReview();
+    await fireEvent.click(confirm());
+    await fireEvent.click(submit());
+    await fireEvent.click(await screen.findByRole('button', { name: 'Weitere Tabelle anlegen' }));
+    expect(screen.getByTestId('create-issues').className).not.toContain('error-feedback');
+    expect(document.querySelector('small.issue')).toBeNull();
+  });
 });

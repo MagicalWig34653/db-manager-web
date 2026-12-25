@@ -645,8 +645,8 @@
     vertical-align: top;
   }
   /* Narrow screens scroll the table instead of breaking words (HIG S11). */
-  th,
-  code {
+  .table-scroll th,
+  .table-scroll code {
     white-space: nowrap;
   }
   td.name {
