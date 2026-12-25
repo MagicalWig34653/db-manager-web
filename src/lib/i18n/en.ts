@@ -182,6 +182,7 @@ export const en = {
     view: 'View',
   },
   shared: {
+    scrollHint: 'Swipe the table sideways to see all columns.',
     close: 'Close',
     cancel: 'Cancel',
     retry: 'Try again',
@@ -195,7 +196,7 @@ export const en = {
     planTitle: 'Planned SQL statements',
     planReadonly: 'Read-only preview. Nothing has been executed yet.',
     planWarnings: 'Warnings',
-    planHash: 'Plan checksum (SHA-256)',
+    planHash: 'Plan ID',
     planEmpty: 'No statements in the plan.',
   },
   server: {
@@ -531,6 +532,7 @@ export const en = {
     primaryKeyUp: 'Move primary key column {name} up',
     primaryKeyDown: 'Move primary key column {name} down',
     issuesHeading: 'Please correct',
+    pendingHeading: 'Still to fill in',
     review: 'Review definition',
     reviewHeading: 'Review and confirm definition',
     reviewTarget: 'Target table',

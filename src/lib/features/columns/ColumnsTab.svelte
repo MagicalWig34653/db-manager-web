@@ -306,6 +306,7 @@
         />
       {/if}
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable table needs a keyboard focus target.) -->
+      <p class="scroll-hint">{t('shared.scrollHint')}</p>
       <div class="table-scroll" role="region" tabindex="0" aria-label={t('columns.listCaption')}>
         <table data-testid="column-list">
           <caption class="sr-only">{t('columns.listCaption')}</caption>
@@ -313,10 +314,10 @@
             <tr>
               <th>{t('columns.colPosition')}</th>
               <th>{t('columns.colName')}</th>
+              <th>{t('columns.colActions')}</th>
               <th>{t('columns.colType')}</th>
               <th>{t('columns.colNull')}</th>
               <th>{t('columns.colDefault')}</th>
-              <th>{t('columns.colActions')}</th>
             </tr>
           </thead>
           <tbody>
@@ -331,9 +332,6 @@
                       >{t('columns.generated')}</span
                     >{/if}
                 </td>
-                <td><code>{column.database_type}</code></td>
-                <td>{column.nullable ? t('columns.yes') : t('columns.no')}</td>
-                <td>{column.default_value ?? '–'}</td>
                 <td class="row-actions">
                   <Button
                     variant="outline"
@@ -370,6 +368,9 @@
                     ><Trash2 size={14} />{t('columns.act_drop')}</Button
                   >
                 </td>
+                <td><code>{column.database_type}</code></td>
+                <td>{column.nullable ? t('columns.yes') : t('columns.no')}</td>
+                <td>{column.default_value ?? '–'}</td>
               </tr>
             {/each}
           </tbody>

@@ -56,6 +56,15 @@ describe('ColumnsTab', () => {
     expect(screen.getByRole('button', { name: 'Spalte note verschieben' })).toBeEnabled();
   });
 
+  it('keeps the column actions next to the name so phones show them (HIG S11)', async () => {
+    arrange();
+    mount('mysql');
+    await ready();
+    const headers = screen.getByTestId('column-list').querySelectorAll('thead th');
+    expect(headers[2]).toHaveTextContent('Aktionen');
+    expect(document.querySelector('.scroll-hint')).not.toBeNull();
+  });
+
   it('explains unsupported and limited SQLite actions and disables the unsupported ones', async () => {
     arrange();
     mount('sqlite');
