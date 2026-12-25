@@ -35,7 +35,7 @@ crops = """
       if (crop && (await page.locator(crop).count())) {
         const size = page.viewportSize();
         await page.setViewportSize({ width: size.width, height: 2600 });
-        await page.addStyleTag({ content: '[data-testid=bulk-dialog]{max-height:none!important}' });
+        await page.evaluate(() => { const d = document.querySelector('[data-testid=bulk-dialog]'); if (d) d.style.maxHeight = 'none'; });
         await page.waitForTimeout(300);
         await page.locator(crop).first().screenshot({ path: `${OUT}/crop__${file}` });
         await page.setViewportSize(size);
