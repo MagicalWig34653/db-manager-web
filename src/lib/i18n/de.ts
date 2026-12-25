@@ -739,7 +739,7 @@ export const de = {
       csvFormula:
         'CSV lässt Formeln als Rohtext stehen. Nur in geeigneten Programmen öffnen oder Excel-CSV wählen.',
       queryBestEffort:
-        'Abfrageexport ist nur „best effort“ lesend: freie Abfragen laufen mit den tatsächlichen Verbindungsrechten und liefern keinen zugesagten Snapshot.',
+        'Beim Abfrageexport ist nicht garantiert, dass nur gelesen wird: freie Abfragen laufen mit den tatsächlichen Rechten der Verbindung. Die Daten können sich währenddessen ändern.',
       serverSnapshot: 'Die gewählten Datenbanken werden nacheinander gelesen, nicht atomar.',
       sqlFidelity:
         'Der Dump enthält reguläre Tabellen, Spalten, Constraints, Indizes und Daten. Sichten, Routinen, Trigger, Rechte und Sequenzstände sind nicht enthalten; er ist keine vollständige Sicherung.',
@@ -748,7 +748,7 @@ export const de = {
       textFormat:
         'Textformate geben nur Daten aus. Jede Zelle erscheint mit Typ und Wert, damit NULL, leerer Text, Zahlen und Binärdaten unterscheidbar bleiben. Die Datei ist keine SQL-Sicherung.',
       views:
-        'Sichten werden als Tabellen mit ihren aktuellen Ergebnisdaten ausgegeben, ohne Definition, Schlüssel oder Eigentümer. Der Snapshot ist nur „best effort“. Bitte in eine frische Zieldatenbank einspielen.',
+        'Sichten werden als Tabellen mit ihren aktuellen Ergebnisdaten ausgegeben, ohne Definition, Schlüssel oder Eigentümer. Die Daten können sich während des Exports ändern. Bitte in eine frische Zieldatenbank einspielen.',
       dataStatement:
         'INSERT IGNORE kann beim Einspielen Daten verwerfen, REPLACE kann abhängige Zeilen löschen und Trigger auslösen. Es gibt keinen automatischen Wiederholungsversuch.',
       alias:
@@ -1225,6 +1225,7 @@ export const de = {
     },
   },
   indexes: {
+    pending: 'Noch auszufüllen: die Angaben zur Änderung.',
     yes: 'Ja',
     no: 'Nein',
     tab: 'Indizes',
@@ -1239,7 +1240,7 @@ export const de = {
     name: 'Name',
     kind: 'Typ / Methode',
     unique: 'Eindeutig',
-    terms: 'Geordnete Spalten und Terme',
+    terms: 'Spalten in Reihenfolge',
     prefix: 'Präfixlänge',
     expression: 'Ausdruck',
     partial: 'Teilbedingung',
@@ -1259,7 +1260,7 @@ export const de = {
     none: 'Keine',
     up: 'Nach oben',
     down: 'Nach unten',
-    remove: 'Term entfernen',
+    remove: 'Spalte entfernen',
     addTerm: 'Spalte hinzufügen',
     operator: 'Bedingung',
     referenceSchema: 'Referenzschema (optional)',
@@ -1386,6 +1387,7 @@ export const de = {
       'Ersetzen benötigt eine transaktionale Basistabelle mit stabilem Primärschlüssel. PK-, generierte und Binärspalten sind ausgeschlossen. Weitere Eignung und Rechte prüft der Server.',
     plan: 'Plan anzeigen',
     affected: '{count} direkt geänderte Zeilen',
+    affectedOne: '{count} direkt geänderte Zeile',
     key: 'Primärschlüssel',
     before: 'Vorher',
     after: 'Nachher',
@@ -1484,6 +1486,7 @@ export const de = {
     not_executed: 'Nicht ausgeführt',
     rolled_back: 'Zurückgerollt',
     affected: 'Direkt betroffene Zeilen: {count}',
+    affectedOne: 'Direkt betroffene Zeile: {count}',
     countUnknown: 'unbekannt (nicht als 0 zu verstehen; Trigger und Kaskaden zählen nicht mit)',
     statementError: 'Fehlercode: {code} · Servercode: {server}',
     warning: 'Warnung {code}: {message}',
@@ -2213,6 +2216,7 @@ export const de = {
     done: 'Anweisung abgeschlossen',
     affectedUnknown: 'Anzahl betroffener Zeilen nicht gemeldet',
     affected: '{count} betroffene Zeilen',
+    affectedOne: '{count} betroffene Zeile',
     cellTitle: 'Zellwert',
     cellFull: 'Vollständiger Wert · {kind}',
     base64: ' · Base64',
@@ -2230,10 +2234,15 @@ export const de = {
     failed: 'Die Datei konnte nicht erzeugt werden.',
     scopePage:
       'Nur geladene Seite: {count} Zeilen ab Position {start}. Kein vollständiger Tabellenexport.',
+    scopePageOne:
+      'Nur geladene Seite: {count} Zeile ab Position {start}. Kein vollständiger Tabellenexport.',
     scopeMore: ' Weitere Zeilen sind vorhanden.',
     scopeSelection:
       'Nur die {count} ausgewählten Zeilen der geladenen Seite (Seite ab Position {start}). Kein vollständiger Tabellenexport.',
+    scopeSelectionOne:
+      'Nur die {count} ausgewählte Zeile der geladenen Seite (Seite ab Position {start}). Kein vollständiger Tabellenexport.',
     scopeResult: 'Nur dieses angezeigte Ergebnis: {count} Zeilen.',
+    scopeResultOne: 'Nur dieses angezeigte Ergebnis: {count} Zeile.',
     truncated: ' Ergebnis gekürzt; nicht alle Datensätze enthalten.',
     noQuery: ' Keine zusätzliche Abfrage.',
     csvLoss:
@@ -2464,6 +2473,7 @@ export const de = {
   bulk: {
     barLabel: 'Mehrzeilenaktionen',
     selected: '{count} Zeilen ausgewählt (höchstens {max})',
+    selectedOne: '{count} Zeile ausgewählt (höchstens {max})',
     update: 'Ausgewählte bearbeiten …',
     copy: 'Ausgewählte kopieren …',
     delete: 'Ausgewählte löschen …',
@@ -2474,6 +2484,7 @@ export const de = {
     titleDelete: 'Ausgewählte Zeilen löschen',
     titleCopy: 'Ausgewählte Zeilen kopieren',
     context: '{table} · {count} Zeilen',
+    contextOne: '{table} · {count} Zeile',
     updateHelp:
       'Nur Spalten mit „Wert angeben“ oder NULL werden für alle ausgewählten Zeilen gesetzt. „Unverändert“ lässt die Spalte aus. Schlüssel und generierte Spalten sind nicht änderbar.',
     copyHelp:
@@ -2503,6 +2514,7 @@ export const de = {
       'Anfrage gesendet. Eine unterbrochene Antwort kann bereits gespeicherte Änderungen verbergen …',
     planTitle: 'Plan',
     planCount: '{count} Zeilen in {table}',
+    planCountOne: '{count} Zeile in {table}',
     changesTitle: 'Folgende Werte werden in allen ausgewählten Zeilen gesetzt:',
     copyNote:
       'Kopien entstehen in derselben Tabelle. Ein einzelner automatischer Schlüssel wird von der Datenbank vergeben.',
@@ -2511,6 +2523,7 @@ export const de = {
       'Alles oder nichts: Weicht eine Zeile ab oder verletzt eine Bedingung, wird der gesamte Vorgang abgewiesen. Der Plan gilt genau einmal.',
     typeCount: 'Zur Bestätigung die Zeilenzahl {count} eingeben',
     confirm: 'Ich bestätige diesen Vorgang für {count} Zeilen.',
+    confirmOne: 'Ich bestätige diesen Vorgang für {count} Zeile.',
     run: {
       update: 'Alle ausgewählten Zeilen ändern',
       delete: 'Alle ausgewählten Zeilen endgültig löschen',
@@ -2710,9 +2723,9 @@ export const de = {
     kindCheck: 'Prüfbedingung (CHECK)',
     kindNotNull: 'Nicht-NULL',
     kindOther: 'Sonstige',
-    roleKey: 'Schlüsselterm',
+    roleKey: 'Schlüsselspalte',
     roleInclude: 'Mitgeführter Wert (INCLUDE)',
-    roleAuxiliary: 'Hilfsterm',
+    roleAuxiliary: 'Hilfsspalte',
     dirAsc: 'Aufsteigend',
     dirDesc: 'Absteigend',
     invalidResponse:
@@ -2746,7 +2759,7 @@ export const de = {
     valid: 'Gültig',
     nullsDistinct: 'NULL-Werte verschieden',
     thPosition: 'Position',
-    thTerm: 'Term',
+    thTerm: 'Spalte oder Ausdruck',
     thRole: 'Rolle',
     thDirection: 'Richtung',
     thCollation: 'Kollation',
