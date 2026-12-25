@@ -27,6 +27,11 @@ describe('HIG guards', () => {
       /(?<![A-Za-z])Statement(s|fehler)?\b(?!})|Prüfsumme'|Plan-Prüfsumme|Stapeltransaktion|Der Client/,
     );
   });
+  it('uses no batch jargon in the English texts either (S4)', () => {
+    expect(readFileSync('src/lib/i18n/en.ts', 'utf8')).not.toMatch(
+      /atomic batch|The client aborts/,
+    );
+  });
   it('shows no request parameter names in translated strings (S4)', () => {
     for (const file of ['src/lib/i18n/de.ts', 'src/lib/i18n/en.ts'])
       expect(readFileSync(file, 'utf8')).not.toMatch(/\b[a-z]+_[a-z_]+=(true|false)\b/);
