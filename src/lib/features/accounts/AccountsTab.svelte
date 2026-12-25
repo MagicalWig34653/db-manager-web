@@ -301,8 +301,8 @@
       >{t('accounts.refresh')}</button
     >
     {#if accounts}
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable table needs a keyboard focus target.) -->
       <p class="scroll-hint">{t('shared.scrollHint')}</p>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable table needs a keyboard focus target.) -->
       <div class="table-scroll" role="region" tabindex="0" aria-label={t('accounts.list')}>
         <table class="result-table" data-testid="account-list">
           <caption>{t('accounts.list')}</caption>

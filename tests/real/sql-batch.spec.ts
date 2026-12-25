@@ -56,7 +56,9 @@ async function open(page: Page, driver: Driver) {
 async function run(page: Page, sql: string, action = 'batch', mode = 'stop') {
   await page.getByRole('combobox', { name: /^Aktion/ }).selectOption(action);
   if (action === 'batch')
-    await page.getByRole('combobox', { name: /^Wenn eine Anweisung fehlschlägt/ }).selectOption(mode);
+    await page
+      .getByRole('combobox', { name: /^Wenn eine Anweisung fehlschlägt/ })
+      .selectOption(mode);
   await page.getByTestId('batch-sql').fill(sql);
   for (const box of await page.getByTestId('sql-batch-panel').getByRole('checkbox').all())
     await box.check();

@@ -1415,7 +1415,7 @@ export const en = {
     delimiterHelp:
       'DELIMITER goes on its own line between statements and is not sent to the database. BEGIN … END with inner semicolons needs a custom delimiter, even on SQLite and PostgreSQL. On 422 sql_not_supported: wrap trigger bodies in DELIMITER // and end with //, then set DELIMITER ; afterwards. Transaction and session statements are also rejected.',
     limits:
-      'At most 100 statements, 1 MiB for the entire request, 10,000 rows per result, 16 results per statement, 1 MiB per cell, 8 MiB response and 60 seconds. After a time or size limit or a truncated result, execution always stops. No atomic batch transaction. The client aborts at the latest 5 seconds after the chosen time budget.',
+      'At most 100 statements, 1 MiB for the entire request, 10,000 rows per result, 16 results per statement, 1 MiB per cell, 8 MiB response and 60 seconds. After a time or size limit or a truncated result, execution always stops. The batch is not rolled back as a whole. The browser aborts at the latest 5 seconds after the chosen time budget.',
     explainSqlite:
       'SQLite uses EXPLAIN QUERY PLAN. Enter exactly one statement without an EXPLAIN prefix: SELECT, WITH, VALUES, INSERT, UPDATE or DELETE. No ANALYZE. The plan stays in the format of the database system.',
     explainOther:
