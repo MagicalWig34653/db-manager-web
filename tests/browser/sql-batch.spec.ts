@@ -43,7 +43,7 @@ async function open(page: Page, pending = false) {
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'SQL-Stapel', exact: true }).click();
-  await expect(page.getByTestId('batch-driver-reason')).toBeVisible();
+  await expect(page.getByText('Hinweise und Grenzen')).toBeVisible();
   return { calls, release };
 }
 async function consent(page: Page) {
@@ -114,7 +114,13 @@ test('DELIMITER help, explicit analyze warning and editor stay usable at 320px',
   await open(page);
   await page.setViewportSize({ width: 320, height: 800 });
   const panel = page.getByTestId('sql-batch-panel');
-  await expect(panel.getByText(/BEGIN … END mit inneren Semikolons/)).toBeVisible();
+  const help = panel.getByText(/BEGIN … END mit inneren Semikolons/);
+  await expect(help).toBeHidden();
+  await expect(page.getByTestId('batch-driver-reason')).toBeHidden();
+  await panel.getByText('Hinweise und Grenzen').click();
+  await expect(help).toBeVisible();
+  await expect(page.getByTestId('batch-driver-reason')).toBeVisible();
+  await expect(panel.getByText(/Höchstens 100 Anweisungen/)).toBeVisible();
   await expect(panel.getByText(/EXPLAIN ANALYZE <DML>/)).toBeVisible();
   await page.getByRole('combobox', { name: /^Aktion/ }).selectOption('explain');
   await expect(panel.getByText(/SQLite verwendet EXPLAIN QUERY PLAN/)).toBeVisible();

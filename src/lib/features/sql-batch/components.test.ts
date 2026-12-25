@@ -251,3 +251,14 @@ it.each(['database', 'table'] as const)(
     session.destroy();
   },
 );
+
+it('keeps the long help text and the limits collapsed under one summary', async () => {
+  await mount();
+  const summary = screen.getByText('Hinweise und Grenzen');
+  const details = summary.closest('details')!;
+  expect(details.open).toBe(false);
+  for (const text of [/BEGIN … END mit inneren Semikolons/, /Höchstens 100 Anweisungen/])
+    expect(details).toContainElement(screen.getByText(text));
+  expect(details).toContainElement(screen.getByTestId('batch-driver-reason'));
+  expect(details).not.toContainElement(screen.getByText(/EXPLAIN ANALYZE <DML>/));
+});

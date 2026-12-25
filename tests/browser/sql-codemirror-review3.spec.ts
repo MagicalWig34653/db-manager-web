@@ -46,7 +46,7 @@ async function open(page: Page, pending = false) {
   await page.getByRole('button', { name: 'Verbinden', exact: true }).click();
   await expect(page.getByText('Verbunden', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'SQL-Stapel', exact: true }).click();
-  await expect(page.getByTestId('batch-driver-reason')).toBeVisible();
+  await expect(page.getByText('Hinweise und Grenzen')).toBeVisible();
   return { calls, release };
 }
 
