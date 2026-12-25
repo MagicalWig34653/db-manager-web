@@ -63,6 +63,7 @@
 
   function resetAll() {
     draft = emptyDraft();
+    touched = false;
     step = 'edit';
     confirmed = false;
     sending = false;
