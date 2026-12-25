@@ -1424,7 +1424,7 @@ export const en = {
     writeWarning:
       'Every execution uses the actual connection permissions. Free-form SQL, routines and functions can change data or trigger external effects. Canceling does not guarantee a rollback; previous statements may already have taken effect.',
     analyzeWarning:
-      'Warning: EXPLAIN ANALYZE <DML> in a batch actually executes INSERT, UPDATE or DELETE. explain_analyze=false applies only to the separate EXPLAIN action.',
+      'Warning: EXPLAIN ANALYZE <DML> in a batch actually executes INSERT, UPDATE or DELETE. The separate EXPLAIN action does not use ANALYZE.',
     readWarning:
       'Even SQL text that looks read-only is not a protected read mode. EXPLAIN may touch planner functions or hooks. Consent to the SQL text does not replace the separate consent to possible write effects.',
     consent: 'Explicit consent for this call',

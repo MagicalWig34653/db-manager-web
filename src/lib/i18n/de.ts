@@ -1455,7 +1455,7 @@ export const de = {
     writeWarning:
       'Jede Ausführung verwendet die tatsächlichen Verbindungsrechte. Freies SQL, Routinen und Funktionen können Daten verändern oder externe Effekte auslösen. Abbruch garantiert keinen Rollback; vorherige Statements können bereits wirksam sein.',
     analyzeWarning:
-      'Achtung: EXPLAIN ANALYZE <DML> im Stapel führt INSERT, UPDATE oder DELETE tatsächlich aus. explain_analyze=false gilt nur für die separate EXPLAIN-Aktion.',
+      'Achtung: EXPLAIN ANALYZE <DML> im Stapel führt INSERT, UPDATE oder DELETE tatsächlich aus. Die separate EXPLAIN-Aktion verwendet kein ANALYZE.',
     readWarning:
       'Auch ein lesend aussehender SQL-Text ist kein geschützter Lesemodus. EXPLAIN kann Planungsfunktionen oder Hooks berühren. Die Zustimmung zum SQL-Text ersetzt nicht die separate Zustimmung zu möglichen Schreibwirkungen.',
     consent: 'Ausdrückliche Zustimmung für diesen Aufruf',
