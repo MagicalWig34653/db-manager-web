@@ -14,7 +14,7 @@
   } = $props();
 </script>
 
-<section class="plan-preview" aria-label={t('shared.planTitle')}>
+<section class="plan-preview" aria-label={t(statements ? 'shared.planTitle' : 'bulk.planTitle')}>
   {#if statements}
     <h3>{t('shared.planTitle')}</h3>
     <p class="plan-note">{t('shared.planReadonly')}</p>

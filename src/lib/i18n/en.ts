@@ -1357,6 +1357,7 @@ export const en = {
       'Replacing requires a transactional base table with a stable primary key. PK, generated and binary columns are excluded. The server checks further eligibility and permissions.',
     plan: 'Show plan',
     affected: '{count} directly changed rows',
+    affectedOne: '{count} directly changed row',
     key: 'Primary key',
     before: 'Before',
     after: 'After',
@@ -1454,6 +1455,7 @@ export const en = {
     not_executed: 'Not executed',
     rolled_back: 'Rolled back',
     affected: 'Directly affected rows: {count}',
+    affectedOne: 'Directly affected row: {count}',
     countUnknown: 'unknown (not to be read as 0; triggers and cascades are not counted)',
     statementError: 'Error code: {code} · Server code: {server}',
     warning: 'Warning {code}: {message}',
@@ -2168,6 +2170,7 @@ export const en = {
     done: 'Statement completed',
     affectedUnknown: 'Number of affected rows not reported',
     affected: '{count} affected rows',
+    affectedOne: '{count} affected row',
     cellTitle: 'Cell value',
     cellFull: 'Full value · {kind}',
     base64: ' · Base64',
@@ -2184,10 +2187,14 @@ export const en = {
     download: 'Download result',
     failed: 'The file could not be created.',
     scopePage: 'Loaded page only: {count} rows from position {start}. Not a full table export.',
+    scopePageOne: 'Loaded page only: {count} row from position {start}. Not a full table export.',
     scopeMore: ' More rows exist.',
     scopeSelection:
       'Only the {count} selected rows of the loaded page (page from position {start}). Not a full table export.',
+    scopeSelectionOne:
+      'Only the {count} selected row of the loaded page (page from position {start}). Not a full table export.',
     scopeResult: 'This displayed result only: {count} rows.',
+    scopeResultOne: 'This displayed result only: {count} row.',
     truncated: ' Result truncated; not all records are included.',
     noQuery: ' No additional query.',
     csvLoss:

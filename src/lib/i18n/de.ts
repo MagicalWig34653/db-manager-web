@@ -1387,6 +1387,7 @@ export const de = {
       'Ersetzen benötigt eine transaktionale Basistabelle mit stabilem Primärschlüssel. PK-, generierte und Binärspalten sind ausgeschlossen. Weitere Eignung und Rechte prüft der Server.',
     plan: 'Plan anzeigen',
     affected: '{count} direkt geänderte Zeilen',
+    affectedOne: '{count} direkt geänderte Zeile',
     key: 'Primärschlüssel',
     before: 'Vorher',
     after: 'Nachher',
@@ -1485,6 +1486,7 @@ export const de = {
     not_executed: 'Nicht ausgeführt',
     rolled_back: 'Zurückgerollt',
     affected: 'Direkt betroffene Zeilen: {count}',
+    affectedOne: 'Direkt betroffene Zeile: {count}',
     countUnknown: 'unbekannt (nicht als 0 zu verstehen; Trigger und Kaskaden zählen nicht mit)',
     statementError: 'Fehlercode: {code} · Servercode: {server}',
     warning: 'Warnung {code}: {message}',
@@ -2214,6 +2216,7 @@ export const de = {
     done: 'Anweisung abgeschlossen',
     affectedUnknown: 'Anzahl betroffener Zeilen nicht gemeldet',
     affected: '{count} betroffene Zeilen',
+    affectedOne: '{count} betroffene Zeile',
     cellTitle: 'Zellwert',
     cellFull: 'Vollständiger Wert · {kind}',
     base64: ' · Base64',
@@ -2231,10 +2234,15 @@ export const de = {
     failed: 'Die Datei konnte nicht erzeugt werden.',
     scopePage:
       'Nur geladene Seite: {count} Zeilen ab Position {start}. Kein vollständiger Tabellenexport.',
+    scopePageOne:
+      'Nur geladene Seite: {count} Zeile ab Position {start}. Kein vollständiger Tabellenexport.',
     scopeMore: ' Weitere Zeilen sind vorhanden.',
     scopeSelection:
       'Nur die {count} ausgewählten Zeilen der geladenen Seite (Seite ab Position {start}). Kein vollständiger Tabellenexport.',
+    scopeSelectionOne:
+      'Nur die {count} ausgewählte Zeile der geladenen Seite (Seite ab Position {start}). Kein vollständiger Tabellenexport.',
     scopeResult: 'Nur dieses angezeigte Ergebnis: {count} Zeilen.',
+    scopeResultOne: 'Nur dieses angezeigte Ergebnis: {count} Zeile.',
     truncated: ' Ergebnis gekürzt; nicht alle Datensätze enthalten.',
     noQuery: ' Keine zusätzliche Abfrage.',
     csvLoss:
