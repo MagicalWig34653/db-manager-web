@@ -32,7 +32,7 @@ jobs:
         run: |
           rm -rf server/internal/webui/static && cp -R dist server/internal/webui/static
           cd server
-          sed -i "s/Backend-Zugang/Serverzugang/g; s/Zugriffstoken/Zugangsschlüssel/g; s/const widths = \[390, 820, 1280\]/const widths = [390, 1280]/; s/axe = true/axe = false/" tests/hig-audit/capture.mjs
+          sed -i "s/Backend-Zugang/Serverzugang/g; s/Zugriffstoken/Zugangsschlüssel/g; s/axe = true/axe = false/" tests/hig-audit/capture.mjs
           bash tests/hig-audit/run.sh 2>&1 | tail -60
       - uses: actions/upload-artifact@v4
         if: always()
