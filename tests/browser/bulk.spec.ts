@@ -164,7 +164,7 @@ test('selection: limit, bar, export of the selection only, hostile text stays te
   await openTable(page);
   await expect(page.getByTestId('bulk-bar')).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Zeile 2 auswählen' }).check();
-  await expect(page.getByTestId('bulk-count')).toContainText('1 Zeilen ausgewählt');
+  await expect(page.getByTestId('bulk-count')).toContainText('1 Zeile ausgewählt');
   await page.getByRole('checkbox', { name: 'Zeile 1 auswählen' }).check();
   await expect(page.getByTestId('bulk-count')).toContainText('2 Zeilen ausgewählt');
   await expect(page.getByText(/Nur die 2 ausgewählten Zeilen/)).toBeVisible();
