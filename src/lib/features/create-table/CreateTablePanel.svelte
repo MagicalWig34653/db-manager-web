@@ -523,9 +523,11 @@
             role="status"
             data-testid="create-issues"
           >
-            <TriangleAlert size={20} />
+            {#if touched}<TriangleAlert size={20} />{/if}
             <div>
-              <strong>{t('table-create.issuesHeading')}</strong>
+              <strong
+                >{t(touched ? 'table-create.issuesHeading' : 'table-create.pendingHeading')}</strong
+              >
               <ul>
                 {#each issues as issue, index (index)}
                   <li>

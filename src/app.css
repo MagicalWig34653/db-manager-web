@@ -1793,3 +1793,20 @@ kbd {
     animation: none;
   }
 }
+
+/* Tables that scroll sideways on phones say so (HIG H8). */
+.scroll-hint {
+  display: none;
+  font-size: 0.8125rem;
+}
+@media (max-width: 600px) {
+  .scroll-hint {
+    display: block;
+  }
+}
+/* Checkboxes and radios stay large enough to hit with a pointer (HIG H21). */
+input[type='checkbox'],
+input[type='radio'] {
+  min-width: 20px;
+  min-height: 20px;
+}

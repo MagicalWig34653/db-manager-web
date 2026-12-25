@@ -301,6 +301,7 @@
       >{t('accounts.refresh')}</button
     >
     {#if accounts}
+      <p class="scroll-hint">{t('shared.scrollHint')}</p>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable table needs a keyboard focus target.) -->
       <div class="table-scroll" role="region" tabindex="0" aria-label={t('accounts.list')}>
         <table class="result-table" data-testid="account-list">
@@ -618,7 +619,10 @@
   table {
     width: 100%;
   }
-  td {
-    white-space: normal;
+  /* Scroll sideways instead of breaking words on narrow screens (HIG H48). */
+  .table-scroll th,
+  .table-scroll td {
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 </style>
