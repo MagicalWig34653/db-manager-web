@@ -27,6 +27,7 @@ jobs:
           sudo apt-get remove -y --purge 'mysql*' >/dev/null
           sudo apt-get update >/dev/null && sudo apt-get install -y mariadb-server mariadb-client >/dev/null
           sudo systemctl stop mariadb
+          sudo aa-teardown >/dev/null || true
       - name: Real server run
         run: |
           rm -rf server/internal/webui/static && cp -R dist server/internal/webui/static
