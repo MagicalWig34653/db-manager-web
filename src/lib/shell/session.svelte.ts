@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Connection and session store. Memory only: no localStorage, no IndexedDB, nothing in the URL.
 import { t } from '$lib/i18n';
+import { ApiError } from '$lib/api';
 import { gateway } from '$lib/gateway';
 import type { WritePhase } from '$lib/rows';
 import type { CatalogObject, ConnectionDraft, Driver } from '$lib/workbench';
@@ -29,6 +30,8 @@ export class Session {
   accessOpen = $state(false);
   backendToken = $state('');
   tokenDraft = $state('');
+  /** Set when the server refused the access key that was just entered. */
+  tokenRejected = $state('');
   connectionBusy = $state(false);
   availableDrivers = $state<Driver[] | undefined>();
   connectionMessage = $state('');
@@ -162,6 +165,7 @@ export class Session {
     this.selectedObject = null;
     this.backendToken = '';
     this.tokenDraft = '';
+    this.tokenRejected = '';
     this.objects = [];
     this.catalogLoaded = false;
     this.catalogError = '';
@@ -179,9 +183,23 @@ export class Session {
     if (nextToken !== this.backendToken) {
       this.clearSession();
       this.backendToken = nextToken;
+      if (nextToken) void this.checkToken();
     } else {
       this.tokenDraft = '';
       this.accessOpen = false;
+    }
+  }
+  private async checkToken() {
+    const version = this.sessionVersion;
+    try {
+      await gateway.capabilities(this.backendToken, this.signal);
+    } catch (cause) {
+      // Other failures say nothing about the key; the next action reports them.
+      if (version !== this.sessionVersion) return;
+      if (cause instanceof ApiError && cause.code === 'unauthorized') {
+        this.tokenRejected = cause.message;
+        this.backendToken = '';
+      }
     }
   }
   destroy() {

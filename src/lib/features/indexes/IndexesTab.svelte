@@ -18,6 +18,8 @@
     type TableStructure,
   } from '$lib/structure';
   import PlanPreview from '$lib/components/shared/PlanPreview.svelte';
+  import PlanHash from '$lib/components/shared/PlanHash.svelte';
+  import { plainServerText } from '$lib/plain';
   import ConfirmDestructiveDialog from '$lib/components/shared/ConfirmDestructiveDialog.svelte';
   import { Button } from '$lib/components/ui/button';
   import { indexesClient, indexesErrorMessage } from './client';
@@ -201,9 +203,14 @@
   {#if engineBlocked}<p role="alert">{t('indexes.engine')}</p>{/if}
   {#if metadata}
     <p>
-      {t('indexes.coverage')}: {coverageLabel(metadata.coverage.indexes)} · {coverageLabel(
-        metadata.coverage.constraints,
-      )}
+      {#if metadata.coverage.indexes === 'catalog' && metadata.coverage.constraints === 'catalog'}
+        {t('indexes.coverageFull')}
+      {:else}
+        {t('indexes.coverage', {
+          indexes: coverageLabel(metadata.coverage.indexes),
+          constraints: coverageLabel(metadata.coverage.constraints),
+        })}
+      {/if}
     </p>
     <p class="scroll-hint">{t('shared.scrollHint')}</p>
     <div class="scroll">
@@ -272,7 +279,9 @@
   {#if support}
     <ul data-testid="indexes-support">
       {#each supportGroups as group}<li>
-          {group.keys.map((key) => label(key)).join(', ')}: {label(group.level)} — {group.reason}
+          {group.keys.map((key) => label(key)).join(', ')}: {label(group.level)} — {plainServerText(
+            group.reason,
+          )}
         </li>{/each}
     </ul>
     {#if !baseTable}<p>{t('indexes.baseOnly')}</p>{/if}
@@ -293,7 +302,7 @@
               disabled={support[action].support === 'unsupported'}>{label(action)}</option
             >{/each}</select
         >
-        <p>{support[draft.action].reason}</p>
+        <p>{plainServerText(support[draft.action].reason)}</p>
         {#if needsTarget(draft.action)}<label for="{uid}-target">{t('indexes.target')}</label
           ><select id="{uid}-target" bind:value={draft.name}
             ><option value="">{t('indexes.select')}</option>{#each availableTargets as name}<option
@@ -422,11 +431,7 @@
     {@const plan = operation.plan}
     <section data-testid="indexes-plan">
       <h3>{t('indexes.plan')}</h3>
-      <PlanPreview
-        statements={plan.statements}
-        warnings={plan.warnings}
-        planSha256={plan.plan_sha256}
-      />
+      <PlanPreview statements={plan.statements} warnings={plan.warnings} />
       <p>{plan.ddl_transactional ? t('indexes.transactional') : t('indexes.notTransactional')}</p>
       <p>
         {t('indexes.duplicates')}: {plan.duplicate_groups ?? t('indexes.unknown')} · {t(
@@ -476,6 +481,7 @@
         busy={operation.phase !== 'planned' || writeBusy}
         onconfirm={() => execute(plan.target_name)}
       />
+      <PlanHash sha256={plan.plan_sha256} />
     </section>
   {/if}
   {#if operation.phase === 'executing'}<p role="status">{t('indexes.executing')}</p>{/if}

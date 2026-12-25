@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <script lang="ts">
+  import { plainServerText } from '$lib/plain';
   import { untrack } from 'svelte';
   import { Download, Square } from '@lucide/svelte';
   import { toConnection } from '$lib/api';
@@ -221,7 +222,9 @@
       />
     {/if}
     {#if driverCaps}
-      <p class="catalog-message" data-testid="driver-reason">{driverCaps.reason}</p>
+      <p class="catalog-message" data-testid="driver-reason">
+        {plainServerText(driverCaps.reason)}
+      </p>
     {/if}
 
     <form
@@ -261,7 +264,9 @@
                   type="checkbox"
                   checked={selected.has(keyOf(table))}
                   onchange={() => toggle(table)}
-                />{table.schema ? `${table.schema}.` : ''}{table.name}</label
+                /><span class="table-name"
+                  >{table.schema ? `${table.schema}.` : ''}{table.name}</span
+                ></label
               >
             {/each}
           </div>
@@ -609,10 +614,16 @@
   }
   .table-pick {
     display: grid;
+    /* A long name wraps instead of being cut off, so names stay distinguishable (HIG H34). */
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     max-height: 220px;
     overflow: auto;
     width: 100%;
+  }
+  .table-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .hint {
     color: #62738f;

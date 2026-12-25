@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+import { ApiError } from '$lib/api';
+import { gateway } from '$lib/gateway';
 import { Session } from './session.svelte';
 
 const hooks = { onConnected: () => {}, onCatalogSettled: () => {}, onCleared: () => {} };
@@ -48,4 +50,21 @@ it('table receiver also counts end phases after the selected object changed', ()
   session.selectedObject = { name: 'b', type: 'table' };
   receive('settled');
   expect(session.writeInFlight).toBe(false);
+});
+
+it('says so when the server rejects the access key, and forgets the key', async () => {
+  const check = vi
+    .spyOn(gateway, 'capabilities')
+    .mockRejectedValue(new ApiError('unauthorized', 'rejected'));
+  const session = new Session(hooks);
+  session.tokenDraft = 'wrong';
+  session.applyToken();
+  await vi.waitFor(() => expect(session.tokenRejected).toBe('rejected'));
+  expect(session.backendToken).toBe('');
+  check.mockResolvedValue(['sqlite']);
+  session.tokenDraft = 'right';
+  session.applyToken();
+  expect(session.tokenRejected).toBe('');
+  expect(session.backendToken).toBe('right');
+  check.mockRestore();
 });

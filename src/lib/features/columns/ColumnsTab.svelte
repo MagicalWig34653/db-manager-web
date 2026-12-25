@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import { untrack } from 'svelte';
   import { ArrowDownUp, Pencil, Plus, Trash2, TriangleAlert } from '@lucide/svelte';
   import { toConnection } from '$lib/api';
@@ -255,6 +256,10 @@
   const actionDisabled = (action: ActionKey) =>
     locked || writeBusy || !isBase || engineBlocked || support(action)?.support === 'unsupported';
   const planCount = $derived(operation.plan?.statements.length ?? 0);
+
+  // Phones show the actions right after the name (no sideways scrolling), wider screens last.
+  const phone =
+    typeof window.matchMedia === 'function' ? new MediaQuery('max-width: 600px') : undefined;
 </script>
 
 <section class="columns-panel" aria-label={t('columns.heading')} data-testid="columns-tab">
@@ -314,24 +319,17 @@
             <tr>
               <th>{t('columns.colPosition')}</th>
               <th>{t('columns.colName')}</th>
-              <th>{t('columns.colActions')}</th>
+              {#if phone?.current}<th>{t('columns.colActions')}</th>{/if}
               <th>{t('columns.colType')}</th>
               <th>{t('columns.colNull')}</th>
               <th>{t('columns.colDefault')}</th>
+              {#if !phone?.current}<th>{t('columns.colActions')}</th>{/if}
             </tr>
           </thead>
           <tbody>
             {#each columns as column, index (column.name)}
               {@const special = column.generated !== 'none'}
-              <tr data-column={column.name}>
-                <td>{index + 1}</td>
-                <td class="name">
-                  <code>{column.name}</code>
-                  {#if column.pk_position > 0}<span class="badge">PK</span>{/if}
-                  {#if special}<span class="badge" title={t('columns.generatedHint')}
-                      >{t('columns.generated')}</span
-                    >{/if}
-                </td>
+              {#snippet actions()}
                 <td class="row-actions">
                   <Button
                     variant="outline"
@@ -368,9 +366,21 @@
                     ><Trash2 size={14} />{t('columns.act_drop')}</Button
                   >
                 </td>
+              {/snippet}
+              <tr data-column={column.name}>
+                <td>{index + 1}</td>
+                <td class="name">
+                  <code>{column.name}</code>
+                  {#if column.pk_position > 0}<span class="badge">PK</span>{/if}
+                  {#if special}<span class="badge" title={t('columns.generatedHint')}
+                      >{t('columns.generated')}</span
+                    >{/if}
+                </td>
+                {#if phone?.current}{@render actions()}{/if}
                 <td><code>{column.database_type}</code></td>
                 <td>{column.nullable ? t('columns.yes') : t('columns.no')}</td>
                 <td>{column.default_value ?? '–'}</td>
+                {#if !phone?.current}{@render actions()}{/if}
               </tr>
             {/each}
           </tbody>

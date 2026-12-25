@@ -68,3 +68,19 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
   rot: Formatierer vor b864929 11- bis 17-fach, Formatierer 72b4da0 16-fach, DSN-Regel vor
   807d890 14- bis 15-fach. Ein Vergleich gleicher Länge allein reicht nicht: Ist der Code für jede Eingabe
   quadratisch, wird auch die harmlose Eingabe langsam. Commits e647638, 3835204, b18384e und 343f963.
+
+## 25.12.2026 – Fehlerursache und abgelehnter Zugangsschlüssel (Karte 530F7261)
+
+- Der Server nennt die Ursache eines `database_error` im Antwortheader `X-Error-Cause`; die Oberfläche wählt daraus einen Text.
+  Unbekannte Werte werden ignoriert, der Fehlerkörper bleibt unverändert.
+- Ein abgelehnter Zugangsschlüssel wird als Hinweis auf der Seite gemeldet, nicht durch erneutes Öffnen des Dialogs.
+  Grund: Der Dialog schließt wie bisher; die Ablauftests des Serverrepos und die Sitzungsleerung bleiben unverändert.
+
+## 25.12.2026 – Alltagssprache in Löschdialog, Export und Indizes (Karte 402986A6)
+
+- **Entscheidung:** Fertige Hinweissätze des Servers, die Fachwörter enthalten, ersetzt die Oberfläche (`src/lib/plain.ts`,
+  nur bei wörtlicher Übereinstimmung); unbekannte Sätze bleiben wie gesendet. Die Plankennung steht in Löschdialog und
+  Indizes hinter den Aktionen. Die Spaltenaktionen stehen nur am Handy (bis 600 px) direkt nach dem Namen, sonst wie vor
+  PR 8 am Ende.
+- **Grund:** Der Auftrag erlaubt nur Wortwahl und ändert das Serverrepo nicht (nur Web-Pin). Ändert der Server einen Satz,
+  erscheint er wieder unverändert; dann die Liste nachziehen.
