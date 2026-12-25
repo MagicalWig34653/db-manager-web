@@ -157,6 +157,7 @@ test('s4 proposal', async ({ page }) => {
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForTimeout(1500);
   await page.getByTestId('sql-batch-panel').screenshot({ path: `${OUT}/s4-proposal.png` });
 });
 """)
@@ -166,6 +167,7 @@ test('s4 today', async ({ page }) => {
   await open(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForTimeout(1500);
   await page.getByTestId('sql-batch-panel').screenshot({ path: `${OUT}/s4-today.png` });
 });
 """)
