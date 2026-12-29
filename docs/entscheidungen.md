@@ -99,3 +99,13 @@ Kurze Einträge; ausführliche ADRs liegen unter [decisions/](decisions/).
   Refs werden abgebrochen, auf `main` nicht.
 - **Grund:** Jeder Push an einem PR-Zweig startete jeden Workflow doppelt, alte Läufe blieben in der Warteschlange. Folge: Ein Zweig
   ohne PR und ein Tag haben keine CI. Branchschutz und Skripte brauchen die Zweig-`push`-Läufe nicht.
+
+## 29.12.2026: Kleine Fenster — Verbinden-Dialog, Menü im Querformat, Suche und Spalten (Karte 402986A6)
+
+- **Entscheidung:** Bis 540 px stehen die Datenbanksysteme im Verbinden-Dialog untereinander. Ist ein Auswahlmenü
+  abgeschnitten, sagt eine feste Zeile darunter „Weitere Einträge“ (am Ende „Weitere Einträge darüber“); das Menü ist
+  mindestens 10rem (höchstens 40 % der Fensterhöhe) hoch und klappt sonst nach oben auf. In Suche, Ersetzen und Spalten
+  stehen Grenzen und Eigenheiten der Datenbank eingeklappt unter „Hinweise und Grenzen“, wie beim SQL-Stapel.
+- **Grund:** Abnahme f-d4ca665c: Drei Spalten trennten Wörter („Serververbindun-g“), im Querformat war nicht erkennbar,
+  dass das Menü weitergeht, und lange Fachtexte standen vor der Bedienung. Die Scroll-Knöpfe von bits-ui messen vor der
+  Höhenbegrenzung und erscheinen deshalb nicht.

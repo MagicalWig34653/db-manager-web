@@ -100,7 +100,11 @@ describe('ColumnsTab', () => {
     arrange();
     mount('sqlite');
     await ready();
-    expect(screen.getByTestId('sqlite-note')).toBeVisible();
+    // The limits are collapsed, so that the columns come first on a phone.
+    const help = screen.getByText('Hinweise und Grenzen').closest('details')!;
+    expect(help).not.toHaveAttribute('open');
+    expect(help).toContainElement(screen.getByTestId('sqlite-note'));
+    expect(help).toContainElement(screen.getByTestId('support-list'));
     const list = screen.getByTestId('support-list');
     expect(list).toHaveTextContent('SQLite baut Tabellen hier nicht neu auf.');
     expect(list).toHaveTextContent('NOT NULL nur mit konstantem Standardwert.');
