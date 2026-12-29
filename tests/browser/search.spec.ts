@@ -143,6 +143,10 @@ test('search: select table and column, escaped literal highlighting, no horizont
   const field = await style('Suchtext', 'textbox');
   expect(field.border).toBe('1px');
   expect(field.height).toBeGreaterThanOrEqual(28);
+  // The table is marked as chosen once its columns have arrived.
+  await expect(
+    page.getByRole('region', { name: 'Suche' }).getByRole('button', { name: 'main.orders' }),
+  ).toHaveAttribute('aria-pressed', 'true');
   const chosen = await style('main.orders', 'button');
   expect(chosen.border).toBe('1px');
   expect(chosen.background).not.toBe(field.background);

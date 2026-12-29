@@ -279,18 +279,22 @@
     </div>
   {:else}
     <p class="note">{t('columns.intro')}</p>
-    {#if driver === 'sqlite'}
-      <div class="note" role="note" data-testid="sqlite-note">{t('columns.sqliteNote')}</div>
-    {/if}
-    <ul class="support" data-testid="support-list">
-      {#each supportGroups as group (group.actions.join())}
-        <li data-support={group.level}>
-          <strong>{group.actions.map((action) => t(`columns.act_${action}`)).join(', ')}:</strong>
-          {group.level === 'unsupported' ? t('columns.supportNo') : t('columns.supportLimited')}
-          {#if group.reason}<span>{group.reason}</span>{/if}
-        </li>
-      {/each}
-    </ul>
+    <details>
+      <summary>{t('columns.help')}</summary>
+      <p class="note">{t('columns.helpText')}</p>
+      {#if driver === 'sqlite'}
+        <div class="note" role="note" data-testid="sqlite-note">{t('columns.sqliteNote')}</div>
+      {/if}
+      <ul class="support" data-testid="support-list">
+        {#each supportGroups as group (group.actions.join())}
+          <li data-support={group.level}>
+            <strong>{group.actions.map((action) => t(`columns.act_${action}`)).join(', ')}:</strong>
+            {group.level === 'unsupported' ? t('columns.supportNo') : t('columns.supportLimited')}
+            {#if group.reason}<span>{group.reason}</span>{/if}
+          </li>
+        {/each}
+      </ul>
+    </details>
     {#if describeState === 'loading'}
       <p class="skeleton note" role="status">{t('columns.loading')}</p>
     {:else if describeState === 'failed'}
@@ -629,6 +633,12 @@
 </section>
 
 <style>
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    min-height: 44px;
+    align-content: center;
+  }
   .columns-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

@@ -135,3 +135,55 @@ test('computer: the tab rows stay as they were', async ({ page }) => {
   await expect(tableMenu(page)).toHaveCount(0);
   await expect(databaseMenu(page)).toHaveCount(0);
 });
+
+// Words that a line break cuts in two, e.g. "Serververbindun-g".
+const brokenWords = (selector: string) => {
+  const broken: string[] = [];
+  const walker = document.createTreeWalker(document.querySelector(selector)!, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    for (const match of node.textContent!.matchAll(/\p{L}+/gu)) {
+      const range = document.createRange();
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      if (range.getClientRects().length > 1) broken.push(match[0]);
+    }
+  }
+  return broken;
+};
+
+for (const width of [320, 390, 540]) {
+  test(`${width} px: the connect dialog breaks no word in the database cards`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.route('**/api/**', (route) =>
+      route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'synthetic' } } }),
+    );
+    await page.goto('/');
+    await page
+      .getByRole('main')
+      .getByRole('button', { name: 'Verbindung hinzufügen', exact: true })
+      .click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    expect(await page.evaluate(brokenWords, '.driver-options')).toEqual([]);
+  });
+}
+
+test('phone landscape: an open menu shows that it goes on', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await open(page);
+  await databaseMenu(page).click();
+  const more = page.getByText('Weitere Einträge', { exact: true });
+  const last = page.getByRole('option', { name: 'Datenbankaktionen', exact: true });
+  await expect(more).toBeInViewport();
+  await expect(last).not.toBeInViewport();
+  // At least three entries are readable, also when the trigger sits low in the window.
+  await expect(page.getByRole('option', { name: 'Suche', exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+  await page
+    .locator('[data-select-viewport]')
+    .evaluate((list) => list.scrollTo(0, list.scrollHeight));
+  await expect(last).toBeInViewport({ ratio: 1 });
+  // At the end the same row points back up, so the list keeps its height while scrolling.
+  await expect(page.getByText('Weitere Einträge darüber', { exact: true })).toBeInViewport();
+  await expect(more).toHaveCount(0);
+});

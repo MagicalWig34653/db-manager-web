@@ -1167,11 +1167,13 @@ kbd {
   .results-footer {
     font-size: 11px;
   }
+  /* One card per row: three columns cut words such as "Serververbindung" in two. */
   .driver-options {
+    grid-template-columns: 1fr;
     gap: 6px;
   }
   .driver-options button {
-    padding: 10px 6px;
+    padding: 10px 12px;
   }
   .driver-options strong {
     font-size: 11px;
@@ -1852,12 +1854,34 @@ input[type='radio'] {
   z-index: 50;
   width: var(--bits-select-anchor-width);
   max-height: var(--bits-select-content-available-height);
-  overflow-y: auto;
+  /* Without a floor the list is squeezed to one entry below a low trigger instead of opening upwards.
+     Half the window minus the trigger is free on one side at least. */
+  min-height: min(10rem, 40dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
   color: var(--foreground);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+/* The list scrolls; the row below it stays and says that there is more. */
+.view-menu-list [data-select-viewport] {
+  /* bits-ui sets `flex: 1` inline, which collapses a list whose height is not fixed. */
+  flex: 0 1 auto !important;
+  min-height: 0;
+}
+.view-menu-more {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  background: var(--muted);
 }
 .view-menu-item {
   display: flex;

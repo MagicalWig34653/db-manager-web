@@ -195,9 +195,15 @@
   {#if setup.busy}<p class="skeleton" role="status">{t('search.loading')}</p>{/if}
   {#if setup.error}<p role="alert">{setup.error}</p>{/if}
   {#if setup.data && !available}<p>{t('search.unsupported')}</p>{/if}
-  {#if support?.reason}<p>{support.reason}</p>{/if}
+  {#if available}<p>{t('search.searchHint')}</p>{/if}
+  {#if support?.reason || available}
+    <details>
+      <summary>{t('search.help')}</summary>
+      {#if support?.reason}<p>{support.reason}</p>{/if}
+      <p>{t('search.searchLimits')}</p>
+    </details>
+  {/if}
   {#if available}
-    <p>{t('search.searchHint')}</p>
     <fieldset disabled={results.busy}>
       <legend>{t('search.targets')}</legend>
       {#each objects.filter((object) => object.kind === 'table') as object, index (index)}
@@ -316,6 +322,12 @@
 </section>
 
 <style>
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    min-height: 44px;
+    align-content: center;
+  }
   .search-panel {
     padding: 16px;
     min-width: 0;

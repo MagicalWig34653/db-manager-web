@@ -115,9 +115,13 @@ describe('replacement UI', () => {
     arrange();
     vi.mocked(tables.describe).mockResolvedValue({ ...description(), transactional: 'no' });
     render(ReplaceTab, props());
-    await waitFor(() => expect(screen.getByText(/transaktionale Basistabelle/)).toBeVisible());
-    expect(screen.getByRole('option', { name: 'Regex' })).toBeDisabled();
+    await waitFor(() =>
+      expect(screen.getByText(/nur in normalen Tabellen mit Primärschlüssel/)).toBeVisible(),
+    );
+    expect(screen.getByRole('option', { name: 'Regulärer Ausdruck' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Plan anzeigen' })).toBeDisabled();
+    // Limits and database specifics stay collapsed, so that the controls come first.
+    expect(screen.getByText('Hinweise und Grenzen').closest('details')).not.toHaveAttribute('open');
   });
 });
 describe('database search UI', () => {
